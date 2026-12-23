@@ -1,0 +1,71 @@
+import { homedir } from "node:os";
+import { realpathSync } from "node:fs";
+import { join } from "node:path";
+import { Store, digest } from "./store";
+import { plan, serve, usage } from "./codex";
+
+const [command, ...extra] = process.argv.slice(2);
+
+async function inputText(limit: number) {
+  const chunks: Buffer[] = [];
+  let length = 0;
+  for await (const chunk of process.stdin) {
+    length += chunk.length;
+    if (length > limit) throw new Error("Input exceeds the configured byte limit");
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString();
+}
+
+async function main() {
+  if (!command || command === "--help") {
+    console.log("bun cli.ts <remember|retrieve|plan|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|usage|mcp>\nbun cli.ts capture <task> [--retain]");
+    return;
+  }
+  if (command === "capture" ? (!extra[0] || extra.length > 2 || (extra[1] && extra[1] !== "--retain")) : extra.length) {
+    throw new Error("Unexpected arguments. Use --help.");
+  }
+  if (command === "usage") {
+    const result = await usage(process.stdin);
+    console.log(JSON.stringify(result));
+    if (!result.complete) process.exitCode = 2;
+    return;
+  }
+  const root = realpathSync(process.env.CONTEXT_OPTIMIZER_ROOT || process.cwd());
+  const directory = join(homedir(), ".local", "state", "adaptive-context-optimizer");
+  const path = process.env.CONTEXT_OPTIMIZER_DB || join(directory, `${digest(root)}.sqlite`);
+  const store = new Store(root, path);
+  try {
+    if (command === "mcp") {
+      await serve(store, process.stdin, (value) => console.log(JSON.stringify(value)));
+      return;
+    }
+    if (command === "capture") {
+      console.log(JSON.stringify(store.evidence(extra[0], await inputText(16 * 1024 * 1024), extra[1] === "--retain")));
+      return;
+    }
+    const args = JSON.parse(await inputText(300000));
+    let result: unknown;
+    switch (command) {
+      case "remember": result = store.remember(args); break;
+      case "retrieve": result = store.retrieve(args.task, args.query, args.limit); break;
+      case "plan": result = plan(store, args); break;
+      case "checkpoint": result = store.checkpoint(args.task, args.state, args.revision); break;
+      case "resume": result = store.resume(args.task); break;
+      case "inspect": result = store.inspect(args.task); break;
+      case "erase": result = store.erase(args.task, args.confirm); break;
+      case "source": result = store.source(args.file, args.start, args.count, args.knownHash); break;
+      case "search": result = store.search(args.query, args.files, args.knownHash); break;
+      case "evidence": result = store.evidence(args.task, args.text, args.retain === true); break;
+      case "evidence-page": result = store.evidencePage(args.task, args.hash, args.offset, args.size); break;
+      case "receipt": result = store.receipt(args.task, args.operation, args.files, args.environment, args.result, args.fresh === true); break;
+      default: throw new Error("Unknown command. Use --help.");
+    }
+    console.log(JSON.stringify(result));
+  } finally { store.close(); }
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : "Optimizer operation failed");
+  process.exitCode = 1;
+});

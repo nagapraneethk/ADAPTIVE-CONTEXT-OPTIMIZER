@@ -1,0 +1,69 @@
+---
+task: Adaptive Context and Memory Optimization Engine
+slug: adaptive-context-optimizer
+phase: climbing
+progress: 7/7
+principal_stated_goal: "the tabos is another project but before we go there, implement this new token optimiser first"
+---
+
+## Ideal State
+
+### L3 · One sentence
+
+Codex recovers the exact evidence needed to finish a long coding task while consuming measurably fewer input tokens.
+
+### L2 · Summary
+
+A local companion keeps each operation focused and makes interruptions recoverable.
+
+- Protect requirements, blockers, and critical discoveries across checkpoints and fresh sessions.
+- Retrieve compact, source-linked evidence and flag stale or contradictory findings.
+- Reduce duplicate operations when reuse is valid and preserve required verification.
+- Compare all six strategies and separate measured usage from simulations.
+
+### L1 · Full articulation
+
+The standalone engine uses a versioned local store, budgeted retrieval, bounded evidence, and opt-in Codex interfaces. Its tools preserve authorization and make missing or suspect evidence visible.
+
+## Vision
+
+After an interruption, Codex can pick up the exact source and failing check it found dozens of operations earlier, then finish without reconstructing the entire investigation.
+
+## Anti-criteria
+
+No global installation changes, implicit command execution, unbounded log retention, or silent eviction of critical facts. A cached receipt never grants authorization or substitutes for required verification.
+
+## Criteria
+
+- [x] ISC-01: The integration uses documented Codex entry points. Falsifier: installed CLI or protocol smoke test rejects the interface.
+- [x] ISC-02: Task state and critical findings survive interruption and independent subtasks. Falsifier: reopening loses a critical finding or returns another task's private record.
+- [x] ISC-03: Bounded retrieval flags stale, contradictory, corrupt, and over-budget critical evidence. Falsifier: any case is silently presented as usable or omitted.
+- [x] ISC-04: Bounded extraction and conservative deduplication preserve necessary evidence. Falsifier: changed input reuses a receipt or large log hides the terminal failure.
+- [x] ISC-05: Memory inspection and explicit erasure are local and sensitive inputs are minimized. Falsifier: unapproved raw data persists or erasure retrieves the old record.
+- [x] ISC-06: Six strategies replay the 100-step fixture with comparable metrics. Falsifier: the replay cannot verify which strategies carried step 12 to the step 100 outcome, or receipt fields are missing.
+- [x] ISC-07: The live final inference on the synthetic fixture uses fewer input tokens with the hybrid and preserves the correct answer. Falsifier: a pinned-model comparison lacks successful outcomes or measured token savings.
+
+## Test Strategy
+
+| isc | type | probe |
+|---|---|---|
+| ISC-01 | bash | `bun test tests/integration.test.ts`, installed CLI help |
+| ISC-02 | bash | `bun test tests/store.test.ts -t continuity` |
+| ISC-03 | bash | `bun test tests/store.test.ts -t retrieval` |
+| ISC-04 | bash | `bun test tests/store.test.ts -t evidence` |
+| ISC-05 | bash | `bun test tests/store.test.ts -t privacy` |
+| ISC-06 | bash | `bun benchmark.ts` plus benchmark regression |
+| ISC-07 | bash | `bun live-benchmark.ts gpt-5.6-sol selective 1` and compare reported JSONL usage |
+
+## Decisions
+
+- 2026-12-23. You confirmed the separate optimizer direction. Bun and SQLite fit the local TypeScript constraint. Work stays in this standalone directory under the writable workspace.
+- Development order is audit and baseline, then storage, evidence, retrieval and budgeting, integration, benchmark and regressions, then documentation and final probes.
+- I selected standalone TypeScript with an opt-in MCP server after reviewing upstream reuse candidates. No third-party source is vendored.
+
+## Evidence
+
+- ISC-01–05: Bun tests cover stdio MCP, cross-process recovery through 200 operations, stale and contradictory findings, corruption, bounded log capture, repeated searches, and confirmed erasure.
+- ISC-06: The simulated replay estimated 49,277 hybrid input tokens versus 74,021 for selective. Both passed, and hybrid avoided ten fixture duplicates.
+- ISC-07: The matched final-turn replay measured 67,180 versus 65,462 reported input tokens on Codex CLI 0.180.0 with gpt-5.6-sol. Both arms passed the same answer check. This evidence covers one synthetic fixture and its final inference.
+- The native compaction path and a real-repository cohort remain unmeasured. The installed ISA ladder probe initially failed on a sandbox-denied inference cache directory.
