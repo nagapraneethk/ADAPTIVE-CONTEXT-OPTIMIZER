@@ -2,7 +2,7 @@
 task: Adaptive Context and Memory Optimization Engine
 slug: adaptive-context-optimizer
 phase: climbing
-progress: 7/7
+progress: 8/8
 principal_stated_goal: "the tabos is another project but before we go there, implement this new token optimiser first"
 ---
 
@@ -42,6 +42,7 @@ No global installation changes, implicit command execution, unbounded log retent
 - [x] ISC-05: Memory inspection and explicit erasure are local and sensitive inputs are minimized. Falsifier: unapproved raw data persists or erasure retrieves the old record.
 - [x] ISC-06: Six strategies replay the 100-step fixture with comparable metrics. Falsifier: the replay cannot verify which strategies carried step 12 to the step 100 outcome, or receipt fields are missing.
 - [x] ISC-07: The live final inference on the synthetic fixture uses fewer input tokens with the hybrid and preserves the correct answer. Falsifier: a pinned-model comparison lacks successful outcomes or measured token savings.
+- [x] ISC-08: Native Codex compaction preserves access to an external critical finding. Falsifier: a completed compaction is followed by a turn that fails to retrieve the independently seeded finding via MCP.
 
 ## Test Strategy
 
@@ -54,6 +55,7 @@ No global installation changes, implicit command execution, unbounded log retent
 | ISC-05 | bash | `bun test tests/store.test.ts -t privacy` |
 | ISC-06 | bash | `bun benchmark.ts` plus benchmark regression |
 | ISC-07 | bash | `bun live-benchmark.ts gpt-5.6-sol selective 1` and compare reported JSONL usage |
+| ISC-08 | bash | `bun compact-smoke.ts gpt-5.6-sol` |
 
 ## Decisions
 
@@ -66,4 +68,6 @@ No global installation changes, implicit command execution, unbounded log retent
 - ISC-01–05: Bun tests cover stdio MCP, cross-process recovery through 200 operations, stale and contradictory findings, corruption, bounded log capture, repeated searches, and confirmed erasure.
 - ISC-06: The simulated replay estimated 49,277 hybrid input tokens versus 74,021 for selective. Both passed, and hybrid avoided ten fixture duplicates.
 - ISC-07: The matched final-turn replay measured 67,180 versus 65,462 reported input tokens on Codex CLI 0.180.0 with gpt-5.6-sol. Both arms passed the same answer check. This evidence covers one synthetic fixture and its final inference.
-- The native compaction path and a real-repository cohort remain unmeasured. The installed ISA ladder probe initially failed on a sandbox-denied inference cache directory.
+- A real-repository cohort remains unmeasured. The installed ISA ladder probe initially failed on a sandbox-denied inference cache directory.
+- ISC-08 control: Codex 0.180.0 reported completed compaction and a failed MCP retrieval. The stdio descriptor now identifies the two read-only methods explicitly, with a protocol regression covering that boundary.
+- ISC-08 follow-up: The first two annotated runs recovered the exact reference via MCP, but their final answers did not pass. The structured-response run completed native compaction, retrieved the independently seeded reference via MCP, and returned that exact reference in the final response with no unexpected tools.

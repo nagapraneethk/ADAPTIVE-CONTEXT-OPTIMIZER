@@ -25,6 +25,8 @@ codex -c 'mcp_servers.adaptive_context.command="bun"' \
 
 Use `$adaptive-context-optimizer` for a substantial task. Use the same task ID after `/compact`, `codex resume`, or a deliberate fresh session. Set an absolute workspace explicitly with the server's documented `env` table if launching it from a different directory. The skill and server require the standard Codex trust and permission controls. There is no global installer.
 
+Run `bun compact-smoke.ts gpt-5.6-sol` for the opt-in native compaction check. It uses an ephemeral, read-only Codex thread and a temporary local database containing synthetic evidence. The check requires Codex inference access and verifies an actual compaction event and the exact subsequent MCP retrieval.
+
 ## CLI contracts
 
 Commands accept one JSON object on stdin and write one JSON result to stdout. From the workspace being optimized, set `optimizer` to the absolute path of this project's `cli.ts`.

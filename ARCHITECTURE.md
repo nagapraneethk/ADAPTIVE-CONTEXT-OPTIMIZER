@@ -44,4 +44,4 @@ The installed [Token Optimizer](https://github.com/alexgreensh/token-optimizer) 
 
 ## Remaining validation
 
-Local tests exercise interrupted retrieval and a fresh process, rather than driving an actual Codex compaction event. The simple lexical ranking and task-scoped full record scan are sized for hundreds of operations. Workloads with thousands of active findings, malicious same-account filesystem races, and end-to-end completion rates across real repositories need separate measurement.
+The offline suite exercises interrupted retrieval and a fresh process. The separate [native compaction check](compact-smoke.ts) uses the Codex app-server protocol and checks that an externally seeded finding is returned through MCP after a completed manual compaction. The simple lexical ranking and task-scoped full record scan are sized for hundreds of operations. Workloads with thousands of active findings, malicious same-account filesystem races, and end-to-end completion rates across real repositories need separate measurement.
