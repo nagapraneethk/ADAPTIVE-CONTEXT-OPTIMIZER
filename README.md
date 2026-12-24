@@ -83,3 +83,7 @@ To disable the integration, remove the `[mcp_servers.adaptive_context]` table an
 ## Contributing
 
 See the [contributor guide](CONTRIBUTING.md) for local checks and useful bug reports. If this solves a problem you have with long Codex sessions, star the repo so you can find it again.
+
+## License
+
+[MIT](LICENSE)

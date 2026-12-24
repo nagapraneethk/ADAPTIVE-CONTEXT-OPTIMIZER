@@ -2,7 +2,7 @@
 task: Adaptive Context and Memory Optimization Engine
 slug: adaptive-context-optimizer
 phase: climbing
-progress: 10/10
+progress: 11/11
 principal_stated_goal: "the tabos is another project but before we go there, implement this new token optimiser first"
 ---
 
@@ -45,6 +45,7 @@ No global installation changes, implicit command execution, unbounded log retent
 - [x] ISC-08: Native Codex compaction preserves access to an external critical finding. Falsifier: a completed compaction is followed by a turn that fails to retrieve the independently seeded finding via MCP.
 - [x] ISC-09: A fresh checkout can follow the quickstart and recover the documented synthetic finding without Codex credentials. Falsifier: the commands fail against an empty local store or retrieve a different finding.
 - [x] ISC-10: The contributor checks run without model access, and the public overview distinguishes measured Codex usage from simulated savings. Falsifier: the workflow requires inference credentials or the overview states the simulated savings as measured.
+- [x] ISC-11: The update includes the standard MIT license and links to it from the README. Falsifier: either file is missing or the license differs from the canonical MIT text apart from the copyright line.
 
 ## Test Strategy
 
@@ -60,6 +61,7 @@ No global installation changes, implicit command execution, unbounded log retent
 | ISC-08 | bash | `bun compact-smoke.ts gpt-5.6-sol` |
 | ISC-09 | bash | Run the README quickstart in a fresh checkout with a temporary database and verify the returned finding. |
 | ISC-10 | bash | Validate the CI workflow, run `bun test`, and reconcile the README evidence table with `BENCHMARK.md`. |
+| ISC-11 | bash | Compare `LICENSE` to the SPDX MIT text and check the README link. |
 
 ## Decisions
 
@@ -77,3 +79,4 @@ No global installation changes, implicit command execution, unbounded log retent
 - ISC-08 follow-up: The first two annotated runs recovered the exact reference via MCP, but their final answers did not pass. The structured-response run completed native compaction, retrieved the independently seeded reference via MCP, and returned that exact reference in the final response with no unexpected tools.
 - ISC-09: A fresh anonymous clone ran the README commands with an empty SQLite database and returned the exact finding and `fixture:12` reference.
 - ISC-10: Eight local tests passed, the offline replay ran, and actionlint accepted the macOS and Linux workflow. GitHub-hosted runs are pending publication.
+- ISC-11: The license matches the SPDX MIT wording after normalizing line wrapping and the copyright line. The README links to the file.
