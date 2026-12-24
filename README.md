@@ -1,44 +1,60 @@
 # Adaptive Context Optimizer
 
-A standalone, local context and memory companion for Codex. It uses Bun and SQLite, with a CLI and optional stdio MCP server. See the [architecture and interface audit](ARCHITECTURE.md), [benchmark report](BENCHMARK.md), and [acceptance criteria](ISA.md).
+**Keep the bug you found at step 12 available when Codex needs it at step 100.**
 
-## Start
+Adaptive Context Optimizer is a local memory companion for long Codex coding sessions. Save a root cause, its source, and the next action, then retrieve just the evidence the next turn needs. It runs on Bun and SQLite with a standalone CLI, a Codex skill, and a local MCP server.
 
-Use Bun 1.2.22 or a compatible newer Bun. From this directory:
+**Developer preview.** Memory capture and retrieval are opt-in. Codex continues to manage its own context window and tool history.
+
+## Quickstart
+
+Try the standalone CLI with Git and [Bun](https://bun.com/docs/installation) (pinned to 1.2.22). This example uses a temporary SQLite database and requires no Codex session or model credentials.
 
 ```sh
-bun test
-bun benchmark.ts
-bun cli.ts --help
+git clone https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER.git
+cd ADAPTIVE-CONTEXT-OPTIMIZER
+
+demo_dir="$(mktemp -d)"
+printf '%s\n' '{"task":"retry-demo","step":12,"category":"critical","finding":"The retry replaces the original request key.","source":"fixture:12","importance":10,"verification":"observed"}' |
+  CONTEXT_OPTIMIZER_DB="$demo_dir/demo.sqlite" bun cli.ts remember
+printf '%s\n' '{"task":"retry-demo","query":"request key","limit":5000}' |
+  CONTEXT_OPTIMIZER_DB="$demo_dir/demo.sqlite" bun cli.ts retrieve
 ```
 
-The core has zero package dependencies. It writes a private SQLite file under `~/.local/state/adaptive-context-optimizer/` named for the canonical workspace. `CONTEXT_OPTIMIZER_ROOT` overrides the workspace, and `CONTEXT_OPTIMIZER_DB` overrides the SQLite destination. A single database belongs to one canonical workspace. Choose independent workspaces and databases for separate confidentiality domains.
+The second command returns the finding and its `fixture:12` source reference. In normal use, the CLI writes a workspace-specific SQLite file under `~/.local/state/adaptive-context-optimizer/`. `CONTEXT_OPTIMIZER_ROOT` overrides the workspace and `CONTEXT_OPTIMIZER_DB` overrides the database path. Use separate workspaces and databases for separate confidentiality domains.
 
 ## Work with Codex
 
-Place [.agents/skills/adaptive-context-optimizer](.agents/skills/adaptive-context-optimizer/SKILL.md) in the target workspace's `.agents/skills` if you want it discoverable there. Launch Codex from that workspace with a per-invocation MCP configuration:
+To enable the optimizer for a project, copy the [skill directory](.agents/skills/adaptive-context-optimizer/) into that project's `.agents/skills/`. The optimizer checkout already contains this skill. Add the following block to the target project's `.codex/config.toml`. Set `command` to the absolute output of `command -v bun`, update the path to the optimizer checkout, and set `cwd` to the target workspace.
 
-```sh
-codex -c 'mcp_servers.adaptive_context.command="bun"' \
-  -c 'mcp_servers.adaptive_context.args=["/absolute/path/to/ADAPTIVE-CONTEXT-OPTIMIZER/cli.ts","mcp"]'
+```toml
+[mcp_servers.adaptive_context]
+command = "/absolute/path/to/bun"
+args = ["/absolute/path/to/ADAPTIVE-CONTEXT-OPTIMIZER/cli.ts", "mcp"]
+cwd = "/absolute/path/to/target-workspace"
 ```
 
-Use `$adaptive-context-optimizer` for a substantial task. Use the same task ID after `/compact`, `codex resume`, or a deliberate fresh session. Set an absolute workspace explicitly with the server's documented `env` table if launching it from a different directory. The skill and server require the standard Codex trust and permission controls. There is no global installer.
+From the trusted target workspace, run `codex mcp get adaptive_context` to check the registration. Start a new Codex session and invoke `$adaptive-context-optimizer` for a substantial task. Use the same task ID after `/compact`, `codex resume`, or a fresh session. Review workspace configuration before trusting it and keep machine-specific paths out of version control.
+
+## What the benchmark shows
+
+| Check | Result |
+|---|---|
+| Real Codex final turn on the same synthetic fixture | Both arms answered correctly. Hybrid used **2.56% fewer reported input tokens** than selective extraction (65,462 vs. 67,180). One run per arm. |
+| Offline 100-step simulation | Hybrid used **33.4% fewer estimated input tokens** than selective extraction (49,277 vs. 74,021). |
+| Native Codex compaction | Codex retrieved the exact seeded finding via MCP after compaction. |
+
+The [benchmark report](BENCHMARK.md) explains the controls and reproduction commands. The [architecture](ARCHITECTURE.md) covers storage, limitations, and the supported Codex interfaces. Savings on real repositories remain unmeasured.
+
+Run `bun compact-smoke.ts gpt-5.6-sol` for the opt-in native compaction check. It uses an ephemeral, read-only Codex thread and a temporary local database containing synthetic evidence. The check requires Codex inference access and verifies an actual compaction event and the exact subsequent MCP retrieval.
 
 ## CLI contracts
 
-Commands accept one JSON object on stdin and write one JSON result to stdout. From the workspace being optimized, set `optimizer` to the absolute path of this project's `cli.ts`.
-
-```sh
-printf '%s\n' '{"task":"retry","step":12,"category":"critical","finding":"The retry replaces the original request key.","source":"fixture:12","importance":10,"verification":"observed"}' |
-  bun "$optimizer" remember
-printf '%s\n' '{"task":"retry","query":"request key","limit":5000}' |
-  bun "$optimizer" retrieve
-```
+Most commands accept one JSON object on stdin and write one JSON result to stdout. Run `bun cli.ts --help` for the complete command list. When running from another workspace, use the absolute path to `cli.ts`.
 
 | Command | Fields and behavior |
 |---|---|
-| `remember` | Required fields shown above. Add `files`, `symbols`, `dependsOn`, `subject`, or `outstanding`. Use a shared subject for competing claims. File paths bind the finding to current content digests. |
+| `remember` | See the quickstart for the required fields. Add `files`, `symbols`, `dependsOn`, `subject`, or `outstanding`. Use a shared subject for competing claims. File paths bind the finding to current content digests. |
 | `checkpoint` | `task`, `revision` (0 for a new task), and `state` with `objective`, `requirements`, `phase`, `active`, `completed`, `pending`, `modified`, `validation`, and `next`. Lists use string arrays. |
 | `resume`, `inspect` | `task`. Resume returns the latest intact checkpoint and damaged revisions. Inspect lists task records and corrupt IDs. Keep bulk inspection outside normal model context. |
 | `plan` | `task`, `query`, optional `used`, `step`, and optional `budget`. Override `window`, `instructions`, `generation`, `current`, `recent`, `pruneAt`, `compactAt`, `consolidateAt`, `continueAt`, and `checkpointEvery`. |
@@ -51,7 +67,7 @@ To keep logs out of prompts, pipe an authorized command through the bounded raw-
 
 ```sh
 set -o pipefail
-bun test 2>&1 | bun "$optimizer" capture retry
+bun test 2>&1 | bun /absolute/path/to/ADAPTIVE-CONTEXT-OPTIMIZER/cli.ts capture retry
 ```
 
 Add `--retain` for approved raw logs up to 256 KiB. The extraction input limit is 16 MiB. For larger logs, use an approved private artifact and retain its source reference. Inspect exact lines whenever a check depends on them.
@@ -62,4 +78,12 @@ An overflow leaves protected records intact. Inspect the returned task ID and re
 
 For database-level recovery, stop writers and point `CONTEXT_OPTIMIZER_DB` at a known-good private backup for the same workspace. Keep local backups separate from version control and use a consistent SQLite backup or a closed-database copy. Erasure operates on the active database and does not erase independent backups or Codex transcripts.
 
-Rollback consists of starting Codex without the MCP overrides and removing any workspace skill copy you installed. The database remains inspectable by CLI or can be erased per task. Existing Codex binaries, provider settings, and global hooks are outside the installer.
+To disable the integration, remove the `[mcp_servers.adaptive_context]` table and any skill copy you installed in the target workspace, then start a new Codex session. The database remains inspectable by CLI and supports per-task erasure.
+
+## Contributing
+
+See the [contributor guide](CONTRIBUTING.md) for local checks and useful bug reports. If this solves a problem you have with long Codex sessions, star the repo so you can find it again.
+
+## License
+
+[MIT](LICENSE)

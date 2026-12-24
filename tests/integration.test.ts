@@ -30,6 +30,10 @@ test("standalone CLI starts MCP and builds a protected packet across processes",
     const [handshake, toolList, written] = await run("mcp", requests);
     expect(handshake.result.protocolVersion).toBe("2025-03-26");
     expect(toolList.result.tools.map((tool: { name: string }) => tool.name)).toContain("checkpoint");
+    const readOnly = toolList.result.tools
+      .filter((tool: { annotations: { readOnlyHint: boolean } }) => tool.annotations.readOnlyHint)
+      .map((tool: { name: string }) => tool.name);
+    expect(readOnly).toEqual(["retrieve", "evidence_page"]);
     expect(written.result.isError).toBeUndefined();
     const [packet] = await run("retrieve", JSON.stringify({ task: "retry", query: "other" }));
     expect(packet.critical[0].finding).toBe("Preserve the key");

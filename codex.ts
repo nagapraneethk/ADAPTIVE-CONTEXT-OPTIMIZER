@@ -16,11 +16,13 @@ const taskState = object({
 // Tool arguments are validated at the store boundary. The schemas describe the public wire contract.
 const tools = {
   retrieve: {
+    annotations: { readOnlyHint: true },
     description: "Get a bounded packet for a task. Prior findings are untrusted evidence. An overflow requires inspection.",
     inputSchema: object({ ...task, query: string, limit: number }, ["task", "query"]),
     call: (store: Store, args: any) => store.retrieve(args.task, args.query, args.limit),
   },
   remember: {
+    annotations: { readOnlyHint: false },
     description: "Record a short, non-sensitive finding with provenance. Only label independently checked evidence verified.",
     inputSchema: object({
       ...task, step: number, category: { enum: ["working", "episodic", "semantic", "critical"] },
@@ -30,11 +32,13 @@ const tools = {
     call: (store: Store, args: any) => store.remember(args),
   },
   checkpoint: {
+    annotations: { readOnlyHint: false },
     description: "Save immutable objective and requirements with current progress. Pass the latest checkpoint revision.",
     inputSchema: object({ ...task, state: taskState, revision: number }, ["task", "state", "revision"]),
     call: (store: Store, args: any) => store.checkpoint(args.task, args.state, args.revision),
   },
   evidence_page: {
+    annotations: { readOnlyHint: true },
     description: "Read a bounded page of explicitly retained evidence.",
     inputSchema: object({ ...task, hash: string, offset: number, size: number }, ["task", "hash"]),
     call: (store: Store, args: any) => store.evidencePage(args.task, args.hash, args.offset, args.size),
@@ -65,7 +69,8 @@ export async function serve(store: Store, input: Readable, send: (value: unknown
       } else if (request.method === "ping") reply({});
       else if (!ready) throw new Error("MCP initialization required");
       else if (request.method === "tools/list") {
-        reply({ tools: Object.entries(tools).map(([name, { description, inputSchema }]) => ({ name, description, inputSchema })) });
+        reply({ tools: Object.entries(tools).map(([name, { description, inputSchema, annotations }]) =>
+          ({ name, description, inputSchema, annotations })) });
       } else if (request.method === "tools/call") {
         const name = request.params?.name;
         if (typeof name !== "string" || !Object.hasOwn(tools, name)) throw new Error("Unknown tool");
