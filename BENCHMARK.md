@@ -37,3 +37,23 @@ bun benchmark.ts 1 4
 ```
 
 Hybrid has 33.4% lower estimated fixture input than selective and 20.29 successful fixtures per million estimated input tokens versus 13.51. A single fixture outcome does not estimate a production success rate. The real inference pair above covers the final request only.
+
+## v0.2.0 candidate comparison
+
+The original v0.1.0 output is frozen in `benchmarks/baselines/0.1.0.json`. The deterministic regression gate reproduces all six rows without regression. Hybrid estimated inputs remain 49,277, not a newly claimed token saving.
+
+Paired local retrieval improved from 63.65 ms to 30.43 ms median at 10,000 records with equal selected evidence; 31 alternating samples after warmup on macOS arm64/Bun 1.2.22. See [RELEASE_VALIDATION.md](RELEASE_VALIDATION.md) for the complete comparison. The initial audit could not initialize inference or native app-server smoke; later user-run checks passed. The later user-run direct version comparison and multi-stage cohort also passed (see RELEASE_VALIDATION.md); the candidate remains on hold for hosted CI.
+
+## Expanded validation methodology
+
+`benchmarks/results/0.2.0-user-live-pairs.json` records the user's five repeated pairs, before runner isolation changes. All ten passed. Mean input dropped 14.00%, but the hybrid median dropped 2.50% and a single unusually low hybrid run drives most of the mean improvement. The raw trace is unavailable: no root cause is established. The automatic report retains and flags unusual values rather than deleting them.
+
+```sh
+bun benchmarks/report.ts benchmarks/results/0.2.0-user-live-pairs.json
+bun live-benchmark.ts gpt-5.6-sol version 3 /path/to/frozen-v0.1.0
+bun benchmarks/agent-benchmark.ts gpt-5.6-sol 3 /path/to/frozen-v0.1.0
+```
+
+The version mode compares the same hybrid strategy in the archived and candidate engines. The agent diagnostic benchmark uses three separate real model calls: source inspection via shell, independent check execution, then exact structured synthesis from prior validated observations, using a fresh directory per stage. It compares explicit full observation history against each engine's retrieved packet with paired fixture references and rotating order. This is not a native persistent Codex thread or a full edit-and-test software engineering benchmark. Local optimizer overhead is included in elapsed time. A failed or missing stage means the task fails; no fabricated usage. The comparison needs at least three complete correct observations in each arm and reports explicit median non-regression guardrails. See RELEASE_VALIDATION.md.
+
+Optionally set all three environment variables `ACO_INPUT_USD_PER_MTOK`, `ACO_CACHED_USD_PER_MTOK`, and `ACO_OUTPUT_USD_PER_MTOK` to applicable USD per million token rates. No provider price or subscription-credit equivalence is assumed. Estimated cost = (uncached input × input rate + cached input × cached rate + output × output rate) / 1,000,000. Without all rates, price estimates remain null (partial pricing is rejected). Summaries include median, mean, range, p95, cached fraction, and measured/successful sample counts.

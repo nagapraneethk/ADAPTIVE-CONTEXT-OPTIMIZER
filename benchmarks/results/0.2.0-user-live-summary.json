@@ -1,0 +1,122 @@
+{
+  "scope": "final inference after 100 synthetic operations; original runner, before isolation improvements",
+  "rates": null,
+  "summary": [
+    {
+      "strategy": "selective",
+      "attempted": 5,
+      "measuredComplete": 5,
+      "passed": 5,
+      "input": {
+        "mean": 66940.2,
+        "median": 66938,
+        "min": 66784,
+        "max": 67155,
+        "p95": 67155
+      },
+      "cached": {
+        "mean": 41012,
+        "median": 41012,
+        "min": 41012,
+        "max": 41012,
+        "p95": 41012
+      },
+      "uncached": {
+        "mean": 25928.2,
+        "median": 25926,
+        "min": 25772,
+        "max": 26143,
+        "p95": 26143
+      },
+      "output": {
+        "mean": 465.6,
+        "median": 438,
+        "min": 302,
+        "max": 755,
+        "p95": 755
+      },
+      "total": {
+        "mean": 67405.8,
+        "median": 67376,
+        "min": 67086,
+        "max": 67910,
+        "p95": 67910
+      },
+      "elapsedMs": {
+        "mean": 19491.730466800003,
+        "median": 20014.768917,
+        "min": 16608.624125,
+        "max": 22001.430042,
+        "p95": 22001.430042
+      },
+      "cacheFraction": {
+        "mean": 0.612668431838961,
+        "median": 0.6126863664883923,
+        "min": 0.610706574342938,
+        "max": 0.6140991854336368,
+        "p95": 0.6140991854336368
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    },
+    {
+      "strategy": "hybrid",
+      "attempted": 5,
+      "measuredComplete": 5,
+      "passed": 5,
+      "input": {
+        "mean": 57567.2,
+        "median": 65265,
+        "min": 26752,
+        "max": 65347,
+        "p95": 65347
+      },
+      "cached": {
+        "mean": 33709.2,
+        "median": 40214,
+        "min": 10752,
+        "max": 40218,
+        "p95": 40218
+      },
+      "uncached": {
+        "mean": 23858,
+        "median": 25066,
+        "min": 16000,
+        "max": 28043,
+        "p95": 28043
+      },
+      "output": {
+        "mean": 371.6,
+        "median": 382,
+        "min": 271,
+        "max": 488,
+        "p95": 488
+      },
+      "total": {
+        "mean": 57938.8,
+        "median": 65666,
+        "min": 27029,
+        "max": 65787,
+        "p95": 65787
+      },
+      "elapsedMs": {
+        "mean": 17865.2224498,
+        "median": 18566.198291,
+        "min": 14933.280042,
+        "max": 20517.63125,
+        "p95": 20517.63125
+      },
+      "cacheFraction": {
+        "mean": 0.5638753204810729,
+        "median": 0.615437587035365,
+        "min": 0.4019138755980861,
+        "max": 0.6161648663142573,
+        "p95": 0.6161648663142573
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": [
+        1
+      ]
+    }
+  ]
+}

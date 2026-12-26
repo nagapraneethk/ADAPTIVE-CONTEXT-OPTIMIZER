@@ -1,0 +1,27 @@
+# Changelog
+
+## 0.2.0 — release candidate, not promoted (2026-12-24)
+
+### Fixed
+- Source deduplication fingerprints the exact file revision, range and path. The returned `hash` is now the page identity; `fileHash` is the SHA-256 provenance. Old file-only hashes force a fresh preview.
+- Usage aggregation detects an unfinished turn after earlier successful turns and unmatched completions after a start. Completion-only exports remain supported with their documented limitation.
+- Shared CLI and MCP schemas enforce required keys, types, and unknown-field rejection. Errors are structured and avoid echoing input.
+- Retrieval incrementally accounts for exact serialized UTF-8 bytes, rather than repeatedly encoding the entire working packet. Overflow metadata is explicitly outside the successful packet budget.
+- Record, lifecycle and checkpoint retrieval uses one SQLite read transaction.
+
+### Added
+- Additive transactional database schema v2 migration; preserves all schema-v1 findings, checkpoints, retained evidence and receipts.
+- Explicit, reversible critical finding resolution with a reason, matching ID confirmation and durable lifecycle history. Resolved originals remain inspectable; corrupt lifecycle history fails safe to active.
+- Centralized version information, frozen baseline, deterministic regression gate and paired local performance runner.
+- Nine additional regression tests and CI benchmark validation.
+
+### Benchmark validation follow-up
+- Added cache-aware reporting, robust median comparison, prompt fingerprinting, frozen source verification and a three-stage real-inference diagnostic harness.
+- Preserved user-supplied live results, flagged unexplained variation, and reran paired local performance.
+
+### Release status
+Local checks, native compaction, direct version comparison (6/6 calls), and the three-stage diagnostic cohort (9/9 tasks; 27/27 calls) pass. The latter two were run separately by the user on December 26. Hosted CI is not run; do not promote or advance to 0.3.0 until it passes. No longitudinal live token savings claim is made.
+
+## 0.1.0 — developer preview
+
+Original public baseline: `1c1f5fc910422046a0fed8648d51d701c33ef37d`.

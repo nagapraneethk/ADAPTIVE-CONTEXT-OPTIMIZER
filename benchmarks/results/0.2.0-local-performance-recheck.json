@@ -1,0 +1,57 @@
+{
+  "environment": {
+    "bun": "1.2.22",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "samples": 31,
+  "passed": true,
+  "improved": true,
+  "failures": [],
+  "report": [
+    {
+      "records": 100,
+      "baseline": {
+        "medianMs": 0.6394999999999982,
+        "p95Ms": 0.7924170000000004
+      },
+      "candidate": {
+        "medianMs": 0.31579199999998764,
+        "p95Ms": 0.36325000000002206
+      }
+    },
+    {
+      "records": 1000,
+      "baseline": {
+        "medianMs": 5.977874999999983,
+        "p95Ms": 7.217624999999998
+      },
+      "candidate": {
+        "medianMs": 2.59779199999997,
+        "p95Ms": 3.8439169999999763
+      }
+    },
+    {
+      "records": 5000,
+      "baseline": {
+        "medianMs": 31.53049999999996,
+        "p95Ms": 45.215000000000146
+      },
+      "candidate": {
+        "medianMs": 14.736957999999959,
+        "p95Ms": 18.655249999999796
+      }
+    },
+    {
+      "records": 10000,
+      "baseline": {
+        "medianMs": 62.940916000000016,
+        "p95Ms": 86.78600000000006
+      },
+      "candidate": {
+        "medianMs": 30.478374999999687,
+        "p95Ms": 39.513916000000336
+      }
+    }
+  ]
+}

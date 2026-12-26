@@ -45,3 +45,11 @@ The installed [Token Optimizer](https://github.com/alexgreensh/token-optimizer) 
 ## Remaining validation
 
 The offline suite exercises interrupted retrieval and a fresh process. The separate [native compaction check](compact-smoke.ts) uses the Codex app-server protocol and checks that an externally seeded finding is returned through MCP after a completed manual compaction. The simple lexical ranking and task-scoped full record scan are sized for hundreds of operations. Workloads with thousands of active findings, malicious same-account filesystem races, and end-to-end completion rates across real repositories need separate measurement.
+
+## v0.2.0 candidate architecture delta
+
+The database schema v2 is an additive migration that creates a critical lifecycle event journal. Critical facts remain immutable and inspectable. Explicit resolution with matching record ID can remove a resolved fact from the active packet; reactivation restores it. Corrupt events fail safe to active. Schema v1 records are not rewritten. The original database version remains recoverable from a consistent pre-upgrade backup.
+
+Retrieval reads records, lifecycle and checkpoint state in one SQLite read transaction, then applies file freshness checks and ranks evidence. Incremental serialized byte accounting produces the same selected items without repeatedly serializing the whole packet. This does not replace native Codex compaction.
+
+CLI and MCP share runtime schemas and typed public errors. Source page identity includes file, content digest, start and count; the whole-file hash remains explicit provenance.

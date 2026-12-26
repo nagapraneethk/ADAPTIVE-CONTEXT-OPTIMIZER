@@ -23,3 +23,5 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun test
+      - run: bun benchmarks/gate.ts
+      - run: bun benchmarks/report.ts benchmarks/results/0.2.0-user-live-pairs.json

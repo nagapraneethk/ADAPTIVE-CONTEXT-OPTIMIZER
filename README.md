@@ -87,3 +87,20 @@ See the [contributor guide](CONTRIBUTING.md) for local checks and useful bug rep
 ## License
 
 [MIT](LICENSE)
+
+## 0.2.0 release candidate
+
+This development candidate has **not** been promoted to stable. See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), and [RELEASE_VALIDATION.md](RELEASE_VALIDATION.md).
+Run `bun cli.ts --version`, `bun test` and `bun benchmarks/gate.ts`.
+
+Source previews now return `hash` (page identity for the same file/range/revision) and `fileHash` (source-content provenance). Supply the prior page `hash` as `knownHash`; a previous v0.1.0 whole-file digest will safely force a new preview.
+
+A retrieval `limit` bounds successful packet JSON, excluding protocol framing. An overflow returns small diagnostic metadata even when the limit is zero, so callers can recover rather than silently lose protected records.
+
+Critical memory is active by default. The local CLI supports:
+- `critical-history`: JSON with `task`; chronological lifecycle entries, not the underlying facts.
+- `critical-transition`: JSON with `task`, critical finding `id`, `state` (`active` or `resolved`), a non-sensitive `reason`, and `confirm` equal to the exact finding ID. Resolve only after an authorized review confirms it is no longer required. The original stays in `inspect`; reactivation returns it to normal retrieval. Re-remembering an identical resolved record reports `resolved: true`; use explicit reactivation when necessary. Damaged lifecycle history keeps the record active.
+
+Before upgrading a persistent store, stop writers and take a private, consistent database backup. Schema v1 is upgraded transactionally to v2 on open. Older binaries refuse v2; rollback by restoring the original v1 backup using a separate database path. New writes made after upgrade are not in that older backup. No migration occurs on a workspace mismatch.
+
+CLI errors write a structured `{code,message}` object to stderr with nonzero exit status. MCP tool errors retain standard `isError` and text content containing the structured error. Usage aggregation marks interrupted traces incomplete if start events are present; completion-only exports cannot prove no later turn was omitted.

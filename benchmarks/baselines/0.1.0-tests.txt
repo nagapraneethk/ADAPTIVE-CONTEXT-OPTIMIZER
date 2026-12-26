@@ -1,0 +1,18 @@
+bun test v1.2.22 (6bafe260)
+
+tests/store.test.ts:
+(pass) continuity through 200 operations, checkpoint CAS, compaction and task isolation [137.91ms]
+(pass) retrieval distinguishes stale critical files, conflicting hypotheses and unavailable paths [4.73ms]
+(pass) retrieval falls back to its prior intact checkpoint and reports damaged critical records [3.59ms]
+(pass) evidence preserves terminal failures and only offers reuse against declared unchanged inputs [10.24ms]
+(pass) privacy refuses likely credentials, private paths and implicit deletion [3.19ms]
+
+tests/integration.test.ts:
+(pass) standalone CLI starts MCP and builds a protected packet across processes [122.40ms]
+(pass) usage only counts reported Codex tokens and marks failed or incomplete traces [2.59ms]
+(pass) six replay strategies expose context overflow, working retention, cost and duplication [81.74ms]
+
+ 8 pass
+ 0 fail
+ 57 expect() calls
+Ran 8 tests across 2 files. [518.00ms]

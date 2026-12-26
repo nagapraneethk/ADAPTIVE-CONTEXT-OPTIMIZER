@@ -1,0 +1,17 @@
+{
+  "source": "User-supplied terminal output, December 24 2026; not independently rerun",
+  "model": "gpt-5.6-sol",
+  "scope": "final inference after 100 synthetic operations; original runner, before isolation improvements",
+  "runs": [
+    {"strategy":"selective","pair":1,"inputTokens":66847,"cachedTokens":41012,"outputTokens":363,"elapsedMs":17771.057584,"measured":true,"complete":true,"passed":true},
+    {"strategy":"hybrid","pair":1,"inputTokens":26752,"cachedTokens":10752,"outputTokens":277,"elapsedMs":14933.280042,"measured":true,"complete":true,"passed":true},
+    {"strategy":"hybrid","pair":2,"inputTokens":65188,"cachedTokens":37145,"outputTokens":271,"elapsedMs":16338.056958,"measured":true,"complete":true,"passed":true},
+    {"strategy":"selective","pair":2,"inputTokens":66784,"cachedTokens":41012,"outputTokens":302,"elapsedMs":16608.624125,"measured":true,"complete":true,"passed":true},
+    {"strategy":"selective","pair":3,"inputTokens":67155,"cachedTokens":41012,"outputTokens":755,"elapsedMs":22001.430042,"measured":true,"complete":true,"passed":true},
+    {"strategy":"hybrid","pair":3,"inputTokens":65265,"cachedTokens":40214,"outputTokens":488,"elapsedMs":20517.63125,"measured":true,"complete":true,"passed":true},
+    {"strategy":"hybrid","pair":4,"inputTokens":65347,"cachedTokens":40217,"outputTokens":440,"elapsedMs":18566.198291,"measured":true,"complete":true,"passed":true},
+    {"strategy":"selective","pair":4,"inputTokens":66938,"cachedTokens":41012,"outputTokens":438,"elapsedMs":21062.771666,"measured":true,"complete":true,"passed":true},
+    {"strategy":"selective","pair":5,"inputTokens":66977,"cachedTokens":41012,"outputTokens":470,"elapsedMs":20014.768917,"measured":true,"complete":true,"passed":true},
+    {"strategy":"hybrid","pair":5,"inputTokens":65284,"cachedTokens":40218,"outputTokens":382,"elapsedMs":18970.945708,"measured":true,"complete":true,"passed":true}
+  ]
+}

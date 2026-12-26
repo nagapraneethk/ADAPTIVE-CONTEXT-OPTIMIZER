@@ -1,0 +1,44 @@
+{
+  "model": "gpt-5.6-sol",
+  "scope": "final inference after 100 synthetic operations",
+  "runs": [
+    {
+      "strategy": "selective",
+      "exitCode": 1,
+      "elapsedMs": 1173.44225,
+      "measured": false,
+      "complete": false,
+      "turns": 0,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 0,
+      "cachedTokens": 0,
+      "outputTokens": 0,
+      "passed": false,
+      "initializationRefused": true
+    },
+    {
+      "strategy": "hybrid",
+      "exitCode": 1,
+      "elapsedMs": 556.5914590000002,
+      "measured": false,
+      "complete": false,
+      "turns": 0,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 0,
+      "cachedTokens": 0,
+      "outputTokens": 0,
+      "passed": false,
+      "initializationRefused": true
+    }
+  ]
+}

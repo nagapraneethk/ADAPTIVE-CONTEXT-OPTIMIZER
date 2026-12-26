@@ -1,0 +1,213 @@
+{
+  "baseline": {
+    "contextWindow": 32000,
+    "samples": 1,
+    "medianToolOutputBytes": 8016,
+    "pricing": {
+      "input": 1,
+      "output": 4
+    }
+  },
+  "passed": true,
+  "failures": [],
+  "results": [
+    {
+      "strategy": "full",
+      "before": {
+        "steps": 100,
+        "inputTokens": 10134676,
+        "outputTokens": 402,
+        "peakTokens": 200521,
+        "peakUtilization": 6.26628125,
+        "retainedAt100": true,
+        "taskCompleted": false,
+        "completionRate": 0,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 10.136284,
+        "successfulTasksPerMillionInputTokens": 0
+      },
+      "after": {
+        "steps": 100,
+        "inputTokens": 10134676,
+        "outputTokens": 402,
+        "peakTokens": 200521,
+        "peakUtilization": 6.26628125,
+        "retainedAt100": true,
+        "taskCompleted": false,
+        "completionRate": 0,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 10.136284,
+        "successfulTasksPerMillionInputTokens": 0
+      }
+    },
+    {
+      "strategy": "sliding",
+      "before": {
+        "steps": 100,
+        "inputTokens": 1561136,
+        "outputTokens": 402,
+        "peakTokens": 16194,
+        "peakUtilization": 0.5060625,
+        "retainedAt100": false,
+        "taskCompleted": false,
+        "completionRate": 0,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 1.562744,
+        "successfulTasksPerMillionInputTokens": 0
+      },
+      "after": {
+        "steps": 100,
+        "inputTokens": 1561136,
+        "outputTokens": 402,
+        "peakTokens": 16194,
+        "peakUtilization": 0.5060625,
+        "retainedAt100": false,
+        "taskCompleted": false,
+        "completionRate": 0,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 1.562744,
+        "successfulTasksPerMillionInputTokens": 0
+      }
+    },
+    {
+      "strategy": "summary",
+      "before": {
+        "steps": 100,
+        "inputTokens": 948480,
+        "outputTokens": 402,
+        "peakTokens": 20315,
+        "peakUtilization": 0.63484375,
+        "retainedAt100": false,
+        "taskCompleted": false,
+        "completionRate": 0,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 0.950088,
+        "successfulTasksPerMillionInputTokens": 0
+      },
+      "after": {
+        "steps": 100,
+        "inputTokens": 948480,
+        "outputTokens": 402,
+        "peakTokens": 20315,
+        "peakUtilization": 0.63484375,
+        "retainedAt100": false,
+        "taskCompleted": false,
+        "completionRate": 0,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 0.950088,
+        "successfulTasksPerMillionInputTokens": 0
+      }
+    },
+    {
+      "strategy": "selective",
+      "before": {
+        "steps": 100,
+        "inputTokens": 74021,
+        "outputTokens": 430,
+        "peakTokens": 1312,
+        "peakUtilization": 0.041,
+        "retainedAt100": true,
+        "taskCompleted": true,
+        "completionRate": 1,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 0.075741,
+        "successfulTasksPerMillionInputTokens": 13.509679685494657
+      },
+      "after": {
+        "steps": 100,
+        "inputTokens": 74021,
+        "outputTokens": 430,
+        "peakTokens": 1312,
+        "peakUtilization": 0.041,
+        "retainedAt100": true,
+        "taskCompleted": true,
+        "completionRate": 1,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 0.075741,
+        "successfulTasksPerMillionInputTokens": 13.509679685494657
+      }
+    },
+    {
+      "strategy": "retrieval",
+      "before": {
+        "steps": 100,
+        "inputTokens": 288769,
+        "outputTokens": 430,
+        "peakTokens": 2942,
+        "peakUtilization": 0.0919375,
+        "retainedAt100": true,
+        "taskCompleted": true,
+        "completionRate": 1,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 0.290489,
+        "successfulTasksPerMillionInputTokens": 3.4629755964109723
+      },
+      "after": {
+        "steps": 100,
+        "inputTokens": 288769,
+        "outputTokens": 430,
+        "peakTokens": 2942,
+        "peakUtilization": 0.0919375,
+        "retainedAt100": true,
+        "taskCompleted": true,
+        "completionRate": 1,
+        "toolCalls": 100,
+        "duplicateOperations": 10,
+        "avoidedOperations": 0,
+        "estimatedCostUSD": 0.290489,
+        "successfulTasksPerMillionInputTokens": 3.4629755964109723
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "before": {
+        "steps": 100,
+        "inputTokens": 49277,
+        "outputTokens": 430,
+        "peakTokens": 536,
+        "peakUtilization": 0.01675,
+        "retainedAt100": true,
+        "taskCompleted": true,
+        "completionRate": 1,
+        "toolCalls": 90,
+        "duplicateOperations": 0,
+        "avoidedOperations": 10,
+        "estimatedCostUSD": 0.050997,
+        "successfulTasksPerMillionInputTokens": 20.293443188505794
+      },
+      "after": {
+        "steps": 100,
+        "inputTokens": 49277,
+        "outputTokens": 430,
+        "peakTokens": 536,
+        "peakUtilization": 0.01675,
+        "retainedAt100": true,
+        "taskCompleted": true,
+        "completionRate": 1,
+        "toolCalls": 90,
+        "duplicateOperations": 0,
+        "avoidedOperations": 10,
+        "estimatedCostUSD": 0.050997,
+        "successfulTasksPerMillionInputTokens": 20.293443188505794
+      }
+    }
+  ]
+}

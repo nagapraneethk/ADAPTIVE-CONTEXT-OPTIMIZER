@@ -1,0 +1,53 @@
+# 0.2.0 release validation
+
+Updated: 2026-12-26. Candidate based on public commit `1c1f5fc910422046a0fed8648d51d701c33ef37d`.
+
+**Status: HOLD pending hosted CI — local and user-run live gates passed. No release or version bump.**
+
+| Gate | Status | Evidence |
+|---|---|---|
+| Original and expanded regression tests | PASS | 21 tests, 630 assertions, including benchmark controls |
+| Deterministic replay | PASS | Six frozen baseline rows non-regressed |
+| Paired local performance | PASS | 31 alternating samples per dataset, identical selected evidence |
+| v1 -> v2 migration / rollback | PASS | Prior migration and original CLI backup checks, regression suite |
+| Original final-inference live benchmark | PASS (user-run) | Five runs per strategy, all correct; raw metrics in results directory |
+| Native compaction | PASS (user-run) | Completed before and after, observed compaction, MCP exact evidence, no unexpected tools |
+| Low-token outlier | OPEN | Flagged; original raw event logs absent, no defensible causal conclusion |
+| Frozen version-to-version final inference | PASS (user-run) | 6 of 6 complete; all median non-regression guardrails pass |
+| Real three-stage diagnostic cohort | PASS (user-run) | 9 of 9 tasks and 27 of 27 stages complete; median guardrails pass |
+| Hosted CI | NOT RUN | No Git metadata, GitHub host resolution blocked, gh absent |
+| Real-repository longitudinal savings | UNMEASURED | Controlled read-only diagnostic harness is not full coding evaluation |
+
+## Verified baseline and local performance
+
+The original downloaded ZIP matched the frozen SHA-256 exactly and its archive comment contained the recorded public commit. Both runner source hashes are now checked before importing old source. Fresh measurement from a separate extraction, with 31 alternating samples after warmup, macOS arm64/Bun 1.2.22:
+
+| Records | v0.1 median (ms) | v0.2 median (ms) | v0.1 p95 (ms) | v0.2 p95 (ms) |
+|---:|---:|---:|---:|---:|
+| 100 | 0.6395 | 0.3158 | 0.7924 | 0.3633 |
+| 1,000 | 5.9779 | 2.5978 | 7.2176 | 3.8439 |
+| 5,000 | 31.5305 | 14.7370 | 45.2150 | 18.6552 |
+| 10,000 | 62.9409 | 30.4784 | 86.7860 | 39.5139 |
+
+51.58% lower median at 10,000 records, identical selected findings. These are local in-memory SQLite results, not production guarantees.
+
+## Investigating token variance
+
+The user supplied ten correct final-inference runs; the hybrid's 26,752-input observation is 59.01% below its 65,265 median. It had 10,752 cached inputs and 16,000 uncached inputs. The original runner did not preserve per-run prompt fingerprints, configuration or raw trace. Cache differences alone do not explain a drop in total reported input. Possible configuration/system-context variations or usage-report variations are hypotheses only, not established causes. Keep every observation; report medians and flag deviations over 20%. Selective median input 66,938 vs hybrid 65,265 (-2.50%); median total 67,376 vs 65,666 (-2.54%). Mean input savings 14.00% are sensitive to the unusually low run. The improved runner fixes prompt bytes within a cohort and disables user configuration, saved memories, web search and subagents; run provenance and completeness are emitted. Differences between models, provider-side context and cache are not fully controllable.
+
+## User-run live validation (2026-12-26)
+
+Both output objects were captured from the user-provided terminal output in the results directory: `0.2.0-user-version-live.json` and `0.2.0-user-agent-live.json`. Their candidate store SHA-256 matches the current source, and their baseline store SHA-256 matches the frozen source record. All 33 measured model calls completed successfully. Both reports returned `passed: true` and `comparison.nonRegression: true`.
+
+| Metric (median) | Final inference v0.1 | Final inference v0.2 | Three-stage v0.1 | Three-stage v0.2 |
+|---|---:|---:|---:|---:|
+| Input tokens | 21,305 | 21,301 | 107,020 | 107,012 |
+| Uncached input | 21,305 | 309 | 36,431 | 36,425 |
+| Total tokens | 21,340 | 21,336 | 107,502 | 107,527 |
+| Wall time (s) | 5.987 | 6.194 | 28.845 | 30.584 |
+
+The three-stage history control consumed 107,030 total tokens (median), less than either optimizer. Cache conditions varied across final-inference runs, so the large observed uncached-input reduction is not attributable solely to the engine. The 5% usage and 20% median latency guardrails are descriptive; small samples do not prove statistical equivalence. Estimated monetary costs are unmeasured (rates null). No claim of additional material live token savings is made. The older managed-environment attempt files remain as historical blocked attempts; the later external runs passed.
+
+## Remaining release gate
+
+Hosted CI must pass on the intended release commit before merging/tagging. Preserve the frozen baseline. The current directory has no Git metadata; GitHub DNS resolution failed and GitHub CLI is absent in this managed environment. Local tests can pass without proving hosted CI. No remote writes or tags have occurred. Do not advance to v0.3.0 before promotion.
