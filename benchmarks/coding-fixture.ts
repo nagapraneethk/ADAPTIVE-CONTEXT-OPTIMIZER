@@ -32,7 +32,10 @@ export const diagnosis=(f:CodingFixture)=>({file:"logic.ts",symbol:f.name,cause:
 export const completed=(f:CodingFixture)=>({...diagnosis(f),result:"verified"});
 export function codingReportMatches(answer:string, expected:Record<string,string>) {
   try {
-    const parsed=JSON.parse(answer.trim());
+    const text=answer.trim();
+    // Exact JSON or one fenced JSON object; arbitrary surrounding text is rejected.
+    const fenced=text.match(/^\`\`\`(?:json)?\s*\n([\s\S]*?)\n\`\`\`$/i);
+    const parsed=JSON.parse(fenced?fenced[1]:text);
     return parsed && typeof parsed==="object" && !Array.isArray(parsed) &&
       Object.keys(parsed).length===Object.keys(expected).length &&
       Object.entries(expected).every(([k,v])=>parsed[k]===v && Object.hasOwn(parsed,k));

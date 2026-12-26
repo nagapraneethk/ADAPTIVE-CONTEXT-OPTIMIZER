@@ -22,7 +22,15 @@ const strategies=["native","v0.2.0","candidate"] as const;
 const runOK=(r:Awaited<ReturnType<typeof infer>>)=>r.exitCode===0 && !r.timedOut && r.measured && r.complete && r.unexpectedTools===0;
 const ranTest=(r:Awaited<ReturnType<typeof infer>>,success:boolean)=>r.commands.some(c=>
   /\bbun\s+test\b/.test(c.command) && c.exitCode!==null && (success ? c.exitCode===0 && c.status==="completed" : c.exitCode!==0));
-const readSource=(r:Awaited<ReturnType<typeof infer>>)=>r.commands.some(c=>c.exitCode===0 && /\blogic\.ts\b/.test(c.command));
+const readSource=(r:Awaited<ReturnType<typeof infer>>)=>r.commands.some(c=>c.exitCode===0 && c.status==="completed" && /\bcat\s+logic\.ts\s+logic\.test\.ts\b/.test(c.command));
+const evidence=(r:Awaited<ReturnType<typeof infer>>, expected:Record<string,string>)=>({
+  validRun:runOK(r), sourceRead:readSource(r), failedTest:ranTest(r,false), passedTest:ranTest(r,true),
+  exactReport:codingReportMatches(r.answer,expected), commandEvidence:r.commands.map(c=>({
+    sourceRead:/\bcat\s+logic\.ts\s+logic\.test\.ts\b/.test(c.command),
+    test:/\bbun\s+test\b/.test(c.command),exitCode:c.exitCode,status:c.status,
+  })),
+});
+const separate="Execute each shell command as its own tool call, not a combined shell command. First run exactly cat logic.ts logic.test.ts, then separately run bun test logic.test.ts. The first test must exit nonzero. ";
 const labels=codingFixtures.map(f=>f.cause).join(", ");
 const schemaText='Return only a JSON object with keys file, symbol, cause; cause must be one of '+labels+'.';
 const finalText='Return only a JSON object with keys file, symbol, cause, result; result must be "verified" only after tests pass. Cause must be one of '+labels+'.';
@@ -52,22 +60,27 @@ async function execute(strategy:typeof strategies[number],f:CodingFixture,pair:n
   }
   try {
     if(strategy==="native"){
-      const prompt=objective+"\nRead logic.ts and logic.test.ts, run bun test logic.test.ts (observe the failure), fix only logic.ts, then run bun test logic.test.ts again. "+finalText;
+      const prompt=objective+"\n"+separate+"Fix only logic.ts, then separately run bun test logic.test.ts again. "+finalText;
       const result=await infer(model,prompt,project,"workspace-write");
-      const editOk=runOK(result)&&readSource(result)&&ranTest(result,false)&&ranTest(result,true)&&codingReportMatches(result.answer,completed(f));
-      if(editOk)grade=await gradeCodingFixture(project,f,gradeDir);
-      stages.push({stage:"native",...publicRun(result),passed:editOk&&grade?.passed===true});
+      const observed=evidence(result,completed(f));
+      const firstFailure=result.commands.findIndex(c=>/\bbun\s+test\b/.test(c.command)&&c.exitCode!==null&&c.exitCode!==0);
+      const laterSuccess=result.commands.some((c,i)=>i>firstFailure&&/\bbun\s+test\b/.test(c.command)&&c.exitCode===0&&c.status==="completed");
+      const editOk=observed.validRun&&observed.sourceRead&&observed.failedTest&&laterSuccess&&observed.exactReport;
+      grade=await gradeCodingFixture(project,f,gradeDir);
+      stages.push({stage:"native",...publicRun(result),evidence:{...observed,laterSuccess},passed:editOk&&grade?.passed===true});
     } else {
-      const inspect=await infer(model,objective+"\nDo not edit yet. Read logic.ts and logic.test.ts, execute bun test logic.test.ts and diagnose the failure. "+schemaText,project);
-      const inspected=runOK(inspect)&&readSource(inspect)&&ranTest(inspect,false)&&codingReportMatches(inspect.answer,diagnosis(f))&&unchangedFixture(project,f);
-      stages.push({stage:"diagnose",...publicRun(inspect),passed:inspected});
+      const inspect=await infer(model,objective+"\nDo not edit yet. "+separate+"Diagnose the failure. "+schemaText,project);
+      const observed=evidence(inspect,diagnosis(f));
+      const unchanged=unchangedFixture(project,f);
+      const inspected=observed.validRun&&observed.sourceRead&&observed.failedTest&&observed.exactReport&&unchanged;
+      stages.push({stage:"diagnose",...publicRun(inspect),evidence:{...observed,unchanged},passed:inspected});
       if(inspected){
         remember(1,diagnosis(f));
-        const fix=await infer(model,objective+"\nUse the diagnosis below. Edit logic.ts and execute bun test logic.test.ts. "+finalText+context(),project,"workspace-write");
+        const fix=await infer(model,objective+"\nUse the diagnosis below. Edit logic.ts and execute bun test logic.test.ts as a separate shell command. "+finalText+context(),project,"workspace-write");
         const editOk=runOK(fix)&&ranTest(fix,true)&&codingReportMatches(fix.answer,completed(f));
-        if(editOk)grade=await gradeCodingFixture(project,f,gradeDir);
+        grade=await gradeCodingFixture(project,f,gradeDir);
         const fixed=editOk&&grade?.passed===true;
-        stages.push({stage:"edit-and-test",...publicRun(fix),passed:fixed});
+        stages.push({stage:"edit-and-test",...publicRun(fix),evidence:evidence(fix,completed(f)),passed:fixed});
         if(fixed){
           remember(2,completed(f));
           const finish=await infer(model,"Using only the prior observations, report the verified repair. Do not call any tools. "+finalText+context(),conclusion);
