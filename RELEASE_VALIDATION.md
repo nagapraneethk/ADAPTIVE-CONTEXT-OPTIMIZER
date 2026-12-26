@@ -55,3 +55,6 @@ PR #2 was verified as merged into main at `46818b7dc513dfdfb89ec241f0aa0584a57e7
 ## v0.3.0 candidate validation
 
 See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md). Six local gates passed on the phase-3 source; live final inference, live code editing and native compaction are unresolved. Run `bun benchmarks/v03-release-gate.ts` to evaluate exact-source reports. Never publish v0.3.0 based on v0.2.0 live evidence or phase-2 CI alone.
+
+## v0.3.0 verified candidate
+User-run corrected coding cohort, 2026-12-26: 9/9 tasks passed (21 measured calls), all independently graded. v0.2 vs v0.3 median input 174,215 -> 174,818 (+0.35%), uncached 40,150 -> 40,390 (+0.60%), elapsed 37,415.60 -> 36,226.60 ms (-3.18%). No inference-token savings claim. Prior final inference 6/6 and native compaction passed; all nine evidence gates passed. Correctness and local retrieval speed are the release improvements. The version-only runtime change is 0.3.0-dev -> 0.3.0, with unchanged store, CLI and benchmark harness; default schema remains 2. Hosted CI for this release commit and manual publication are pending.

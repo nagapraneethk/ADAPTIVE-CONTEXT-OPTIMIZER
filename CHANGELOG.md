@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0-dev — unreleased
+## 0.3.0 — release candidate (publication pending)
 
 - Reuse bounded, checksum-validated lexical record representations when SQLite returns identical row bytes and metadata.
 - Preserve recency scoring and cross-record conflicts while avoiding irrelevant record sorting.
@@ -12,7 +12,7 @@
 - Enable hosted CI on the v0.3.0 development branch with exact packet parity against the released v0.2.0 source.
 
 - Lazily compute cached lexical representations, use one-shot SHA-256 and avoid unnecessary arrays for unlinked findings. All phase-3 local scale and tail checks passed against v0.2.0.
-- Add verified v0.2 live comparison, real edit-and-test coding cohort with independent grading and a release evidence gate. Live verification remains blocked in the current environment; no stable promotion.
+- Add verified v0.2 live comparison, real edit-and-test coding cohort with independent grading and a release evidence gate. The corrected user-run cohort passed all nine coding tasks, six final-inference calls, and native compaction. All nine release gates passed before the version-only promotion; hosted release CI remains required.
 
 ## 0.2.0 — released 2026-12-26
 
