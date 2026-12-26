@@ -1,0 +1,1343 @@
+{
+  "model": "gpt-5.6-sol",
+  "scope": "three benign one-expression coding fixtures; native multi-tool control versus three fresh staged Codex calls with real edits and independent tests",
+  "configuration": "sandboxed temp fixtures, no user configuration, memories, subagents or web search; low effort; exact allowed source before independent execution",
+  "provenance": {
+    "candidate": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+    "baseline": "87515b3a34367f7dd2c59c841152b76f2eca8c4ec201cce78010ee5f08df0509",
+    "runner": "8860fb1ffdaf38102ecf72f969f2be57428ce4e4916d2ec2675c52134d7e0c19",
+    "harness": "7da18c7bd3e7d58bc469ba0cf5b9fda9fd69d51c1da92795d05c6644961c739d",
+    "fixtures": "97fc217c76312bb2a3ba76e7cd7a2fe8b905cc59cd633f8c8c028fe7de20c504"
+  },
+  "repeats": 3,
+  "rates": null,
+  "runs": [
+    {
+      "strategy": "native",
+      "pair": 1,
+      "fixture": "retry",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 5,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 133925,
+          "cachedTokens": 117686,
+          "outputTokens": 775,
+          "exitCode": 0,
+          "elapsedMs": 27160.46725,
+          "timedOut": false,
+          "promptBytes": 783,
+          "promptSha256": "63d39f266e90610f65a9d5291ce9012ac3291f6741e428e42bb3bc7c83364e52",
+          "unexpectedTools": 0,
+          "fileChanges": 2,
+          "initializationRefused": false,
+          "commandCount": 3,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ],
+            "laterSuccess": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 5,
+        "sourceSha256": "12e081dba78963836c6978a7e8aadfa1f7f0e5969fe495e94c26028f47afdfd1",
+        "graderOutputSha256": "e9ce94b921cf98fe60abd6a9e0c0fc0fcc5eb7488d33678dfb68bd5be1c96f52"
+      },
+      "memoryMs": 0,
+      "elapsedMs": 27188.778167,
+      "failure": null,
+      "inputTokens": 133925,
+      "cachedTokens": 117686,
+      "outputTokens": 775,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "v0.2.0",
+      "pair": 1,
+      "fixture": "retry",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64509,
+          "cachedTokens": 52112,
+          "outputTokens": 291,
+          "exitCode": 0,
+          "elapsedMs": 14970.903542,
+          "timedOut": false,
+          "promptBytes": 696,
+          "promptSha256": "5cf0bdde91c6589cb8c7c19ce118fab4149068118b20c3ad12cdffd00792c24a",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": false,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              }
+            ],
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "edit-and-test",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 88314,
+          "cachedTokens": 72618,
+          "outputTokens": 386,
+          "exitCode": 0,
+          "elapsedMs": 16709.375415999995,
+          "timedOut": false,
+          "promptBytes": 1077,
+          "promptSha256": "ace22c4195a6265eef2e6fb2ebf8dae74c4df1ba3165e1b6b1f85d79cea76320",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": false,
+            "failedTest": false,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": false,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21401,
+          "cachedTokens": 9344,
+          "outputTokens": 26,
+          "exitCode": 0,
+          "elapsedMs": 5700.606041999999,
+          "timedOut": false,
+          "promptBytes": 1069,
+          "promptSha256": "decccb64b6f6190b00afd944bc23f85f70bd949f94faa45b3ae9b990861c8ec7",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 5,
+        "sourceSha256": "12e081dba78963836c6978a7e8aadfa1f7f0e5969fe495e94c26028f47afdfd1",
+        "graderOutputSha256": "c18a11a8a2363d08c3bc46cc563459e90bf39c9a52b33ae577ea4c27f320ebe5"
+      },
+      "memoryMs": 5.506375000004482,
+      "elapsedMs": 37415.600667000006,
+      "failure": null,
+      "inputTokens": 174224,
+      "cachedTokens": 134074,
+      "outputTokens": 703,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 1,
+      "fixture": "retry",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64573,
+          "cachedTokens": 52140,
+          "outputTokens": 304,
+          "exitCode": 0,
+          "elapsedMs": 13480.080833,
+          "timedOut": false,
+          "promptBytes": 696,
+          "promptSha256": "5cf0bdde91c6589cb8c7c19ce118fab4149068118b20c3ad12cdffd00792c24a",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": false,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              }
+            ],
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "edit-and-test",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 4,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 111477,
+          "cachedTokens": 95413,
+          "outputTokens": 686,
+          "exitCode": 0,
+          "elapsedMs": 24370.406082999994,
+          "timedOut": false,
+          "promptBytes": 1077,
+          "promptSha256": "0771e4fdaa4b439fb83007f3bb9525ec7234b45e5576241c0ef9f553396c0de3",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 3,
+          "commandFailures": 0,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": false,
+            "failedTest": false,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": false,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21398,
+          "cachedTokens": 9344,
+          "outputTokens": 43,
+          "exitCode": 0,
+          "elapsedMs": 6724.511416999987,
+          "timedOut": false,
+          "promptBytes": 1069,
+          "promptSha256": "bc7cad62cefe032cac7dffafe613964fd076d6de778ff324aeebb6740598e01f",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 5,
+        "sourceSha256": "12e081dba78963836c6978a7e8aadfa1f7f0e5969fe495e94c26028f47afdfd1",
+        "graderOutputSha256": "5fdf99fed44755e5bce8969c442c93b4aef6352510bcb12dd46b31f3d5a54f84"
+      },
+      "memoryMs": 5.491793000008329,
+      "elapsedMs": 44604.543041,
+      "failure": null,
+      "inputTokens": 197448,
+      "cachedTokens": 156897,
+      "outputTokens": 1033,
+      "tools": 6,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "v0.2.0",
+      "pair": 2,
+      "fixture": "quantity",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64502,
+          "cachedTokens": 52097,
+          "outputTokens": 272,
+          "exitCode": 0,
+          "elapsedMs": 13202.846874999988,
+          "timedOut": false,
+          "promptBytes": 699,
+          "promptSha256": "be37183a25877c92e7345024b652d78d7629b3d4d7ab50231a759b25e3fc47ce",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": false,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              }
+            ],
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "edit-and-test",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 88320,
+          "cachedTokens": 72607,
+          "outputTokens": 417,
+          "exitCode": 0,
+          "elapsedMs": 18980.084707999995,
+          "timedOut": false,
+          "promptBytes": 1080,
+          "promptSha256": "09609bf37fb6797cb5caee71524f8cd3d9824236be2971a2f42a2ddc4dd4dc36",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": false,
+            "failedTest": false,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": false,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21393,
+          "cachedTokens": 9344,
+          "outputTokens": 27,
+          "exitCode": 0,
+          "elapsedMs": 6160.801042000006,
+          "timedOut": false,
+          "promptBytes": 1069,
+          "promptSha256": "367dc60335203f4dbebbcde19ad897d62df7424d4d437e67c304df7bc5895176",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 7,
+        "sourceSha256": "60acde7c82fd4603de452ef5ee659cb7d31bd575c26bfd6ff6d8fb3cd38d0e18",
+        "graderOutputSha256": "ff6cdff7b10e23c7520118dbd62edb8816dccbda75a257cf81341e97322be94e"
+      },
+      "memoryMs": 1.422126000004937,
+      "elapsedMs": 38369.289917,
+      "failure": null,
+      "inputTokens": 174215,
+      "cachedTokens": 134048,
+      "outputTokens": 716,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 2,
+      "fixture": "quantity",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64566,
+          "cachedTokens": 52126,
+          "outputTokens": 294,
+          "exitCode": 0,
+          "elapsedMs": 12657.702124999982,
+          "timedOut": false,
+          "promptBytes": 699,
+          "promptSha256": "be37183a25877c92e7345024b652d78d7629b3d4d7ab50231a759b25e3fc47ce",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": false,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              }
+            ],
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "edit-and-test",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 88845,
+          "cachedTokens": 72958,
+          "outputTokens": 472,
+          "exitCode": 0,
+          "elapsedMs": 17606.199124999985,
+          "timedOut": false,
+          "promptBytes": 1080,
+          "promptSha256": "a6376722e62294ed13639a3bcb7d056ec39a1567fd8bdbaf936ac10c78b1494a",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": false,
+            "failedTest": false,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": false,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21407,
+          "cachedTokens": 9344,
+          "outputTokens": 27,
+          "exitCode": 0,
+          "elapsedMs": 5937.6912500000035,
+          "timedOut": false,
+          "promptBytes": 1069,
+          "promptSha256": "4c1c7fd2669a5de8c06ffb88bcda591da81c26fe62b104af20d817595843d8f9",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 7,
+        "sourceSha256": "60acde7c82fd4603de452ef5ee659cb7d31bd575c26bfd6ff6d8fb3cd38d0e18",
+        "graderOutputSha256": "43565a30debb0c93f6b217a755dca634a3d2437901e1d24d4f4ec2bf968c647c"
+      },
+      "memoryMs": 1.6636250000155997,
+      "elapsedMs": 36226.601166999986,
+      "failure": null,
+      "inputTokens": 174818,
+      "cachedTokens": 134428,
+      "outputTokens": 793,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "native",
+      "pair": 2,
+      "fixture": "quantity",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 4,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 110920,
+          "cachedTokens": 94980,
+          "outputTokens": 483,
+          "exitCode": 0,
+          "elapsedMs": 19759.77462499999,
+          "timedOut": false,
+          "promptBytes": 786,
+          "promptSha256": "092e8c7a8d1598627cdeda0183eda4c43d4af6447d34a7e5c7d7695afefe1ff9",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 3,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ],
+            "laterSuccess": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 7,
+        "sourceSha256": "60acde7c82fd4603de452ef5ee659cb7d31bd575c26bfd6ff6d8fb3cd38d0e18",
+        "graderOutputSha256": "3133ca2b5cf50308e2ec47de005ecb3b6d5e06029bd92f45781152bc4c7d9fe4"
+      },
+      "memoryMs": 0,
+      "elapsedMs": 19786.04787500002,
+      "failure": null,
+      "inputTokens": 110920,
+      "cachedTokens": 94980,
+      "outputTokens": 483,
+      "tools": 4,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 3,
+      "fixture": "shipping",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64456,
+          "cachedTokens": 52082,
+          "outputTokens": 245,
+          "exitCode": 0,
+          "elapsedMs": 11504.541459,
+          "timedOut": false,
+          "promptBytes": 699,
+          "promptSha256": "140ac9c49ae80b4a33fe31af562425a6e681724cc46224c6a68b96ddbd19ac38",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": false,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              }
+            ],
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "edit-and-test",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 88328,
+          "cachedTokens": 72620,
+          "outputTokens": 377,
+          "exitCode": 0,
+          "elapsedMs": 14942.862874999992,
+          "timedOut": false,
+          "promptBytes": 1084,
+          "promptSha256": "b28d6804859feba4aa891f8032b732be5a0bed00c8ee1e17504eef400e7c8de3",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": false,
+            "failedTest": false,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": false,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21399,
+          "cachedTokens": 9344,
+          "outputTokens": 26,
+          "exitCode": 0,
+          "elapsedMs": 5672.476540999982,
+          "timedOut": false,
+          "promptBytes": 1077,
+          "promptSha256": "9b20913fe20d7f75a4b3f4b47b4b1018a5715c3be46082a52cd2d3d99bb0ff7c",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 6,
+        "sourceSha256": "a6f953d8fae2f9bc54595e384a2773e98b856513e45af9bd5753dfe70389fecb",
+        "graderOutputSha256": "1b7fdbcdb770c5b1aaf7263ee8c817f00ada7ca0fa409ef3e7207d3e53e6ac61"
+      },
+      "memoryMs": 2.708002000057604,
+      "elapsedMs": 32146.976915999985,
+      "failure": null,
+      "inputTokens": 174183,
+      "cachedTokens": 134046,
+      "outputTokens": 648,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "native",
+      "pair": 3,
+      "fixture": "shipping",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 4,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 110790,
+          "cachedTokens": 94897,
+          "outputTokens": 508,
+          "exitCode": 0,
+          "elapsedMs": 18765.491582999995,
+          "timedOut": false,
+          "promptBytes": 786,
+          "promptSha256": "9e10ed14df6756e9e5e3d2d586d3c3baf1d1ba0747f87a7a9570288a6c7ef15d",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 3,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ],
+            "laterSuccess": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 6,
+        "sourceSha256": "a6f953d8fae2f9bc54595e384a2773e98b856513e45af9bd5753dfe70389fecb",
+        "graderOutputSha256": "7d42a5b5038a772b802810001d271ed4178d96e22d9eb495c12ca9bb78821b94"
+      },
+      "memoryMs": 0,
+      "elapsedMs": 18789.381000000023,
+      "failure": null,
+      "inputTokens": 110790,
+      "cachedTokens": 94897,
+      "outputTokens": 508,
+      "tools": 4,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "v0.2.0",
+      "pair": 3,
+      "fixture": "shipping",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64461,
+          "cachedTokens": 52093,
+          "outputTokens": 265,
+          "exitCode": 0,
+          "elapsedMs": 11832.015124999976,
+          "timedOut": false,
+          "promptBytes": 699,
+          "promptSha256": "140ac9c49ae80b4a33fe31af562425a6e681724cc46224c6a68b96ddbd19ac38",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": true,
+            "failedTest": true,
+            "passedTest": false,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": true,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 1,
+                "status": "failed"
+              }
+            ],
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "edit-and-test",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 88348,
+          "cachedTokens": 72628,
+          "outputTokens": 390,
+          "exitCode": 0,
+          "elapsedMs": 17417.163624999986,
+          "timedOut": false,
+          "promptBytes": 1084,
+          "promptSha256": "a9d070370cff76340fd9535b9b9eda9aa5d5dd546d01f89d0957cebcd77cb7d6",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "evidence": {
+            "validRun": true,
+            "sourceRead": false,
+            "failedTest": false,
+            "passedTest": true,
+            "exactReport": true,
+            "commandEvidence": [
+              {
+                "sourceRead": false,
+                "test": false,
+                "exitCode": 0,
+                "status": "completed"
+              },
+              {
+                "sourceRead": false,
+                "test": true,
+                "exitCode": 0,
+                "status": "completed"
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21394,
+          "cachedTokens": 9344,
+          "outputTokens": 26,
+          "exitCode": 0,
+          "elapsedMs": 6306.72433300002,
+          "timedOut": false,
+          "promptBytes": 1077,
+          "promptSha256": "f40c4b9d4a1737733d57f0632c028e3f2f534028d30a3156fa3178b1b413470b",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "cases": 6,
+        "sourceSha256": "a6f953d8fae2f9bc54595e384a2773e98b856513e45af9bd5753dfe70389fecb",
+        "graderOutputSha256": "c235ed8947c68b11ae38cfcb37ce386e9bd1088f90cb1b00d761f84cda06fe2d"
+      },
+      "memoryMs": 5.9177909999853,
+      "elapsedMs": 35594.03366699998,
+      "failure": null,
+      "inputTokens": 174203,
+      "cachedTokens": 134065,
+      "outputTokens": 681,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "native",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 118545,
+        "median": 110920,
+        "min": 110790,
+        "max": 133925,
+        "p95": 133925
+      },
+      "cached": {
+        "mean": 102521,
+        "median": 94980,
+        "min": 94897,
+        "max": 117686,
+        "p95": 117686
+      },
+      "uncached": {
+        "mean": 16024,
+        "median": 15940,
+        "min": 15893,
+        "max": 16239,
+        "p95": 16239
+      },
+      "output": {
+        "mean": 588.6666666666666,
+        "median": 508,
+        "min": 483,
+        "max": 775,
+        "p95": 775
+      },
+      "total": {
+        "mean": 119133.66666666667,
+        "median": 111403,
+        "min": 111298,
+        "max": 134700,
+        "p95": 134700
+      },
+      "elapsedMs": {
+        "mean": 21921.402347333347,
+        "median": 19786.04787500002,
+        "min": 18789.381000000023,
+        "max": 27188.778167,
+        "p95": 27188.778167
+      },
+      "cacheFraction": {
+        "mean": 0.8638622717177435,
+        "median": 0.8565484249481,
+        "min": 0.8562928236566895,
+        "max": 0.8787455665484413,
+        "p95": 0.8787455665484413
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": [
+        1
+      ]
+    },
+    {
+      "strategy": "v0.2.0",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 174214,
+        "median": 174215,
+        "min": 174203,
+        "max": 174224,
+        "p95": 174224
+      },
+      "cached": {
+        "mean": 134062.33333333334,
+        "median": 134065,
+        "min": 134048,
+        "max": 134074,
+        "p95": 134074
+      },
+      "uncached": {
+        "mean": 40151.666666666664,
+        "median": 40150,
+        "min": 40138,
+        "max": 40167,
+        "p95": 40167
+      },
+      "output": {
+        "mean": 700,
+        "median": 703,
+        "min": 681,
+        "max": 716,
+        "p95": 716
+      },
+      "total": {
+        "mean": 174914,
+        "median": 174927,
+        "min": 174884,
+        "max": 174931,
+        "p95": 174931
+      },
+      "elapsedMs": {
+        "mean": 37126.30808366666,
+        "median": 37415.600667000006,
+        "min": 35594.03366699998,
+        "max": 38369.289917,
+        "p95": 38369.289917
+      },
+      "cacheFraction": {
+        "mean": 0.7695267516993202,
+        "median": 0.769549545412802,
+        "min": 0.7694400596963522,
+        "max": 0.7695906499888061,
+        "p95": 0.7695906499888061
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    },
+    {
+      "strategy": "candidate",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 182149.66666666666,
+        "median": 174818,
+        "min": 174183,
+        "max": 197448,
+        "p95": 197448
+      },
+      "cached": {
+        "mean": 141790.33333333334,
+        "median": 134428,
+        "min": 134046,
+        "max": 156897,
+        "p95": 156897
+      },
+      "uncached": {
+        "mean": 40359.333333333336,
+        "median": 40390,
+        "min": 40137,
+        "max": 40551,
+        "p95": 40551
+      },
+      "output": {
+        "mean": 824.6666666666666,
+        "median": 793,
+        "min": 648,
+        "max": 1033,
+        "p95": 1033
+      },
+      "total": {
+        "mean": 182974.33333333334,
+        "median": 175611,
+        "min": 174831,
+        "max": 198481,
+        "p95": 198481
+      },
+      "elapsedMs": {
+        "mean": 37659.37370799999,
+        "median": 36226.601166999986,
+        "min": 32146.976915999985,
+        "max": 44604.543041,
+        "p95": 44604.543041
+      },
+      "cacheFraction": {
+        "mean": 0.7777180202046807,
+        "median": 0.7695699350682903,
+        "min": 0.7689597181068311,
+        "max": 0.7946244074389206,
+        "p95": 0.7946244074389206
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    }
+  ],
+  "versionComparison": {
+    "baseline": "v0.2.0",
+    "candidate": "candidate",
+    "evaluated": true,
+    "metrics": [
+      {
+        "field": "input",
+        "before": 174215,
+        "after": 174818,
+        "changePercent": 0.34612404213185677,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "uncached",
+        "before": 40150,
+        "after": 40390,
+        "changePercent": 0.5977584059775776,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "total",
+        "before": 174927,
+        "after": 175611,
+        "changePercent": 0.39102025416315467,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "elapsedMs",
+        "before": 37415.600667000006,
+        "after": 36226.601166999986,
+        "changePercent": -3.177817484696166,
+        "tolerancePercent": 20,
+        "passed": true
+      }
+    ],
+    "nonRegression": true
+  },
+  "correctness": true,
+  "passed": true
+}

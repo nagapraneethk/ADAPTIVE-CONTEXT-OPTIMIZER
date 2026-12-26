@@ -2,7 +2,7 @@
 
 Updated: 2026-12-26. Candidate based on public commit `1c1f5fc910422046a0fed8648d51d701c33ef37d`.
 
-**Status: HOLD pending hosted CI — local and user-run live gates passed. No release or version bump.**
+**Historical v0.2.0 release validation: PASSED. Published on December 26, 2026; v0.3.0 is evaluated separately.**
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -15,7 +15,7 @@ Updated: 2026-12-26. Candidate based on public commit `1c1f5fc910422046a0fed8648
 | Low-token outlier | OPEN | Flagged; original raw event logs absent, no defensible causal conclusion |
 | Frozen version-to-version final inference | PASS (user-run) | 6 of 6 complete; all median non-regression guardrails pass |
 | Real three-stage diagnostic cohort | PASS (user-run) | 9 of 9 tasks and 27 of 27 stages complete; median guardrails pass |
-| Hosted CI | NOT RUN | No Git metadata, GitHub host resolution blocked, gh absent |
+| Hosted CI | PASS | GitHub PR #2: Ubuntu, macOS, GitGuardian (3/3) |
 | Real-repository longitudinal savings | UNMEASURED | Controlled read-only diagnostic harness is not full coding evaluation |
 
 ## Verified baseline and local performance
@@ -48,6 +48,13 @@ Both output objects were captured from the user-provided terminal output in the 
 
 The three-stage history control consumed 107,030 total tokens (median), less than either optimizer. Cache conditions varied across final-inference runs, so the large observed uncached-input reduction is not attributable solely to the engine. The 5% usage and 20% median latency guardrails are descriptive; small samples do not prove statistical equivalence. Estimated monetary costs are unmeasured (rates null). No claim of additional material live token savings is made. The older managed-environment attempt files remain as historical blocked attempts; the later external runs passed.
 
-## Remaining release gate
+## Published release
 
-Hosted CI must pass on the intended release commit before merging/tagging. Preserve the frozen baseline. The current directory has no Git metadata; GitHub DNS resolution failed and GitHub CLI is absent in this managed environment. Local tests can pass without proving hosted CI. No remote writes or tags have occurred. Do not advance to v0.3.0 before promotion.
+PR #2 was verified as merged into main at `46818b7dc513dfdfb89ec241f0aa0584a57e7fed`. All three hosted checks passed on the tested implementation. GitHub release [v0.2.0](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases/tag/v0.2.0) was published and marked Latest on December 26, 2026. The v0.2.0 tag retains its original pre-publication documentation, as noted on the release page; this updated record belongs to the next development branch.
+
+## v0.3.0 candidate validation
+
+See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md). Six local gates passed on the phase-3 source; live final inference, live code editing and native compaction are unresolved. Run `bun benchmarks/v03-release-gate.ts` to evaluate exact-source reports. Never publish v0.3.0 based on v0.2.0 live evidence or phase-2 CI alone.
+
+## v0.3.0 verified candidate
+User-run corrected coding cohort, 2026-12-26: 9/9 tasks passed (21 measured calls), all independently graded. v0.2 vs v0.3 median input 174,215 -> 174,818 (+0.35%), uncached 40,150 -> 40,390 (+0.60%), elapsed 37,415.60 -> 36,226.60 ms (-3.18%). No inference-token savings claim. Prior final inference 6/6 and native compaction passed; all nine evidence gates passed. Correctness and local retrieval speed are the release improvements. The version-only runtime change is 0.3.0-dev -> 0.3.0, with unchanged store, CLI and benchmark harness; default schema remains 2. Hosted CI for this release commit and manual publication are pending.

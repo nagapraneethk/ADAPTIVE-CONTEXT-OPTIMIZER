@@ -3,26 +3,29 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { finalPrompt, verifyAnswer, type Strategy } from "./benchmark";
 import { infer, publicRun, sha256 } from "./benchmarks/live-runner";
-import { verifyBaseline } from "./benchmarks/baseline-source";
+import { verifyBaseline, verifyV02 } from "./benchmarks/baseline-source";
 import { ratesFromEnvironment, summarize, compare } from "./benchmarks/metrics";
 
 const [model, control = "selective", rawRepeats = "1", baselineRoot] = process.argv.slice(2);
 const repeats = Number(rawRepeats);
-if (!model || !/^[\w.-]+$/.test(model) || !["selective", "retrieval", "version"].includes(control)
-    || !Number.isInteger(repeats) || repeats < 1 || repeats > 10 || (control === "version") !== !!baselineRoot) {
-  console.error("Usage: bun live-benchmark.ts <pinned-model> [selective|retrieval] [1-10 repeats]\n       bun live-benchmark.ts <pinned-model> version <repeats> <verified-v0.1.0-source>");
+if (!model || !/^[\w.-]+$/.test(model) || !["selective", "retrieval", "version", "version-v02"].includes(control)
+    || !Number.isInteger(repeats) || repeats < 1 || repeats > 10 || (["version", "version-v02"].includes(control)) !== !!baselineRoot) {
+  console.error("Usage: bun live-benchmark.ts <pinned-model> [selective|retrieval] [1-10 repeats]\n       bun live-benchmark.ts <pinned-model> version <repeats> <verified-v0.1.0-source>\n       bun live-benchmark.ts <pinned-model> version-v02 <repeats> <verified-v0.2.0-source>");
   process.exit(2);
 }
 const rates = ratesFromEnvironment();
-const baseline = baselineRoot ? verifyBaseline(baselineRoot) : null;
+const baseline = baselineRoot ? (control === "version-v02" ? verifyV02(baselineRoot) : verifyBaseline(baselineRoot)) : null;
 const previous = baseline ? await import(join(baseline, "benchmark.ts")) : null;
-const labels = previous ? ["v0.1.0", "candidate"] : [control, "hybrid"];
+const previousLabel = control === "version-v02" ? "v0.2.0" : "v0.1.0";
+const labels = previous ? [previousLabel, "candidate"] : [control, "hybrid"];
 const provenance = {
+  benchmark: sha256(readFileSync(join(import.meta.dir, "benchmark.ts"))),
+  runner: sha256(readFileSync(join(import.meta.dir, "benchmarks/live-runner.ts"))),
   candidate: sha256(readFileSync(join(import.meta.dir, "store.ts"))),
   baseline: baseline ? sha256(readFileSync(join(baseline, "store.ts"))) : null,
 };
 // Build both prompts once, so changing UUIDs from replay cannot perturb repeated prompt bytes.
-const prompts = new Map(labels.map(label => [label, label === "v0.1.0" ? previous.finalPrompt("hybrid")
+const prompts = new Map(labels.map(label => [label, label === previousLabel ? previous.finalPrompt("hybrid")
   : finalPrompt((label === "candidate" ? "hybrid" : label) as Strategy)]));
 const cwd = mkdtempSync(join(tmpdir(), "adaptive-context-live-"));
 try {

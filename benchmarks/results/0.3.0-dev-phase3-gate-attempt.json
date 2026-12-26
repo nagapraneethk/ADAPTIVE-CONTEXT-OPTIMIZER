@@ -1,0 +1,54 @@
+{
+  "candidateStoreSha256": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+  "baselineStoreSha256": "87515b3a34367f7dd2c59c841152b76f2eca8c4ec201cce78010ee5f08df0509",
+  "checks": [
+    {
+      "gate": "Current unit and integration tests",
+      "passed": true,
+      "reason": "verified"
+    },
+    {
+      "gate": "Frozen deterministic replay",
+      "passed": true,
+      "reason": "verified"
+    },
+    {
+      "gate": "Exact released-engine packet parity",
+      "passed": true,
+      "reason": "verified"
+    },
+    {
+      "gate": "Full-scope latency: 1k, 10k, 100k; all medians and p95; <=15 ms warm 10k",
+      "passed": true,
+      "reason": "verified"
+    },
+    {
+      "gate": "Disk-backed cold open, task switching and durable read/write",
+      "passed": true,
+      "reason": "verified"
+    },
+    {
+      "gate": "Isolated 100k tail latency and sampled resident memory",
+      "passed": true,
+      "reason": "verified"
+    },
+    {
+      "gate": "Live final-inference v0.2/v0.3 paired cohort",
+      "passed": false,
+      "reason": "missing or invalid evidence"
+    },
+    {
+      "gate": "Live code edits, public tests, independent grading and native control",
+      "passed": false,
+      "reason": "missing or invalid evidence"
+    },
+    {
+      "gate": "Native compaction with exact MCP evidence and matching model",
+      "passed": false,
+      "reason": "missing or invalid evidence"
+    }
+  ],
+  "passed": false,
+  "hostedCI": "must be verified separately on the exact release commit",
+  "publication": "manual only after all evidence and hosted CI pass"
+}

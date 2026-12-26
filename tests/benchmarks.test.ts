@@ -52,3 +52,41 @@ test("changed baseline source is refused before importing it", async () => {
     expect(() => verifyBaseline(root)).toThrow();
   } finally { rmSync(root, {recursive:true,force:true}); }
 });
+
+test("coding fixtures reject broken source and modified tests, then independently grade each approved repair", async () => {
+  const { codingFixtures, prepareCodingFixture, gradeCodingFixture, applyReferenceFix, codingReportMatches,
+    completed, unchangedFixture } = await import("../benchmarks/coding-fixture");
+  const { writeFileSync, readFileSync } = await import("node:fs");
+  const root=mkdtempSync(join(tmpdir(),"aco-coding-grader-"));
+  try {
+    for(const f of codingFixtures){
+      const project=join(root,f.name),grade=join(root,f.name+"-grade");
+      prepareCodingFixture(project,f);
+      expect(unchangedFixture(project,f)).toBe(true);
+      expect((await gradeCodingFixture(project,f,grade)).passed).toBe(false);
+      applyReferenceFix(project,f);
+      expect(unchangedFixture(project,f)).toBe(false);
+      const result=await gradeCodingFixture(project,f,grade);
+      expect(result.passed).toBe(true);
+      expect(result.cases).toBe(f.publicCases.length+f.privateCases.length);
+      expect(codingReportMatches(JSON.stringify(completed(f)),completed(f))).toBe(true);
+      expect(codingReportMatches(String.fromCharCode(96).repeat(3)+"json\n"+JSON.stringify(completed(f))+"\n"+String.fromCharCode(96).repeat(3),completed(f))).toBe(true);
+      expect(codingReportMatches(JSON.stringify({...completed(f),extra:true}),completed(f))).toBe(false);
+      const testPath=join(project,"logic.test.ts"), original=readFileSync(testPath,"utf8");
+      writeFileSync(testPath,"// removed checks\n");
+      expect((await gradeCodingFixture(project,f,grade)).passed).toBe(false);
+      writeFileSync(testPath,original);
+      writeFileSync(join(project,"logic.ts"),"throw new Error('must not execute');\n");
+      expect((await gradeCodingFixture(project,f,grade)).passed).toBe(false);
+    }
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
+
+test("v0.2 baseline verifier rejects incomplete or modified dependencies", async () => {
+  const { verifyV02 }=await import("../benchmarks/baseline-source");
+  const root=mkdtempSync(join(tmpdir(),"aco-v02-invalid-"));
+  try {
+    buildFixture(root,"unit-ref");
+    expect(()=>verifyV02(root)).toThrow();
+  } finally {rmSync(root,{recursive:true,force:true});}
+});

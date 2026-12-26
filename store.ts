@@ -1,12 +1,12 @@
 import { Database } from "bun:sqlite";
-import { createHash, randomUUID } from "node:crypto";
+import { hash, randomUUID } from "node:crypto";
 import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, realpathSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 
 import { OptimizerError } from "./errors";
 import { DATABASE_VERSION } from "./version";
 
-export const digest = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex");
+export const digest = (data: string | Uint8Array) => hash("sha256", data, "hex");
 export const bytes = (data: unknown) => Buffer.byteLength(JSON.stringify(data));
 const safeText = (input: string, max = 4000) => {
   if (typeof input !== "string" || Buffer.byteLength(input) > max) throw new OptimizerError("INVALID_INPUT", "Invalid or oversized text");
@@ -52,9 +52,33 @@ const MAX_FILE = 16 * 1024 * 1024;
 const MAX_EVIDENCE = 256 * 1024;
 const tokens = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []);
 
+type RecordRow = { id: string; task: string; category: Category; body: string; checksum: string };
+type CachedRecord = { row: RecordRow; record: Record; terms?: Set<string>; lower?: string };
+function lexicalText(record: Record) {
+  // Most findings have no linked identifiers; avoid constructing a spread array.
+  return record.files!.length || record.symbols!.length || record.dependsOn!.length
+    ? [record.finding, ...record.files!, ...record.symbols!, ...record.dependsOn!].join(" ")
+    : record.finding;
+}
+const CACHE_ROW_LIMIT = 20000;
+const CACHE_BODY_LIMIT = 16 * 1024 * 1024;
+// Empty fields plus the shortest possible freshness/conflict values. String lengths are
+// a conservative UTF-8 JSON lower bound (escaping only increases encoded size).
+const MIN_NORMAL_ITEM = bytes({id:"",kind:"",finding:"",source:"",files:[],symbols:[],verification:"",freshness:"stale",conflict:true});
+function minimumItemBytes(record: Record) {
+  if (typeof record.id !== "string" || typeof record.category !== "string" || typeof record.finding !== "string"
+      || typeof record.source !== "string" || typeof record.verification !== "string"
+      || !Array.isArray(record.files) || !Array.isArray(record.symbols)) return 0;
+  return MIN_NORMAL_ITEM + record.id.length + record.category.length + record.finding.length
+    + record.source.length + record.verification.length;
+}
+
 export class Store {
   readonly root: string;
   private db: Database;
+  // Only the last retrieval scope is cached; row identity and serialized bytes are rechecked
+  // on every retrieval. The database remains authoritative, including external writers.
+  private recordCache = new Map<string, CachedRecord>();
 
   constructor(root: string, path: string) {
     this.root = realpathSync(root);
@@ -96,11 +120,17 @@ export class Store {
           CREATE INDEX IF NOT EXISTS critical_events_record ON critical_events(record_id, event_id);
           PRAGMA user_version=2;
         `);
+        // Additive indexes only: v2 remains readable by older clients. The partial
+        // index contains only explicitly shared semantic records.
+        this.db.exec(`
+          CREATE INDEX IF NOT EXISTS records_task_order ON records(task);
+          CREATE INDEX IF NOT EXISTS records_shared ON records(category) WHERE category='semantic';
+        `);
       }).immediate();
     } catch (error) { this.db.close(); throw error; }
   }
 
-  close() { this.db.close(); }
+  close() { this.recordCache.clear(); this.db.close(); }
 
   private fileBytes(file: string): Buffer {
     const location = resolve(this.root, file);
@@ -219,24 +249,65 @@ export class Store {
     }).immediate();
   }
 
-  inspect(task: string, includeSemantic = false) {
+  private scanRecords(task: string, includeSemantic: boolean, cache: boolean,
+    visit: (record: Record, cached?: CachedRecord) => void) {
     identifier(task);
-    const records: Record[] = [];
     const corrupt: { id: string; critical: boolean }[] = [];
-    const rows = this.db.query<{ id: string; task: string; category: Category; body: string; checksum: string }, [string, number]>(
-      "SELECT * FROM records WHERE task=? OR (? AND category='semantic') ORDER BY rowid DESC",
-    ).all(task, Number(includeSemantic));
+    const columns = "rowid,id,task,category,body,checksum";
+    // The task and shared-semantic indexes can each emit rows in recency order.
+    // Merge disjoint branches without dropping locally scoped semantic rows.
+    const scoped = `SELECT ${columns} FROM records WHERE task=?1`;
+    const statement = this.db.query<RecordRow, [string]>(
+      (includeSemantic ? scoped + ` UNION ALL SELECT ${columns} FROM records WHERE category='semantic' AND task<>?1` : scoped)
+      + " ORDER BY rowid DESC");
+    // A count avoids constructing a cache that would immediately be discarded at large scale.
+    const count = cache ? this.db.query<{ n: number }, [string]>(
+      "SELECT count(*) AS n FROM records WHERE task=?").get(task)!.n
+      + (includeSemantic ? this.db.query<{ n: number }, [string]>(
+        "SELECT count(*) AS n FROM records WHERE category='semantic' AND task<>?").get(task)!.n : 0) : 0;
+    let eligible = cache && count <= CACHE_ROW_LIMIT;
+    let retainedBytes = 0;
+    const next = new Map<string, CachedRecord>();
+    // Stream large scopes, avoiding a second full scope-sized collection of SQLite rows.
+    const rows = cache && count > CACHE_ROW_LIMIT ? statement.iterate(task) : statement.all(task);
     for (const row of rows) {
+      if (eligible) {
+        retainedBytes += row.body.length * 2;
+        if (retainedBytes > CACHE_BODY_LIMIT) { eligible = false; next.clear(); }
+      }
+      let item: Record;
+      let cached: CachedRecord | undefined;
       try {
-        if (digest(row.body) !== row.checksum) throw new Error();
-        const item = JSON.parse(row.body) as Record;
-        if (item.id !== row.id || item.task !== row.task || item.category !== row.category || item.version !== 1
-            || typeof item.finding !== "string" || !Array.isArray(item.snapshot)) throw new Error();
-        records.push(item);
+        const previous = eligible ? this.recordCache.get(row.id) : undefined;
+        if (previous && previous.row.task === row.task && previous.row.category === row.category
+            && previous.row.body === row.body && previous.row.checksum === row.checksum) {
+          item = previous.record;
+          cached = previous;
+          next.set(row.id, previous);
+        } else {
+          if (digest(row.body) !== row.checksum) throw new Error();
+          item = JSON.parse(row.body) as Record;
+          if (item.id !== row.id || item.task !== row.task || item.category !== row.category || item.version !== 1
+              || typeof item.finding !== "string" || !Array.isArray(item.snapshot)) throw new Error();
+          if (eligible && Array.isArray(item.files) && Array.isArray(item.symbols) && Array.isArray(item.dependsOn)) {
+            cached = { row, record: item };
+            next.set(row.id, cached);
+          }
+        }
       } catch {
         corrupt.push({ id: row.id, critical: row.category === "critical" });
+        continue;
       }
+      // Ranking errors must not be misreported as checksum corruption.
+      visit(item, cached);
     }
+    if (cache) this.recordCache = next;
+    return corrupt;
+  }
+
+  inspect(task: string, includeSemantic = false) {
+    const records: Record[] = [];
+    const corrupt = this.scanRecords(task, includeSemantic, false, record => records.push(record));
     return { records, corrupt };
   }
 
@@ -289,13 +360,13 @@ export class Store {
 
   retrieve(task: string, query: string, limit = defaultBudget) {
     if (!Number.isSafeInteger(limit) || limit < 0 || limit > 1000000) throw new OptimizerError("INVALID_INPUT", "Invalid packet budget");
-    const search = tokens(safeText(query, 8000));
-    const { records, corrupt, states, checkpoint } = this.db.transaction(() => ({
-      ...this.inspect(task, true), states: this.criticalStates(task), checkpoint: this.resume(task),
-    }))();
-    // Only explicitly resolved, intact critical findings leave the active packet.
-    const inactive = new Set(states.filter(event => event.state === "resolved").map(event => event.id));
-    const activeRecords = inactive.size ? records.filter(record => !inactive.has(record.id)) : records;
+    const search = [...tokens(safeText(query, 8000))];
+    // For uncached records and short lexical queries, test whole tokens directly.
+    // Terms come from the Unicode token grammar, so no regex metacharacters occur.
+    // The lowercasing and boundaries are identical to tokens(); longer queries
+    // retain the Set path to avoid repeatedly scanning long findings.
+    const shortMatchers = search.length <= 4
+      ? search.map(term => ({ term, pattern: new RegExp(`(^|[^\\p{L}\\p{N}_])${term}(?![\\p{L}\\p{N}_])`, "u") })) : null;
     const sourceHashes = new Map<string, string | null>();
     const freshness = (record: Record) => {
       if (!record.snapshot.length) return "untracked";
@@ -309,24 +380,49 @@ export class Store {
       }
       return "current";
     };
-    const scores = activeRecords.map((record, index) => {
-      const terms = tokens([record.finding, ...record.files!, ...record.symbols!, ...record.dependsOn!].join(" "));
-      const matches = [...search].filter((term) => terms.has(term)).length;
-      const exact = [...record.files!, ...record.symbols!].some((term) => query.includes(term));
-      return { record, score: matches * 4 + Number(exact) * 20 + Number(record.outstanding) * 8 + record.importance
-        + Number(record.category === "working") * 4 + 1 / (index + 1), relevant: matches > 0 || exact || record.outstanding };
-    }).sort((a, b) => b.score - a.score);
-    const subjects = new Map<string, Set<string>>();
-    for (const { record } of scores) {
-      if (!record.subject) continue;
-      const values = subjects.get(record.subject) ?? new Set<string>();
-      values.add(record.finding);
-      subjects.set(record.subject, values);
-    }
+    const scores: { record: Record; score: number; minimumBytes: number }[] = [];
+    let smallestMemory = Infinity;
+    // A subject needs only its first finding and a conflict flag (null), not every claim.
+    const subjects = new Map<string, string | null>();
+    const { corrupt, checkpoint } = this.db.transaction(() => {
+      const states = this.criticalStates(task);
+      const checkpoint = this.resume(task);
+      const inactive = new Set(states.filter(event => event.state === "resolved").map(event => event.id));
+      let index = 0;
+      const corrupt = this.scanRecords(task, true, true, (record, cached) => {
+        if (inactive.has(record.id)) return;
+        const recency = 1 / (++index);
+        if (record.subject) {
+          if (!subjects.has(record.subject)) subjects.set(record.subject, record.finding);
+          else if (subjects.get(record.subject) !== record.finding) subjects.set(record.subject, null);
+        }
+        let matches = 0;
+        if (search.length) {
+          if (shortMatchers) {
+            const lower = cached?.lower ?? lexicalText(record).toLowerCase();
+            if (cached) cached.lower = lower;
+            for (const {term, pattern} of shortMatchers)
+              if (lower.includes(term) && pattern.test(lower)) matches++;
+          } else {
+            const terms = cached?.terms ?? tokens(lexicalText(record));
+            if (cached) cached.terms = terms;
+            for (const term of search) if (terms.has(term)) matches++;
+          }
+        }
+        const exact = record.files!.some(term => query.includes(term)) || record.symbols!.some(term => query.includes(term));
+        if (record.category !== "critical" && !matches && !exact && !record.outstanding) return;
+        const minimumBytes = minimumItemBytes(record);
+        if (record.category !== "critical") smallestMemory = Math.min(smallestMemory, minimumBytes);
+        scores.push({ record, minimumBytes, score: matches * 4 + Number(exact) * 20 + Number(record.outstanding) * 8 + record.importance
+          + Number(record.category === "working") * 4 + recency });
+      });
+      return { corrupt, checkpoint };
+    })();
+    scores.sort((a, b) => b.score - a.score);
     const select = (record: Record) => ({
       id: record.id, kind: record.category, finding: record.finding, source: record.source,
-      files: record.files, symbols: record.symbols, verification: record.verification, freshness: freshness(record),
-      conflict: !!record.subject && (subjects.get(record.subject)?.size ?? 0) > 1,
+      files: record.files ? [...record.files] : undefined, symbols: record.symbols ? [...record.symbols] : undefined, verification: record.verification, freshness: freshness(record),
+      conflict: !!record.subject && subjects.get(record.subject) === null,
     });
     const critical = scores.filter(({ record }) => record.category === "critical").map(({ record }) => select(record));
     const packet = { status: "ok", checkpoint, critical, memories: [] as ReturnType<typeof select>[], corrupt };
@@ -336,8 +432,12 @@ export class Store {
       return { status: "overflow", task, criticalCount: critical.length, corruptCount: corrupt.length,
         requiredBytes: packetBytes, budgetBytes: limit };
     }
-    for (const { record, relevant } of scores) {
-      if (record.category === "critical" || !relevant) continue;
+    for (const { record, minimumBytes } of scores) {
+      if (record.category === "critical") continue;
+      const separator = Number(packet.memories.length > 0);
+      // Do not fingerprint or serialize records that provably cannot fit any remaining budget.
+      if (packetBytes + separator + smallestMemory > limit) break;
+      if (packetBytes + separator + minimumBytes > limit) continue;
       const item = select(record);
       if (item.freshness === "stale" || item.freshness === "unavailable") continue;
       const additional = bytes(item) + Number(packet.memories.length > 0);
@@ -442,6 +542,7 @@ export class Store {
       this.db.run("DELETE FROM checkpoints WHERE task=?", [task]);
       this.db.run("DELETE FROM records WHERE task=?", [task]);
     }).immediate();
+    this.recordCache.clear();
     return { erased: task };
   }
 }
