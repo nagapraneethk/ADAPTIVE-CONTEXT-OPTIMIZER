@@ -1,7 +1,7 @@
-import { randomUUID } from "node:crypto";
-import { mkdtempSync, rmSync } from "node:fs";
+import { randomUUID, createHash } from "node:crypto";
+import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 type Message = { id?: number; method?: string; params?: any; result?: any; error?: unknown };
@@ -16,7 +16,8 @@ const task = "compaction-fixture";
 const reference = randomUUID();
 const fixtureReferences = /\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/gi;
 const cli = resolve(entry);
-const result = { model, completedBefore: false, observedCompaction: false, completedAfter: false, usedMcp: false,
+const result = { model, candidateStoreSha256: createHash("sha256").update(readFileSync(join(dirname(cli), "store.ts"))).digest("hex"),
+  cliSha256: createHash("sha256").update(readFileSync(cli)).digest("hex"), completedBefore: false, observedCompaction: false, completedAfter: false, usedMcp: false,
   exactEvidence: false, unexpectedToolCalls: 0 };
 
 async function seed() {

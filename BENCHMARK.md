@@ -61,3 +61,5 @@ Optionally set all three environment variables `ACO_INPUT_USD_PER_MTOK`, `ACO_CA
 ## v0.3.0 development
 
 See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md) for the initial local performance and differential evidence against v0.2.0. Phase 2 also measures indexed scope selection on disk-backed databases, store opens without flushing the OS cache, task switching and durable mixed read/write operations. Scale and workload reports retain raw timing samples. These are local engine measurements, not inference-token savings.
+
+Phase 3 adds a direct v0.2.0 final-inference comparison (`version-v02`) and a controlled real coding cohort (`benchmarks/coding-benchmark.ts`), with an ordinary unmodified Codex control and two explicit retrieved-observation staged workflows. See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md) for commands and exact methodological limits. The strict evidence gate `benchmarks/v03-release-gate.ts` does not publish; it reports blocked when live outputs are incomplete.

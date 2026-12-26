@@ -42,5 +42,5 @@ try{
   compare();
   baseline.erase("two","two");
   compare();
-  console.log(JSON.stringify({passed:true,comparisons,baselineStoreSha256:expected,method:"exact JSON packet equality on shared SQLite fixture including critical lifecycle, Unicode, corruption, stale source, semantic scope, and deletion"},null,2));
+  console.log(JSON.stringify({passed:true,comparisons,baselineStoreSha256:expected,candidateStoreSha256:digest(readFileSync(new URL("../store.ts",import.meta.url))),method:"exact JSON packet equality on shared SQLite fixture including critical lifecycle, Unicode, corruption, stale source, semantic scope, and deletion"},null,2));
 } finally {baseline.close();candidate.close();rmSync(fixture,{recursive:true,force:true});}

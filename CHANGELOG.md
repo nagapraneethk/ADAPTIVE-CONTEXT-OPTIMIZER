@@ -11,6 +11,9 @@
 - Add large-scope, Unicode boundary and existing-v2 index upgrade tests; measure disk-backed cold opens, task switching and durable write/read pairs.
 - Enable hosted CI on the v0.3.0 development branch with exact packet parity against the released v0.2.0 source.
 
+- Lazily compute cached lexical representations, use one-shot SHA-256 and avoid unnecessary arrays for unlinked findings. All phase-3 local scale and tail checks passed against v0.2.0.
+- Add verified v0.2 live comparison, real edit-and-test coding cohort with independent grading and a release evidence gate. Live verification remains blocked in the current environment; no stable promotion.
+
 ## 0.2.0 — released 2026-12-26
 
 ### Fixed

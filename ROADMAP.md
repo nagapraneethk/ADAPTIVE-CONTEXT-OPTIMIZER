@@ -26,3 +26,5 @@ Current development version: 0.3.0-dev (v0.2.0 published). Do not advance stages
 v0.2.0 was published on December 26, 2026 after all three hosted checks passed on PR #2. The separate codex/v0.3.0-development branch starts from merge commit 46818b7dc513dfdfb89ec241f0aa0584a57e7fed. v0.3.0 is in development; no release claim.
 
 Phase 2 implements additive SQLite scope indexes, ordered scope merging and streaming large-scope ranking. Lexical integrity checks still cover all in-scope rows; a persistent lexical index would need a proven integrity model before replacing these reads. See V0.3.0-DEVELOPMENT.md for evidence and remaining gates.
+
+Phase 3 passes all current local performance and correctness gates, including 100k full-scope and isolated tail checks. Direct final-inference, real coding cohort and native compaction are implemented but blocked by inference initialization in this environment. The evidence gate requires their passing reports and hosted CI remains a separate requirement.

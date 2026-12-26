@@ -1,0 +1,86 @@
+{
+  "model": "gpt-5.6-sol",
+  "scope": "three benign one-expression coding fixtures; native multi-tool control versus three fresh staged Codex calls with real edits and independent tests",
+  "configuration": "sandboxed temp fixtures, no user configuration, memories, subagents or web search; low effort; exact allowed source before independent execution",
+  "provenance": {
+    "candidate": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+    "baseline": "87515b3a34367f7dd2c59c841152b76f2eca8c4ec201cce78010ee5f08df0509",
+    "runner": "8860fb1ffdaf38102ecf72f969f2be57428ce4e4916d2ec2675c52134d7e0c19",
+    "harness": "d6b8d758c373c7243dd019a32873c1bba29c79479797984be0770bbe15ef9f11",
+    "fixtures": "353d539beae7d1e6cdd29415b467fe9b1077a15cfda42a2e771cb555eb2cbbad"
+  },
+  "repeats": 3,
+  "rates": null,
+  "runs": [
+    {
+      "strategy": "native",
+      "pair": 1,
+      "fixture": "retry",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": false,
+          "complete": false,
+          "turns": 0,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 0,
+          "cachedTokens": 0,
+          "outputTokens": 0,
+          "exitCode": 1,
+          "elapsedMs": 326.65504200000004,
+          "timedOut": false,
+          "promptBytes": 652,
+          "promptSha256": "39a603c084087729ab2208ca46fa975cc4824e3f96edcfa7ed36e71fbe783a2e",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": true,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "passed": false
+        }
+      ],
+      "grade": null,
+      "memoryMs": 0,
+      "elapsedMs": 327.371459,
+      "failure": null,
+      "inputTokens": 0,
+      "cachedTokens": 0,
+      "outputTokens": 0,
+      "tools": 0,
+      "measured": false,
+      "complete": false,
+      "passed": false
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "native",
+      "attempted": 1,
+      "measuredComplete": 0,
+      "passed": 0,
+      "input": null,
+      "cached": null,
+      "uncached": null,
+      "output": null,
+      "total": null,
+      "elapsedMs": null,
+      "cacheFraction": null,
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    }
+  ],
+  "versionComparison": {
+    "baseline": "v0.2.0",
+    "candidate": "candidate",
+    "evaluated": false,
+    "reason": "requires at least three complete successful runs per strategy with equal counts",
+    "nonRegression": null
+  },
+  "correctness": false,
+  "passed": false
+}

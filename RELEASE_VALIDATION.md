@@ -51,3 +51,7 @@ The three-stage history control consumed 107,030 total tokens (median), less tha
 ## Published release
 
 PR #2 was verified as merged into main at `46818b7dc513dfdfb89ec241f0aa0584a57e7fed`. All three hosted checks passed on the tested implementation. GitHub release [v0.2.0](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases/tag/v0.2.0) was published and marked Latest on December 26, 2026. The v0.2.0 tag retains its original pre-publication documentation, as noted on the release page; this updated record belongs to the next development branch.
+
+## v0.3.0 candidate validation
+
+See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md). Six local gates passed on the phase-3 source; live final inference, live code editing and native compaction are unresolved. Run `bun benchmarks/v03-release-gate.ts` to evaluate exact-source reports. Never publish v0.3.0 based on v0.2.0 live evidence or phase-2 CI alone.

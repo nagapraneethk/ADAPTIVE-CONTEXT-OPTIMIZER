@@ -1,12 +1,12 @@
 import { Database } from "bun:sqlite";
-import { createHash, randomUUID } from "node:crypto";
+import { hash, randomUUID } from "node:crypto";
 import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, realpathSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 
 import { OptimizerError } from "./errors";
 import { DATABASE_VERSION } from "./version";
 
-export const digest = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex");
+export const digest = (data: string | Uint8Array) => hash("sha256", data, "hex");
 export const bytes = (data: unknown) => Buffer.byteLength(JSON.stringify(data));
 const safeText = (input: string, max = 4000) => {
   if (typeof input !== "string" || Buffer.byteLength(input) > max) throw new OptimizerError("INVALID_INPUT", "Invalid or oversized text");
@@ -53,7 +53,13 @@ const MAX_EVIDENCE = 256 * 1024;
 const tokens = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []);
 
 type RecordRow = { id: string; task: string; category: Category; body: string; checksum: string };
-type CachedRecord = { row: RecordRow; record: Record; terms: Set<string> };
+type CachedRecord = { row: RecordRow; record: Record; terms?: Set<string>; lower?: string };
+function lexicalText(record: Record) {
+  // Most findings have no linked identifiers; avoid constructing a spread array.
+  return record.files!.length || record.symbols!.length || record.dependsOn!.length
+    ? [record.finding, ...record.files!, ...record.symbols!, ...record.dependsOn!].join(" ")
+    : record.finding;
+}
 const CACHE_ROW_LIMIT = 20000;
 const CACHE_BODY_LIMIT = 16 * 1024 * 1024;
 // Empty fields plus the shortest possible freshness/conflict values. String lengths are
@@ -244,7 +250,7 @@ export class Store {
   }
 
   private scanRecords(task: string, includeSemantic: boolean, cache: boolean,
-    visit: (record: Record, terms?: Set<string>) => void) {
+    visit: (record: Record, cached?: CachedRecord) => void) {
     identifier(task);
     const corrupt: { id: string; critical: boolean }[] = [];
     const columns = "rowid,id,task,category,body,checksum";
@@ -270,13 +276,13 @@ export class Store {
         if (retainedBytes > CACHE_BODY_LIMIT) { eligible = false; next.clear(); }
       }
       let item: Record;
-      let terms: Set<string> | undefined;
+      let cached: CachedRecord | undefined;
       try {
         const previous = eligible ? this.recordCache.get(row.id) : undefined;
         if (previous && previous.row.task === row.task && previous.row.category === row.category
             && previous.row.body === row.body && previous.row.checksum === row.checksum) {
           item = previous.record;
-          terms = previous.terms;
+          cached = previous;
           next.set(row.id, previous);
         } else {
           if (digest(row.body) !== row.checksum) throw new Error();
@@ -284,8 +290,8 @@ export class Store {
           if (item.id !== row.id || item.task !== row.task || item.category !== row.category || item.version !== 1
               || typeof item.finding !== "string" || !Array.isArray(item.snapshot)) throw new Error();
           if (eligible && Array.isArray(item.files) && Array.isArray(item.symbols) && Array.isArray(item.dependsOn)) {
-            terms = tokens([item.finding, ...item.files, ...item.symbols, ...item.dependsOn].join(" "));
-            next.set(row.id, { row, record: item, terms });
+            cached = { row, record: item };
+            next.set(row.id, cached);
           }
         }
       } catch {
@@ -293,7 +299,7 @@ export class Store {
         continue;
       }
       // Ranking errors must not be misreported as checksum corruption.
-      visit(item, terms);
+      visit(item, cached);
     }
     if (cache) this.recordCache = next;
     return corrupt;
@@ -360,7 +366,7 @@ export class Store {
     // The lowercasing and boundaries are identical to tokens(); longer queries
     // retain the Set path to avoid repeatedly scanning long findings.
     const shortMatchers = search.length <= 4
-      ? search.map(term => new RegExp(`(^|[^\\p{L}\\p{N}_])${term}(?![\\p{L}\\p{N}_])`, "u")) : null;
+      ? search.map(term => ({ term, pattern: new RegExp(`(^|[^\\p{L}\\p{N}_])${term}(?![\\p{L}\\p{N}_])`, "u") })) : null;
     const sourceHashes = new Map<string, string | null>();
     const freshness = (record: Record) => {
       if (!record.snapshot.length) return "untracked";
@@ -383,7 +389,7 @@ export class Store {
       const checkpoint = this.resume(task);
       const inactive = new Set(states.filter(event => event.state === "resolved").map(event => event.id));
       let index = 0;
-      const corrupt = this.scanRecords(task, true, true, (record, cachedTerms) => {
+      const corrupt = this.scanRecords(task, true, true, (record, cached) => {
         if (inactive.has(record.id)) return;
         const recency = 1 / (++index);
         if (record.subject) {
@@ -392,17 +398,15 @@ export class Store {
         }
         let matches = 0;
         if (search.length) {
-          if (cachedTerms) {
-            for (const term of search) if (cachedTerms.has(term)) matches++;
+          if (shortMatchers) {
+            const lower = cached?.lower ?? lexicalText(record).toLowerCase();
+            if (cached) cached.lower = lower;
+            for (const {term, pattern} of shortMatchers)
+              if (lower.includes(term) && pattern.test(lower)) matches++;
           } else {
-            const haystack = [record.finding, ...record.files!, ...record.symbols!, ...record.dependsOn!].join(" ");
-            if (shortMatchers) {
-              const lower = haystack.toLowerCase();
-              for (const matcher of shortMatchers) if (matcher.test(lower)) matches++;
-            } else {
-              const terms = tokens(haystack);
-              for (const term of search) if (terms.has(term)) matches++;
-            }
+            const terms = cached?.terms ?? tokens(lexicalText(record));
+            if (cached) cached.terms = terms;
+            for (const term of search) if (terms.has(term)) matches++;
           }
         }
         const exact = record.files!.some(term => query.includes(term)) || record.symbols!.some(term => query.includes(term));

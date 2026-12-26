@@ -1,0 +1,12 @@
+{
+  "model": "gpt-5.6-sol",
+  "candidateStoreSha256": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+  "cliSha256": "8e4dc32b3fe4219ee9a20c2a7cd31faf0b1d6b24503d93ea3763d0e87b3ee068",
+  "completedBefore": false,
+  "observedCompaction": false,
+  "completedAfter": false,
+  "usedMcp": false,
+  "exactEvidence": false,
+  "unexpectedToolCalls": 0,
+  "passed": false
+}
