@@ -7,6 +7,10 @@
 - Keep the schema at v2; reread source freshness, lifecycle state, checkpoint and rows each retrieval.
 - Add regression tests for external mutations, corruption, deletion, task isolation and cached return-value aliasing; add paired scale benchmark against the exact v0.2.0 source.
 
+- Add indexed task/semantic scope merging, streaming for large scopes, bounded conflict tracking and allocation-light whole-token matching for short uncached queries.
+- Add large-scope, Unicode boundary and existing-v2 index upgrade tests; measure disk-backed cold opens, task switching and durable write/read pairs.
+- Enable hosted CI on the v0.3.0 development branch with exact packet parity against the released v0.2.0 source.
+
 ## 0.2.0 — released 2026-12-26
 
 ### Fixed

@@ -60,4 +60,4 @@ Optionally set all three environment variables `ACO_INPUT_USD_PER_MTOK`, `ACO_CA
 
 ## v0.3.0 development
 
-See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md) for the initial local performance and differential evidence against v0.2.0. This is an unreleased warm-retrieval optimization; cold-start and large-scale tail latency remain evaluation priorities.
+See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md) for the initial local performance and differential evidence against v0.2.0. Phase 2 also measures indexed scope selection on disk-backed databases, store opens without flushing the OS cache, task switching and durable mixed read/write operations. Scale and workload reports retain raw timing samples. These are local engine measurements, not inference-token savings.

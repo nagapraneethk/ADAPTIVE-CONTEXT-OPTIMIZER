@@ -27,7 +27,7 @@ try {
       const initial=stores.map((store,index)=>{const start=performance.now();const packet=store.retrieve("scale",query,6000);first[index]=performance.now()-start;return packet;});
       compare(initial[0],initial[1]);
       for(const store of stores) for(let i=0;i<3;i++)store.retrieve("scale",query,6000);
-      const times:number[][]=[[],[]],samples=n>=100000?11:31;
+      const times:number[][]=[[],[]],samples=n>=100000?21:31;
       for(let i=0;i<samples;i++){
         const packets:any[]=[];
         for(const index of i%2?[1,0]:[0,1]){
@@ -36,9 +36,9 @@ try {
         }
         compare(packets[0],packets[1]);
       }
-      report.push({records:n,query,samples,firstMs:{baseline:first[0],candidate:first[1]},baseline:describe(times[0]),candidate:describe(times[1]),equalPackets:true});
+      report.push({records:n,query,samples,firstMs:{baseline:first[0],candidate:first[1]},baseline:describe(times[0]),candidate:describe(times[1]),rawMs:{baseline:times[0],candidate:times[1]},equalPackets:true});
     }
   }
 } finally { stores.forEach(store=>store.close()); }
-console.log(JSON.stringify({method:"in-memory SQLite, alternating warm retrieval; first retrieval per query is descriptive and not necessarily cold",baselineStoreSha256:expected,
+console.log(JSON.stringify({method:"in-memory SQLite, alternating warm retrieval; first retrieval per query is descriptive and not necessarily cold",baselineStoreSha256:expected,candidateStoreSha256:createHash("sha256").update(readFileSync(new URL("../store.ts",import.meta.url))).digest("hex"),
  environment:{bun:Bun.version,platform:process.platform,architecture:process.arch},report},null,2));

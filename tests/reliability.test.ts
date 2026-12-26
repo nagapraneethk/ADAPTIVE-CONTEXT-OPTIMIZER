@@ -97,9 +97,9 @@ test("schema v1 migrates without losing findings, checkpoint, evidence or receip
     store.checkpoint("task", state, 0);
     const evidence = store.evidence("task", "fixture text", true);
     store.receipt("task", "inspect fixture", ["a.ts"], "test", "fixture result");
-    // The v2 schema is additive; remove only the new empty table to produce the exact v1 layout.
+    // The schema changes are additive; remove the empty journal and performance indexes for the v1 layout.
     const db = new Database(path);
-    db.exec("DROP TABLE critical_events; PRAGMA user_version=1;");
+    db.exec("DROP TABLE critical_events; DROP INDEX records_task_order; DROP INDEX records_shared; PRAGMA user_version=1;");
     db.close();
     const migrated = new Store(root, path);
     try {
@@ -118,11 +118,12 @@ test("schema v1 migrates without losing findings, checkpoint, evidence or receip
 test("foreign workspace and future schema are refused without upgrading", async () => {
   await fixture((root, path) => {
     const db = new Database(path);
-    db.exec("DROP TABLE critical_events; PRAGMA user_version=1;");
+    db.exec("DROP TABLE critical_events; DROP INDEX records_task_order; DROP INDEX records_shared; PRAGMA user_version=1;");
     const other = mkdtempSync(join(tmpdir(), "aco-other-"));
     try {
       expect(() => new Store(other, path)).toThrow("different workspace");
       expect(db.query("PRAGMA user_version").values()[0][0]).toBe(1);
+      expect(db.query("SELECT name FROM sqlite_master WHERE name IN ('records_task_order','records_shared')").values()).toEqual([]);
       db.exec("PRAGMA user_version=99");
       expect(() => new Store(root, path)).toThrow("Unsupported database version");
       expect(db.query("PRAGMA user_version").values()[0][0]).toBe(99);

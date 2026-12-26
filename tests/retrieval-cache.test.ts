@@ -67,3 +67,64 @@ test("filtered ranking preserves recency, exact matching, cross-task semantic sc
     expect(store.retrieve("cache","ledger").memories!.map(r=>r.finding)).toEqual(["ledger shared"]);
   } finally { store.close(); }
 });
+
+test("large streamed scope preserves ranking, corruption reporting and shared semantic order", () => {
+  const root = mkdtempSync(join(tmpdir(), "aco-stream-"));
+  const path = join(root, "data.sqlite");
+  const store = new Store(root, path), db = new Database(path);
+  try {
+    const original = store.remember({...finding, finding:"old ledger", subject:"decision"});
+    const seed = store.inspect("cache").records[0];
+    const insert = db.query("INSERT INTO records VALUES (?,?,?,?,?,?)");
+    db.transaction(() => {
+      for (let i=0; i<20001; i++) {
+        const id = "fixture-" + i;
+        const item = {...seed, id, finding:"background " + i, subject:"", step:i};
+        const body = JSON.stringify(item);
+        insert.run(id, item.task, item.category, body, digest(body), item.contentHash);
+      }
+    })();
+    store.remember({...finding, task:"other", category:"semantic", finding:"ledger shared"});
+    store.remember({...finding, finding:"unrelated competing decision", subject:"decision"});
+    const recent = store.remember({...finding, finding:"new ledger"});
+    db.run("UPDATE records SET body='damaged' WHERE id='fixture-10000'");
+    const result = store.retrieve("cache", "ledger");
+    expect(result.memories!.map(r=>r.finding)).toEqual(["new ledger","ledger shared","old ledger"]);
+    expect(result.memories!.find(r=>r.id===original.id)?.conflict).toBe(true);
+    expect(result.corrupt).toEqual([{id:"fixture-10000",critical:false}]);
+    expect(store.retrieve("cache", "ledger")).toEqual(result);
+    store.remember({...finding, finding:"cat 中文 𐐀"});
+    store.remember({...finding, finding:"bobcat cat_1 中文字 𐐀𐐨"});
+    expect(store.retrieve("cache", "cat").memories!.map(r=>r.finding)).toEqual(["cat 中文 𐐀"]);
+    expect(store.retrieve("cache", "中文").memories!.map(r=>r.finding)).toEqual(["cat 中文 𐐀"]);
+    expect(store.retrieve("cache", "𐐨").memories!.map(r=>r.finding)).toEqual(["cat 中文 𐐀"]);
+    expect(store.retrieve("cache", "cat 中文 𐐨 foo bar").memories!.map(r=>r.finding)).toEqual(["cat 中文 𐐀"]);
+    db.run("DELETE FROM records WHERE id LIKE 'fixture-%'");
+    expect(store.retrieve("cache","ledger").memories![0].id).toBe(recent.id);
+    expect(store.retrieve("cache","ledger").corrupt).toEqual([]);
+  } finally { db.close(); store.close(); rmSync(root,{recursive:true,force:true}); }
+});
+
+test("additive scope indexes install on an existing v2 database without changing schema version", () => {
+  const root=mkdtempSync(join(tmpdir(),"aco-index-"));
+  const path=join(root,"data.sqlite");
+  try {
+    const original=new Store(root,path);
+    original.remember(finding);
+    const packet=original.retrieve("cache","ledger");
+    original.close();
+    const db=new Database(path);
+    try {
+      db.exec("DROP INDEX records_task_order; DROP INDEX records_shared");
+    } finally { db.close(); }
+    const reopened=new Store(root,path);
+    try { expect(reopened.retrieve("cache","ledger")).toEqual(packet); }
+    finally { reopened.close(); }
+    const verify=new Database(path);
+    try {
+      expect(verify.query("PRAGMA user_version").values()[0][0]).toBe(2);
+      expect(verify.query("SELECT name FROM sqlite_master WHERE type='index' AND name IN ('records_task_order','records_shared') ORDER BY name").values())
+        .toEqual([["records_shared"],["records_task_order"]]);
+    } finally { verify.close(); }
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});

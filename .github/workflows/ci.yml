@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/v0.3.0-development]
   pull_request:
 
 permissions:
@@ -19,9 +19,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version-file: .bun-version
       - run: bun test
       - run: bun benchmarks/gate.ts
+      - name: Released-engine packet parity
+        shell: bash
+        run: |
+          baseline=$(mktemp -d)
+          trap 'rm -rf "$baseline"' EXIT
+          git archive v0.2.0 | tar -x -C "$baseline"
+          bun benchmarks/v03-differential.ts "$baseline"
       - run: bun benchmarks/report.ts benchmarks/results/0.2.0-user-live-pairs.json
