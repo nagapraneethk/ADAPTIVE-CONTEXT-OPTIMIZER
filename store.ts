@@ -52,9 +52,27 @@ const MAX_FILE = 16 * 1024 * 1024;
 const MAX_EVIDENCE = 256 * 1024;
 const tokens = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []);
 
+type RecordRow = { id: string; task: string; category: Category; body: string; checksum: string };
+type CachedRecord = { row: RecordRow; record: Record; terms: Set<string> };
+const CACHE_ROW_LIMIT = 20000;
+const CACHE_BODY_LIMIT = 16 * 1024 * 1024;
+// Empty fields plus the shortest possible freshness/conflict values. String lengths are
+// a conservative UTF-8 JSON lower bound (escaping only increases encoded size).
+const MIN_NORMAL_ITEM = bytes({id:"",kind:"",finding:"",source:"",files:[],symbols:[],verification:"",freshness:"stale",conflict:true});
+function minimumItemBytes(record: Record) {
+  if (typeof record.id !== "string" || typeof record.category !== "string" || typeof record.finding !== "string"
+      || typeof record.source !== "string" || typeof record.verification !== "string"
+      || !Array.isArray(record.files) || !Array.isArray(record.symbols)) return 0;
+  return MIN_NORMAL_ITEM + record.id.length + record.category.length + record.finding.length
+    + record.source.length + record.verification.length;
+}
+
 export class Store {
   readonly root: string;
   private db: Database;
+  // Only the last retrieval scope is cached; row identity and serialized bytes are rechecked
+  // on every retrieval. The database remains authoritative, including external writers.
+  private recordCache = new Map<string, CachedRecord>();
 
   constructor(root: string, path: string) {
     this.root = realpathSync(root);
@@ -100,7 +118,7 @@ export class Store {
     } catch (error) { this.db.close(); throw error; }
   }
 
-  close() { this.db.close(); }
+  close() { this.recordCache.clear(); this.db.close(); }
 
   private fileBytes(file: string): Buffer {
     const location = resolve(this.root, file);
@@ -219,25 +237,44 @@ export class Store {
     }).immediate();
   }
 
-  inspect(task: string, includeSemantic = false) {
+  private readRecords(task: string, includeSemantic: boolean, cache: boolean) {
     identifier(task);
     const records: Record[] = [];
     const corrupt: { id: string; critical: boolean }[] = [];
-    const rows = this.db.query<{ id: string; task: string; category: Category; body: string; checksum: string }, [string, number]>(
-      "SELECT * FROM records WHERE task=? OR (? AND category='semantic') ORDER BY rowid DESC",
+    const rows = this.db.query<RecordRow, [string, number]>(
+      "SELECT id,task,category,body,checksum FROM records WHERE task=? OR (? AND category='semantic') ORDER BY rowid DESC",
     ).all(task, Number(includeSemantic));
+    // Bound retention by both record count and serialized body size. No cache on inspection.
+    const eligible = cache && rows.length <= CACHE_ROW_LIMIT
+      && rows.reduce((sum, row) => sum + row.body.length * 2, 0) <= CACHE_BODY_LIMIT;
+    const next = new Map<string, CachedRecord>();
     for (const row of rows) {
       try {
+        const previous = eligible ? this.recordCache.get(row.id) : undefined;
+        if (previous && previous.row.task === row.task && previous.row.category === row.category
+            && previous.row.body === row.body && previous.row.checksum === row.checksum) {
+          records.push(previous.record);
+          next.set(row.id, previous);
+          continue;
+        }
         if (digest(row.body) !== row.checksum) throw new Error();
         const item = JSON.parse(row.body) as Record;
         if (item.id !== row.id || item.task !== row.task || item.category !== row.category || item.version !== 1
             || typeof item.finding !== "string" || !Array.isArray(item.snapshot)) throw new Error();
+        if (eligible && Array.isArray(item.files) && Array.isArray(item.symbols) && Array.isArray(item.dependsOn))
+          next.set(row.id, { row, record: item,
+            terms: tokens([item.finding, ...item.files, ...item.symbols, ...item.dependsOn].join(" ")) });
         records.push(item);
       } catch {
         corrupt.push({ id: row.id, critical: row.category === "critical" });
       }
     }
+    if (cache) this.recordCache = next;
     return { records, corrupt };
+  }
+
+  inspect(task: string, includeSemantic = false) {
+    return this.readRecords(task, includeSemantic, false);
   }
 
   criticalHistory(task: string) {
@@ -289,9 +326,9 @@ export class Store {
 
   retrieve(task: string, query: string, limit = defaultBudget) {
     if (!Number.isSafeInteger(limit) || limit < 0 || limit > 1000000) throw new OptimizerError("INVALID_INPUT", "Invalid packet budget");
-    const search = tokens(safeText(query, 8000));
+    const search = [...tokens(safeText(query, 8000))];
     const { records, corrupt, states, checkpoint } = this.db.transaction(() => ({
-      ...this.inspect(task, true), states: this.criticalStates(task), checkpoint: this.resume(task),
+      ...this.readRecords(task, true, true), states: this.criticalStates(task), checkpoint: this.resume(task),
     }))();
     // Only explicitly resolved, intact critical findings leave the active packet.
     const inactive = new Set(states.filter(event => event.state === "resolved").map(event => event.id));
@@ -309,23 +346,33 @@ export class Store {
       }
       return "current";
     };
-    const scores = activeRecords.map((record, index) => {
-      const terms = tokens([record.finding, ...record.files!, ...record.symbols!, ...record.dependsOn!].join(" "));
-      const matches = [...search].filter((term) => terms.has(term)).length;
-      const exact = [...record.files!, ...record.symbols!].some((term) => query.includes(term));
-      return { record, score: matches * 4 + Number(exact) * 20 + Number(record.outstanding) * 8 + record.importance
-        + Number(record.category === "working") * 4 + 1 / (index + 1), relevant: matches > 0 || exact || record.outstanding };
-    }).sort((a, b) => b.score - a.score);
+    const scores: { record: Record; score: number; minimumBytes: number }[] = [];
+    let smallestMemory = Infinity;
     const subjects = new Map<string, Set<string>>();
-    for (const { record } of scores) {
-      if (!record.subject) continue;
-      const values = subjects.get(record.subject) ?? new Set<string>();
-      values.add(record.finding);
-      subjects.set(record.subject, values);
+    // Retain the original recency index and score, but sort only eligible records.
+    // Conflicts still include all active records, even ones not matching the query.
+    for (let index = 0; index < activeRecords.length; index++) {
+      const record = activeRecords[index];
+      if (record.subject) {
+        const values = subjects.get(record.subject) ?? new Set<string>();
+        values.add(record.finding);
+        subjects.set(record.subject, values);
+      }
+      const terms = this.recordCache.get(record.id)?.terms ??
+        tokens([record.finding, ...record.files!, ...record.symbols!, ...record.dependsOn!].join(" "));
+      let matches = 0;
+      for (const term of search) if (terms.has(term)) matches++;
+      const exact = record.files!.some(term => query.includes(term)) || record.symbols!.some(term => query.includes(term));
+      if (record.category !== "critical" && !matches && !exact && !record.outstanding) continue;
+      const minimumBytes = minimumItemBytes(record);
+      if (record.category !== "critical") smallestMemory = Math.min(smallestMemory, minimumBytes);
+      scores.push({ record, minimumBytes, score: matches * 4 + Number(exact) * 20 + Number(record.outstanding) * 8 + record.importance
+        + Number(record.category === "working") * 4 + 1 / (index + 1) });
     }
+    scores.sort((a, b) => b.score - a.score);
     const select = (record: Record) => ({
       id: record.id, kind: record.category, finding: record.finding, source: record.source,
-      files: record.files, symbols: record.symbols, verification: record.verification, freshness: freshness(record),
+      files: record.files ? [...record.files] : undefined, symbols: record.symbols ? [...record.symbols] : undefined, verification: record.verification, freshness: freshness(record),
       conflict: !!record.subject && (subjects.get(record.subject)?.size ?? 0) > 1,
     });
     const critical = scores.filter(({ record }) => record.category === "critical").map(({ record }) => select(record));
@@ -336,8 +383,12 @@ export class Store {
       return { status: "overflow", task, criticalCount: critical.length, corruptCount: corrupt.length,
         requiredBytes: packetBytes, budgetBytes: limit };
     }
-    for (const { record, relevant } of scores) {
-      if (record.category === "critical" || !relevant) continue;
+    for (const { record, minimumBytes } of scores) {
+      if (record.category === "critical") continue;
+      const separator = Number(packet.memories.length > 0);
+      // Do not fingerprint or serialize records that provably cannot fit any remaining budget.
+      if (packetBytes + separator + smallestMemory > limit) break;
+      if (packetBytes + separator + minimumBytes > limit) continue;
       const item = select(record);
       if (item.freshness === "stale" || item.freshness === "unavailable") continue;
       const additional = bytes(item) + Number(packet.memories.length > 0);
@@ -442,6 +493,7 @@ export class Store {
       this.db.run("DELETE FROM checkpoints WHERE task=?", [task]);
       this.db.run("DELETE FROM records WHERE task=?", [task]);
     }).immediate();
+    this.recordCache.clear();
     return { erased: task };
   }
 }

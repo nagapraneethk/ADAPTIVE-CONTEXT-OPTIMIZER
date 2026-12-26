@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "comparisons": 672,
+  "baselineStoreSha256": "87515b3a34367f7dd2c59c841152b76f2eca8c4ec201cce78010ee5f08df0509",
+  "method": "exact JSON packet equality on shared SQLite fixture including critical lifecycle, Unicode, corruption, stale source, semantic scope, and deletion"
+}

@@ -88,9 +88,9 @@ See the [contributor guide](CONTRIBUTING.md) for local checks and useful bug rep
 
 [MIT](LICENSE)
 
-## 0.2.0 release candidate
+## v0.2.0 release and v0.3.0 development
 
-This development candidate has **not** been promoted to stable. See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), and [RELEASE_VALIDATION.md](RELEASE_VALIDATION.md).
+[v0.2.0](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases/tag/v0.2.0) is the published stable release. This branch contains unreleased v0.3.0 development changes. See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), and [RELEASE_VALIDATION.md](RELEASE_VALIDATION.md).
 Run `bun cli.ts --version`, `bun test` and `bun benchmarks/gate.ts`.
 
 Source previews now return `hash` (page identity for the same file/range/revision) and `fileHash` (source-content provenance). Supply the prior page `hash` as `knownHash`; a previous v0.1.0 whole-file digest will safely force a new preview.

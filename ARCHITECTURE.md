@@ -53,3 +53,7 @@ The database schema v2 is an additive migration that creates a critical lifecycl
 Retrieval reads records, lifecycle and checkpoint state in one SQLite read transaction, then applies file freshness checks and ranks evidence. Incremental serialized byte accounting produces the same selected items without repeatedly serializing the whole packet. This does not replace native Codex compaction.
 
 CLI and MCP share runtime schemas and typed public errors. Source page identity includes file, content digest, start and count; the whole-file hash remains explicit provenance.
+
+## v0.3.0-dev retrieval optimization
+
+The last-scope bounded cache reuses validated record and token representations only when current SQLite row identity, scope, body and checksum match exactly. It never substitutes for the database snapshot or current freshness/checkpoint/lifecycle checks. Ranking filters irrelevant records without altering the recency index or subject conflicts. Conservative lower bounds avoid serializing records that cannot fit, while final admission uses exact UTF-8 JSON bytes. No new table or persistent cache is introduced. Fresh processes and large scopes still perform full integrity reads; index design and cold-start performance remain open. See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md).

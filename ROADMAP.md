@@ -1,6 +1,6 @@
 # Approved roadmap and promotion policy
 
-Current candidate: 0.2.0. Do not advance stages until the preceding release satisfies its gates.
+Current development version: 0.3.0-dev (v0.2.0 published). Do not advance stages until the preceding release satisfies its gates.
 
 | Release | Scope | Acceptance |
 |---|---|---|
@@ -23,4 +23,4 @@ Current candidate: 0.2.0. Do not advance stages until the preceding release sati
 - Do not change frozen baseline results. Promote only after review; no unverified automatic release or tag.
 
 ## Current status
-0.2.0 local candidate checks and original user-run final inference/native compaction passed. The user-run version comparison and multi-stage live cohort passed on December 26. Hosted CI remains blocked in the managed environment. 0.3.0 remains on hold until v0.2.0 is published.
+v0.2.0 was published on December 26, 2026 after all three hosted checks passed on PR #2. The separate codex/v0.3.0-development branch starts from merge commit 46818b7dc513dfdfb89ec241f0aa0584a57e7fed. v0.3.0 is in development; no release claim.
