@@ -1,51 +1,45 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { Readable } from "node:stream";
+import { join, resolve } from "node:path";
 import { finalPrompt, verifyAnswer, type Strategy } from "./benchmark";
-import { usage } from "./codex";
+import { infer, publicRun, sha256 } from "./benchmarks/live-runner";
+import { verifyBaseline } from "./benchmarks/baseline-source";
+import { ratesFromEnvironment, summarize, compare } from "./benchmarks/metrics";
 
-const [model, control = "selective", rawRepeats = "1"] = process.argv.slice(2);
+const [model, control = "selective", rawRepeats = "1", baselineRoot] = process.argv.slice(2);
 const repeats = Number(rawRepeats);
-if (!model || !/^[\w.-]+$/.test(model) || !["selective", "retrieval"].includes(control)
-    || !Number.isInteger(repeats) || repeats < 1 || repeats > 10) {
-  console.error("Usage: bun live-benchmark.ts <pinned-model> [selective|retrieval] [1-10 repeats]");
+if (!model || !/^[\w.-]+$/.test(model) || !["selective", "retrieval", "version"].includes(control)
+    || !Number.isInteger(repeats) || repeats < 1 || repeats > 10 || (control === "version") !== !!baselineRoot) {
+  console.error("Usage: bun live-benchmark.ts <pinned-model> [selective|retrieval] [1-10 repeats]\n       bun live-benchmark.ts <pinned-model> version <repeats> <verified-v0.1.0-source>");
   process.exit(2);
 }
-
-async function run(strategy: Strategy, cwd: string) {
-  const start = performance.now();
-  const child = Bun.spawn(["codex", "exec", "--ephemeral", "--json", "--sandbox", "read-only",
-    "--skip-git-repo-check", "--model", model, "-"], {
-    cwd, stdin: new Blob([finalPrompt(strategy)]), stdout: "pipe", stderr: "pipe",
-  });
-  const timer = setTimeout(() => child.kill(), 120000);
-  try {
-    const [stdout, stderr, exitCode] = await Promise.all([
-      new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited,
-    ]);
-    const result = await usage(Readable.from([stdout]));
-    let answer = "";
-    for (const line of stdout.split("\n")) {
-      try {
-        const event = JSON.parse(line);
-        if (event.type === "item.completed" && event.item?.type === "agent_message") answer = event.item.text;
-      } catch { /* Usage reports invalid event lines. */ }
-    }
-    return { strategy, exitCode, elapsedMs: performance.now() - start, ...result,
-      passed: exitCode === 0 && result.complete && result.tools === 0 && verifyAnswer(answer),
-      initializationRefused: /operation not permitted|permission denied/i.test(stderr) };
-  } finally { clearTimeout(timer); }
-}
-
+const rates = ratesFromEnvironment();
+const baseline = baselineRoot ? verifyBaseline(baselineRoot) : null;
+const previous = baseline ? await import(join(baseline, "benchmark.ts")) : null;
+const labels = previous ? ["v0.1.0", "candidate"] : [control, "hybrid"];
+const provenance = {
+  candidate: sha256(readFileSync(join(import.meta.dir, "store.ts"))),
+  baseline: baseline ? sha256(readFileSync(join(baseline, "store.ts"))) : null,
+};
+// Build both prompts once, so changing UUIDs from replay cannot perturb repeated prompt bytes.
+const prompts = new Map(labels.map(label => [label, label === "v0.1.0" ? previous.finalPrompt("hybrid")
+  : finalPrompt((label === "candidate" ? "hybrid" : label) as Strategy)]));
 const cwd = mkdtempSync(join(tmpdir(), "adaptive-context-live-"));
 try {
   const runs = [];
   for (let index = 0; index < repeats; index++) {
-    const order = index % 2 ? ["hybrid", control] : [control, "hybrid"];
-    for (const strategy of order) runs.push(await run(strategy as Strategy, cwd));
-    if (runs.some((result) => !result.measured)) break;
+    const order = index % 2 ? [...labels].reverse() : labels;
+    for (const strategy of order) {
+      const result = await infer(model, prompts.get(strategy)!, cwd);
+      runs.push({ strategy, pair: index + 1, ...publicRun(result),
+        passed: result.exitCode === 0 && !result.timedOut && result.complete && result.tools === 0 && verifyAnswer(result.answer) });
+    }
+    if (runs.some(result => !result.measured)) break;
   }
-  console.log(JSON.stringify({ model, scope: "final inference after 100 synthetic operations", runs }, null, 2));
-  if (runs.some((result) => !result.passed)) process.exitCode = 1;
+  const passed = runs.length === repeats * 2 && runs.every(run => run.passed);
+  const comparison = compare(runs, labels[0], labels[1], rates);
+  console.log(JSON.stringify({ model, scope: "final inference after 100 synthetic operations",
+    configuration: "read-only; no user config, memories, subagents or web search; low effort",
+    provenance, rates, runs, summary: summarize(runs, rates), comparison, passed }, null, 2));
+  if (!passed || comparison.nonRegression === false) process.exitCode = 1;
 } finally { rmSync(cwd, { recursive: true, force: true }); }

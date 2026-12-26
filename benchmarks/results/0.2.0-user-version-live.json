@@ -1,0 +1,326 @@
+{
+  "model": "gpt-5.6-sol",
+  "scope": "final inference after 100 synthetic operations",
+  "configuration": "read-only; no user config, memories, subagents or web search; low effort",
+  "provenance": {
+    "candidate": "87515b3a34367f7dd2c59c841152b76f2eca8c4ec201cce78010ee5f08df0509",
+    "baseline": "b32f4af60aee692a71b603c4360429a24842ae0e34f394d6a65bf30f7ef1bc6e"
+  },
+  "rates": null,
+  "runs": [
+    {
+      "strategy": "v0.1.0",
+      "pair": 1,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 21305,
+      "cachedTokens": 0,
+      "outputTokens": 35,
+      "exitCode": 0,
+      "elapsedMs": 6715.660583,
+      "timedOut": false,
+      "promptBytes": 758,
+      "promptSha256": "cf9838b0289a7917e8a03d195e1634bd0b4ddf91c483dc75658b64e54e6dd2b6",
+      "unexpectedTools": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 1,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 21301,
+      "cachedTokens": 0,
+      "outputTokens": 34,
+      "exitCode": 0,
+      "elapsedMs": 6194.161290999999,
+      "timedOut": false,
+      "promptBytes": 758,
+      "promptSha256": "e289b02fc77bcbcbc064cecb832c81df4ec1f7b85b965e4bae5389b73c696ef8",
+      "unexpectedTools": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 2,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 21301,
+      "cachedTokens": 20992,
+      "outputTokens": 35,
+      "exitCode": 0,
+      "elapsedMs": 5532.597625000002,
+      "timedOut": false,
+      "promptBytes": 758,
+      "promptSha256": "e289b02fc77bcbcbc064cecb832c81df4ec1f7b85b965e4bae5389b73c696ef8",
+      "unexpectedTools": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "strategy": "v0.1.0",
+      "pair": 2,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 21305,
+      "cachedTokens": 21120,
+      "outputTokens": 35,
+      "exitCode": 0,
+      "elapsedMs": 5909.758167,
+      "timedOut": false,
+      "promptBytes": 758,
+      "promptSha256": "cf9838b0289a7917e8a03d195e1634bd0b4ddf91c483dc75658b64e54e6dd2b6",
+      "unexpectedTools": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "strategy": "v0.1.0",
+      "pair": 3,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 21305,
+      "cachedTokens": 0,
+      "outputTokens": 35,
+      "exitCode": 0,
+      "elapsedMs": 5986.663708,
+      "timedOut": false,
+      "promptBytes": 758,
+      "promptSha256": "cf9838b0289a7917e8a03d195e1634bd0b4ddf91c483dc75658b64e54e6dd2b6",
+      "unexpectedTools": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 3,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 21301,
+      "cachedTokens": 21120,
+      "outputTokens": 35,
+      "exitCode": 0,
+      "elapsedMs": 11335.915458,
+      "timedOut": false,
+      "promptBytes": 758,
+      "promptSha256": "e289b02fc77bcbcbc064cecb832c81df4ec1f7b85b965e4bae5389b73c696ef8",
+      "unexpectedTools": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "v0.1.0",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 21305,
+        "median": 21305,
+        "min": 21305,
+        "max": 21305,
+        "p95": 21305
+      },
+      "cached": {
+        "mean": 7040,
+        "median": 0,
+        "min": 0,
+        "max": 21120,
+        "p95": 21120
+      },
+      "uncached": {
+        "mean": 14265,
+        "median": 21305,
+        "min": 185,
+        "max": 21305,
+        "p95": 21305
+      },
+      "output": {
+        "mean": 35,
+        "median": 35,
+        "min": 35,
+        "max": 35,
+        "p95": 35
+      },
+      "total": {
+        "mean": 21340,
+        "median": 21340,
+        "min": 21340,
+        "max": 21340,
+        "p95": 21340
+      },
+      "elapsedMs": {
+        "mean": 6204.027486,
+        "median": 5986.663708,
+        "min": 5909.758167,
+        "max": 6715.660583,
+        "p95": 6715.660583
+      },
+      "cacheFraction": {
+        "mean": 0.3304388641164046,
+        "median": 0,
+        "min": 0,
+        "max": 0.9913165923492138,
+        "p95": 0.9913165923492138
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    },
+    {
+      "strategy": "candidate",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 21301,
+        "median": 21301,
+        "min": 21301,
+        "max": 21301,
+        "p95": 21301
+      },
+      "cached": {
+        "mean": 14037.333333333334,
+        "median": 20992,
+        "min": 0,
+        "max": 21120,
+        "p95": 21120
+      },
+      "uncached": {
+        "mean": 7263.666666666667,
+        "median": 309,
+        "min": 181,
+        "max": 21301,
+        "p95": 21301
+      },
+      "output": {
+        "mean": 34.666666666666664,
+        "median": 35,
+        "min": 34,
+        "max": 35,
+        "p95": 35
+      },
+      "total": {
+        "mean": 21335.666666666668,
+        "median": 21336,
+        "min": 21335,
+        "max": 21336,
+        "p95": 21336
+      },
+      "elapsedMs": {
+        "mean": 7687.558124666667,
+        "median": 6194.161290999999,
+        "min": 5532.597625000002,
+        "max": 11335.915458,
+        "p95": 11335.915458
+      },
+      "cacheFraction": {
+        "mean": 0.6589987950487458,
+        "median": 0.9854936387963007,
+        "min": 0,
+        "max": 0.9915027463499366,
+        "p95": 0.9915027463499366
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    }
+  ],
+  "comparison": {
+    "baseline": "v0.1.0",
+    "candidate": "candidate",
+    "evaluated": true,
+    "metrics": [
+      {
+        "field": "input",
+        "before": 21305,
+        "after": 21301,
+        "changePercent": -0.018774935461163267,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "uncached",
+        "before": 21305,
+        "after": 309,
+        "changePercent": -98.54963623562544,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "total",
+        "before": 21340,
+        "after": 21336,
+        "changePercent": -0.018744142455484614,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "elapsedMs",
+        "before": 5986.663708,
+        "after": 6194.161290999999,
+        "changePercent": 3.4659969746207775,
+        "tolerancePercent": 20,
+        "passed": true
+      }
+    ],
+    "nonRegression": true
+  },
+  "passed": true,
+  "source": "User-provided terminal output, 2026-12-26; not independently rerun in managed environment"
+}

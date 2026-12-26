@@ -3,6 +3,9 @@ import { realpathSync } from "node:fs";
 import { join } from "node:path";
 import { Store, digest } from "./store";
 import { plan, serve, usage } from "./codex";
+import { schemas, validate } from "./validation";
+import { OptimizerError } from "./errors";
+import { VERSION } from "./version";
 
 const [command, ...extra] = process.argv.slice(2);
 
@@ -18,18 +21,26 @@ async function inputText(limit: number) {
 }
 
 async function main() {
+  if (command === "--version") { console.log(VERSION); return; }
   if (!command || command === "--help") {
-    console.log("bun cli.ts <remember|retrieve|plan|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|usage|mcp>\nbun cli.ts capture <task> [--retain]");
+    console.log("bun cli.ts <remember|retrieve|plan|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|critical-history|critical-transition|usage|mcp>\nbun cli.ts capture <task> [--retain]");
     return;
   }
   if (command === "capture" ? (!extra[0] || extra.length > 2 || (extra[1] && extra[1] !== "--retain")) : extra.length) {
-    throw new Error("Unexpected arguments. Use --help.");
+    throw new OptimizerError("INVALID_INPUT", "Unexpected arguments. Use --help.");
   }
   if (command === "usage") {
     const result = await usage(process.stdin);
     console.log(JSON.stringify(result));
     if (!result.complete) process.exitCode = 2;
     return;
+  }
+  let args: any;
+  if (command !== "mcp" && command !== "capture") {
+    if (!Object.hasOwn(schemas, command)) throw new OptimizerError("INVALID_INPUT", "Unknown command. Use --help.");
+    try { args = JSON.parse(await inputText(300000)); }
+    catch { throw new OptimizerError("INVALID_INPUT", "Invalid JSON input"); }
+    validate(schemas[command as keyof typeof schemas], args);
   }
   const root = realpathSync(process.env.CONTEXT_OPTIMIZER_ROOT || process.cwd());
   const directory = join(homedir(), ".local", "state", "adaptive-context-optimizer");
@@ -44,7 +55,6 @@ async function main() {
       console.log(JSON.stringify(store.evidence(extra[0], await inputText(16 * 1024 * 1024), extra[1] === "--retain")));
       return;
     }
-    const args = JSON.parse(await inputText(300000));
     let result: unknown;
     switch (command) {
       case "remember": result = store.remember(args); break;
@@ -53,6 +63,8 @@ async function main() {
       case "checkpoint": result = store.checkpoint(args.task, args.state, args.revision); break;
       case "resume": result = store.resume(args.task); break;
       case "inspect": result = store.inspect(args.task); break;
+      case "critical-history": result = store.criticalHistory(args.task); break;
+      case "critical-transition": result = store.transitionCritical(args.task, args.id, args.state, args.reason, args.confirm); break;
       case "erase": result = store.erase(args.task, args.confirm); break;
       case "source": result = store.source(args.file, args.start, args.count, args.knownHash); break;
       case "search": result = store.search(args.query, args.files, args.knownHash); break;
@@ -66,6 +78,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : "Optimizer operation failed");
+  console.error(JSON.stringify({ code: error instanceof OptimizerError ? error.code : "INTERNAL", message: error instanceof OptimizerError ? error.message : "Optimizer operation failed" }));
   process.exitCode = 1;
 });

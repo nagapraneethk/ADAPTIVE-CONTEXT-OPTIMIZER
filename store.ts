@@ -3,21 +3,24 @@ import { createHash, randomUUID } from "node:crypto";
 import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, realpathSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 
+import { OptimizerError } from "./errors";
+import { DATABASE_VERSION } from "./version";
+
 export const digest = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex");
 export const bytes = (data: unknown) => Buffer.byteLength(JSON.stringify(data));
 const safeText = (input: string, max = 4000) => {
-  if (typeof input !== "string" || Buffer.byteLength(input) > max) throw new Error("Invalid or oversized text");
+  if (typeof input !== "string" || Buffer.byteLength(input) > max) throw new OptimizerError("INVALID_INPUT", "Invalid or oversized text");
   if (/-----BEGIN [^-]*PRIVATE KEY-----|\b(?:Bearer\s+\S+|(?:sk-|gh[pousr]_|github_pat_|xox[baprs]-)[\w-]{8,})|\b(?:password|secret|api[_-]?key|token|authorization|cookie)["']?\s*[:=]\s*\S+|:\/\/[^\s/@]+:[^\s/@]+@/i.test(input)) {
-    throw new Error("Possible credential: input refused");
+    throw new OptimizerError("INVALID_INPUT", "Possible credential: input refused");
   }
   return input;
 };
 function identifier(value: string) {
-  if (typeof value !== "string" || !/^[\w.-]{1,96}$/.test(value)) throw new Error("Invalid identifier");
+  if (typeof value !== "string" || !/^[\w.-]{1,96}$/.test(value)) throw new OptimizerError("INVALID_INPUT", "Invalid identifier");
   return value;
 }
 function list(value: string[] = [], max = 64) {
-  if (!Array.isArray(value) || value.length > max) throw new Error("Invalid list");
+  if (!Array.isArray(value) || value.length > max) throw new OptimizerError("INVALID_INPUT", "Invalid list");
   return [...new Set(value.map((entry) => safeText(entry, 500)))];
 }
 const categories = ["working", "episodic", "semantic", "critical"] as const;
@@ -60,37 +63,41 @@ export class Store {
       const fd = openSync(path, constants.O_WRONLY | constants.O_CREAT | constants.O_NOFOLLOW, 0o600);
       closeSync(fd);
       const file = lstatSync(path);
-      if (!file.isFile() || (file.mode & 0o077)) throw new Error("Database requires a private regular file");
+      if (!file.isFile() || (file.mode & 0o077)) throw new OptimizerError("INVALID_INPUT", "Database requires a private regular file");
     }
     this.db = new Database(path, { strict: true });
     this.db.exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON; PRAGMA synchronous=FULL");
-    const version = this.db.query("PRAGMA user_version").values()[0][0];
-    if (version !== 0 && version !== 1) throw new Error("Unsupported database version");
-    if (version === 0) this.db.exec(`
-      BEGIN IMMEDIATE;
-      CREATE TABLE IF NOT EXISTS workspace(root TEXT NOT NULL UNIQUE);
-      CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY, task TEXT NOT NULL, category TEXT NOT NULL,
-        body TEXT NOT NULL, checksum TEXT NOT NULL, content_hash TEXT NOT NULL);
-      CREATE INDEX IF NOT EXISTS records_scope ON records(task, category);
-      CREATE INDEX IF NOT EXISTS records_dedup ON records(task, category, content_hash);
-      CREATE TABLE IF NOT EXISTS checkpoints(task TEXT NOT NULL, revision INTEGER NOT NULL,
-        body TEXT NOT NULL, checksum TEXT NOT NULL, PRIMARY KEY(task, revision));
-      CREATE TABLE IF NOT EXISTS evidence(task TEXT NOT NULL, hash TEXT NOT NULL, body TEXT NOT NULL,
-        PRIMARY KEY(task, hash));
-      CREATE TABLE IF NOT EXISTS receipts(task TEXT NOT NULL, operation TEXT NOT NULL, snapshot TEXT NOT NULL,
-        result TEXT NOT NULL, PRIMARY KEY(task, operation, snapshot));
-      PRAGMA user_version=1;
-      COMMIT;
-    `);
-    this.bind();
-  }
-
-  private bind() {
-    this.db.transaction(() => {
-      const row = this.db.query<{ root: string }, []>("SELECT root FROM workspace").get();
-      if (!row) this.db.run("INSERT INTO workspace VALUES (?)", [this.root]);
-      else if (row.root !== this.root) throw new Error("Database belongs to a different workspace");
-    }).immediate();
+    try {
+      this.db.transaction(() => {
+        const version = this.db.query("PRAGMA user_version").values()[0][0];
+        if (version !== 0 && version !== 1 && version !== DATABASE_VERSION) throw new OptimizerError("INCOMPATIBLE_DATABASE", "Unsupported database version");
+        if (version === 0) this.db.exec(`
+          CREATE TABLE IF NOT EXISTS workspace(root TEXT NOT NULL UNIQUE);
+          CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY, task TEXT NOT NULL, category TEXT NOT NULL,
+            body TEXT NOT NULL, checksum TEXT NOT NULL, content_hash TEXT NOT NULL);
+          CREATE INDEX IF NOT EXISTS records_scope ON records(task, category);
+          CREATE INDEX IF NOT EXISTS records_dedup ON records(task, category, content_hash);
+          CREATE TABLE IF NOT EXISTS checkpoints(task TEXT NOT NULL, revision INTEGER NOT NULL,
+            body TEXT NOT NULL, checksum TEXT NOT NULL, PRIMARY KEY(task, revision));
+          CREATE TABLE IF NOT EXISTS evidence(task TEXT NOT NULL, hash TEXT NOT NULL, body TEXT NOT NULL,
+            PRIMARY KEY(task, hash));
+          CREATE TABLE IF NOT EXISTS receipts(task TEXT NOT NULL, operation TEXT NOT NULL, snapshot TEXT NOT NULL,
+            result TEXT NOT NULL, PRIMARY KEY(task, operation, snapshot));
+          PRAGMA user_version=1;
+        `);
+        // Bind before migrating; a database belonging to another workspace is never upgraded.
+        const row = this.db.query<{ root: string }, []>("SELECT root FROM workspace").get();
+        if (!row) this.db.run("INSERT INTO workspace VALUES (?)", [this.root]);
+        else if (row.root !== this.root) throw new OptimizerError("CONFLICT", "Database belongs to a different workspace");
+        if (version < DATABASE_VERSION) this.db.exec(`
+          CREATE TABLE IF NOT EXISTS critical_events(
+            event_id INTEGER PRIMARY KEY, record_id TEXT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+            body TEXT NOT NULL, checksum TEXT NOT NULL);
+          CREATE INDEX IF NOT EXISTS critical_events_record ON critical_events(record_id, event_id);
+          PRAGMA user_version=2;
+        `);
+      }).immediate();
+    } catch (error) { this.db.close(); throw error; }
   }
 
   close() { this.db.close(); }
@@ -100,16 +107,16 @@ export class Store {
     const inside = relative(this.root, location);
     if (!inside || inside === ".." || inside.startsWith("../") || isAbsolute(inside)
         || inside.split("/").some((part) => /^(?:\.git|\.env(?:\.|$)|\.ssh|\.aws|\.codex|.*\.(?:pem|key|sqlite|db)$)/i.test(part))) {
-      throw new Error("Unapproved evidence path");
+      throw new OptimizerError("INVALID_INPUT", "Unapproved evidence path");
     }
-    if (realpathSync(location) !== location) throw new Error("Evidence path uses a symlink");
+    if (realpathSync(location) !== location) throw new OptimizerError("INVALID_INPUT", "Evidence path uses a symlink");
     const stat = lstatSync(location);
-    if (!stat.isFile() || stat.size > MAX_FILE) throw new Error("Evidence requires a bounded regular file");
+    if (!stat.isFile() || stat.size > MAX_FILE) throw new OptimizerError("INVALID_INPUT", "Evidence requires a bounded regular file");
     const descriptor = openSync(location, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
     try {
       const opened = fstatSync(descriptor);
       if (opened.ino !== stat.ino || opened.dev !== stat.dev || opened.size !== stat.size) {
-        throw new Error("Evidence changed before read");
+        throw new OptimizerError("INVALID_INPUT", "Evidence changed before read");
       }
       const data = Buffer.alloc(stat.size + 1);
       let count = 0;
@@ -118,7 +125,7 @@ export class Store {
         if (!read) break;
         count += read;
       }
-      if (count !== stat.size || fstatSync(descriptor).mtimeMs !== opened.mtimeMs) throw new Error("Evidence changed during read");
+      if (count !== stat.size || fstatSync(descriptor).mtimeMs !== opened.mtimeMs) throw new OptimizerError("INVALID_INPUT", "Evidence changed during read");
       return data.subarray(0, count);
     } finally { closeSync(descriptor); }
   }
@@ -127,12 +134,14 @@ export class Store {
 
   source(file: string, start = 1, count = 30, knownHash?: string) {
     if (!Number.isSafeInteger(start) || start < 1 || !Number.isSafeInteger(count) || count < 1 || count > 80) {
-      throw new Error("Invalid source range");
+      throw new OptimizerError("INVALID_INPUT", "Invalid source range");
     }
     const data = this.fileBytes(file);
     const hash = digest(data);
-    if (knownHash === hash) return { unchanged: true, file, hash };
-    if (data.includes(0)) throw new Error("Source preview requires a text file");
+    // A file digest is provenance, not the identity of an excerpt.
+    const pageHash = digest(JSON.stringify([file, hash, start, count]));
+    if (knownHash === pageHash) return { unchanged: true, file, hash: pageHash, fileHash: hash };
+    if (data.includes(0)) throw new OptimizerError("INVALID_INPUT", "Source preview requires a text file");
     const lines = data.toString().split(/\r?\n/);
     const excerpt: { line: number; text: string; clipped: boolean }[] = [];
     for (let index = start - 1; index < Math.min(start - 1 + count, lines.length); index++) {
@@ -142,19 +151,19 @@ export class Store {
       excerpt.push(entry);
     }
     const next = start + excerpt.length;
-    return { unchanged: false, file, hash, lines: lines.length, excerpt, next: next <= lines.length ? next : null };
+    return { unchanged: false, file, hash: pageHash, fileHash: hash, lines: lines.length, excerpt, next: next <= lines.length ? next : null };
   }
 
   search(query: string, files: string[], knownHash?: string) {
     safeText(query, 200);
     const paths = list(files, 32).sort();
-    if (!query.trim() || !paths.length) throw new Error("A literal query and explicit source files are required");
+    if (!query.trim() || !paths.length) throw new OptimizerError("INVALID_INPUT", "A literal query and explicit source files are required");
     const hits: { file: string; line: number; text: string }[] = [];
     const versions: [string, string][] = [];
     let total = 0;
     for (const file of paths) {
       const data = this.fileBytes(file);
-      if (data.includes(0)) throw new Error("Source search requires text files");
+      if (data.includes(0)) throw new OptimizerError("INVALID_INPUT", "Source search requires text files");
       versions.push([file, digest(data)]);
       const lines = data.toString().split(/\r?\n/);
       for (const [index, line] of lines.entries()) {
@@ -180,7 +189,7 @@ export class Store {
     identifier(task);
     if (!categories.includes(category) || !["verified", "hypothesis", "observed"].includes(verification)
         || !Number.isSafeInteger(step) || step < 0 || !Number.isInteger(importance) || importance < 0 || importance > 10) {
-      throw new Error("Invalid finding metadata");
+      throw new OptimizerError("INVALID_INPUT", "Invalid finding metadata");
     }
     const files = list(input.files);
     const content = {
@@ -188,7 +197,7 @@ export class Store {
       files, symbols: list(input.symbols), dependsOn: list(input.dependsOn), subject: safeText(input.subject ?? "", 500),
       outstanding: input.outstanding === true, snapshot: this.snapshot(files),
     };
-    if (!content.finding.trim() || !content.source.trim()) throw new Error("Finding and source are required");
+    if (!content.finding.trim() || !content.source.trim()) throw new OptimizerError("INVALID_INPUT", "Finding and source are required");
     const contentHash = digest(JSON.stringify(content));
     const record: Record = {
       ...content, id: randomUUID(), step, timestamp: new Date().toISOString(), version: 1, contentHash,
@@ -200,7 +209,8 @@ export class Store {
       ).all(task, category, contentHash)) {
         if (digest(row.body) === row.checksum && JSON.parse(row.body).contentHash === contentHash) {
           const existing = JSON.parse(row.body) as Record;
-          return { id: existing.id, duplicate: true, contentHash };
+          const resolved = category === "critical" && this.criticalStates(task).some(event => event.id === existing.id && event.state === "resolved");
+          return { id: existing.id, duplicate: true, contentHash, ...(resolved ? { resolved: true } : {}) };
         }
       }
       const body = JSON.stringify(record);
@@ -230,10 +240,62 @@ export class Store {
     return { records, corrupt };
   }
 
+  criticalHistory(task: string) {
+    identifier(task);
+    const rows = this.db.query<{ id: string; body: string; checksum: string }, [string]>(
+      "SELECT r.id, e.body, e.checksum FROM critical_events e JOIN records r ON r.id=e.record_id WHERE r.task=? ORDER BY e.event_id"
+    ).all(task);
+    const events: { id: string; state: "active" | "resolved"; reason: string; timestamp: string; corrupt?: true }[] = [];
+    for (const row of rows) {
+      try {
+        if (digest(row.body) !== row.checksum) throw new Error();
+        const event = JSON.parse(row.body);
+        if (event.id !== row.id || !["active", "resolved"].includes(event.state) ||
+          typeof event.reason !== "string" || typeof event.timestamp !== "string") throw new Error();
+        events.push(event);
+      } catch { events.push({ id: row.id, state: "active", reason: "Damaged lifecycle history; review required", timestamp: "", corrupt: true }); }
+    }
+    return events;
+  }
+
+  private criticalStates(task: string) {
+    const events = this.criticalHistory(task);
+    const latest = new Map<string, typeof events[number]>();
+    for (const event of events) {
+      if (!latest.get(event.id)?.corrupt) latest.set(event.id, event);
+    }
+    return [...latest.values()];
+  }
+
+  transitionCritical(task: string, id: string, state: "active" | "resolved", reason: string, confirm: string) {
+    identifier(task); identifier(id);
+    if (confirm !== id || !["active", "resolved"].includes(state) || !safeText(reason, 1000).trim())
+      throw new OptimizerError("INVALID_INPUT", "Explicit record confirmation, valid state and reason required");
+    return this.db.transaction(() => {
+      const row = this.db.query<{ body: string; checksum: string }, [string, string]>(
+        "SELECT body, checksum FROM records WHERE task=? AND id=? AND category='critical'"
+      ).get(task, id);
+      if (!row) throw new OptimizerError("NOT_FOUND", "Critical finding not found");
+      if (digest(row.body) !== row.checksum) throw new OptimizerError("CONFLICT", "Critical finding requires repair");
+      const current = this.criticalStates(task).find(event => event.id === id);
+      if (current?.corrupt)
+        throw new OptimizerError("CONFLICT", "Critical lifecycle history requires repair");
+      const event = { id, state, reason, timestamp: new Date().toISOString() };
+      const body = JSON.stringify(event);
+      this.db.run("INSERT INTO critical_events(record_id,body,checksum) VALUES (?,?,?)", [id, body, digest(body)]);
+      return event;
+    }).immediate();
+  }
+
   retrieve(task: string, query: string, limit = defaultBudget) {
-    if (!Number.isSafeInteger(limit) || limit < 0 || limit > 1000000) throw new Error("Invalid packet budget");
+    if (!Number.isSafeInteger(limit) || limit < 0 || limit > 1000000) throw new OptimizerError("INVALID_INPUT", "Invalid packet budget");
     const search = tokens(safeText(query, 8000));
-    const { records, corrupt } = this.inspect(task, true);
+    const { records, corrupt, states, checkpoint } = this.db.transaction(() => ({
+      ...this.inspect(task, true), states: this.criticalStates(task), checkpoint: this.resume(task),
+    }))();
+    // Only explicitly resolved, intact critical findings leave the active packet.
+    const inactive = new Set(states.filter(event => event.state === "resolved").map(event => event.id));
+    const activeRecords = inactive.size ? records.filter(record => !inactive.has(record.id)) : records;
     const sourceHashes = new Map<string, string | null>();
     const freshness = (record: Record) => {
       if (!record.snapshot.length) return "untracked";
@@ -247,7 +309,7 @@ export class Store {
       }
       return "current";
     };
-    const scores = records.map((record, index) => {
+    const scores = activeRecords.map((record, index) => {
       const terms = tokens([record.finding, ...record.files!, ...record.symbols!, ...record.dependsOn!].join(" "));
       const matches = [...search].filter((term) => terms.has(term)).length;
       const exact = [...record.files!, ...record.symbols!].some((term) => query.includes(term));
@@ -267,18 +329,21 @@ export class Store {
       conflict: !!record.subject && (subjects.get(record.subject)?.size ?? 0) > 1,
     });
     const critical = scores.filter(({ record }) => record.category === "critical").map(({ record }) => select(record));
-    const checkpoint = this.resume(task);
     const packet = { status: "ok", checkpoint, critical, memories: [] as ReturnType<typeof select>[], corrupt };
-    if (bytes(packet) > limit) {
+    let packetBytes = bytes(packet);
+    if (packetBytes > limit) {
+      // The budget bounds successful packet payloads; overflow is out-of-band metadata.
       return { status: "overflow", task, criticalCount: critical.length, corruptCount: corrupt.length,
-        requiredBytes: bytes(packet), budgetBytes: limit };
+        requiredBytes: packetBytes, budgetBytes: limit };
     }
     for (const { record, relevant } of scores) {
       if (record.category === "critical" || !relevant) continue;
       const item = select(record);
       if (item.freshness === "stale" || item.freshness === "unavailable") continue;
+      const additional = bytes(item) + Number(packet.memories.length > 0);
+      if (packetBytes + additional > limit) continue;
       packet.memories.push(item);
-      if (bytes(packet) > limit) packet.memories.pop();
+      packetBytes += additional;
     }
     return packet;
   }
@@ -291,13 +356,13 @@ export class Store {
       completed: list(state.completed), pending: list(state.pending), modified: list(state.modified),
       validation: list(state.validation), next: safeText(state.next, 800),
     };
-    if (!clean.objective.trim() || !clean.phase.trim()) throw new Error("Objective and phase are required");
+    if (!clean.objective.trim() || !clean.phase.trim()) throw new OptimizerError("INVALID_INPUT", "Objective and phase are required");
     return this.db.transaction(() => {
       const current = this.resume(task);
-      if (current.latestRevision !== expectedRevision) throw new Error("Checkpoint revision conflict");
+      if (current.latestRevision !== expectedRevision) throw new OptimizerError("CONFLICT", "Checkpoint revision conflict");
       if (current.state && (current.state.objective !== clean.objective
         || JSON.stringify(current.state.requirements) !== JSON.stringify(clean.requirements))) {
-        throw new Error("Task objective or requirements changed: create a new task ID");
+        throw new OptimizerError("CONFLICT", "Task objective or requirements changed: create a new task ID");
       }
       const body = JSON.stringify(clean);
       const revision = expectedRevision + 1;
@@ -344,9 +409,9 @@ export class Store {
   evidencePage(task: string, hash: string, offset = 0, size = 1500) {
     identifier(task);
     if (!/^[a-f0-9]{64}$/.test(hash) || !Number.isSafeInteger(offset) || offset < 0
-        || !Number.isSafeInteger(size) || size < 1 || size > 4000) throw new Error("Invalid evidence page");
+        || !Number.isSafeInteger(size) || size < 1 || size > 4000) throw new OptimizerError("INVALID_INPUT", "Invalid evidence page");
     const row = this.db.query<{ body: string }, [string, string]>("SELECT body FROM evidence WHERE task=? AND hash=?").get(task, hash);
-    if (!row || digest(row.body) !== hash) throw new Error("Evidence unavailable or corrupt");
+    if (!row || digest(row.body) !== hash) throw new OptimizerError("NOT_FOUND", "Evidence unavailable or corrupt");
     return { text: row.body.slice(offset, offset + size), next: offset + size < row.body.length ? offset + size : null };
   }
 
@@ -354,7 +419,7 @@ export class Store {
     identifier(task);
     if (fresh) return { candidate: false, reason: "fresh verification requested" };
     const inputs = list(files);
-    if (!inputs.length || !environment?.trim()) throw new Error("Declared files and environment fingerprint are required");
+    if (!inputs.length || !environment?.trim()) throw new OptimizerError("INVALID_INPUT", "Declared files and environment fingerprint are required");
     const identity = digest(JSON.stringify([safeText(operation), safeText(environment, 500)]));
     const snapshot = digest(JSON.stringify(this.snapshot(inputs)));
     if (result !== undefined) {
@@ -370,7 +435,7 @@ export class Store {
 
   erase(task: string, confirm: string) {
     identifier(task);
-    if (confirm !== task) throw new Error("Repeat the exact task ID to confirm erasure");
+    if (confirm !== task) throw new OptimizerError("INVALID_INPUT", "Repeat the exact task ID to confirm erasure");
     this.db.transaction(() => {
       this.db.run("DELETE FROM receipts WHERE task=?", [task]);
       this.db.run("DELETE FROM evidence WHERE task=?", [task]);
@@ -387,10 +452,10 @@ export function budget(overrides: Partial<Budget> = {}, used = 0, step = 0) {
   if (![window, instructions, generation, current, recent, checkpointEvery, used, step].every(Number.isSafeInteger)
       || [instructions, current, recent, used, step].some((value) => value < 0)
       || generation < 1 || checkpointEvery < 1 || !(0 < pruneAt && pruneAt <= compactAt && compactAt <= consolidateAt
-      && consolidateAt <= continueAt && continueAt <= 1)) throw new Error("Invalid context budget");
+      && consolidateAt <= continueAt && continueAt <= 1)) throw new OptimizerError("INVALID_INPUT", "Invalid context budget");
   const capacity = window - generation;
   const available = capacity - instructions - current - recent;
-  if (available < 0) throw new Error("Reserved context exceeds window");
+  if (available < 0) throw new OptimizerError("INVALID_INPUT", "Reserved context exceeds window");
   const utilization = used / capacity;
   const remaining = Math.max(0, capacity - used);
   return {
