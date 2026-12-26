@@ -70,6 +70,7 @@ test("coding fixtures reject broken source and modified tests, then independentl
       expect(result.passed).toBe(true);
       expect(result.cases).toBe(f.publicCases.length+f.privateCases.length);
       expect(codingReportMatches(JSON.stringify(completed(f)),completed(f))).toBe(true);
+      expect(codingReportMatches(String.fromCharCode(96).repeat(3)+"json\n"+JSON.stringify(completed(f))+"\n"+String.fromCharCode(96).repeat(3),completed(f))).toBe(true);
       expect(codingReportMatches(JSON.stringify({...completed(f),extra:true}),completed(f))).toBe(false);
       const testPath=join(project,"logic.test.ts"), original=readFileSync(testPath,"utf8");
       writeFileSync(testPath,"// removed checks\n");

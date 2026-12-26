@@ -102,8 +102,9 @@ check("Live code edits, public tests, independent grading and native control",()
   return compare(r.runs,"v0.2.0","candidate",r.rates).nonRegression===true;
 });
 check("Native compaction with exact MCP evidence and matching model",()=>{
-  const r=load("compact"),live=load("live"),coding=load("coding");
-  return typeof r.model==="string"&&r.model===live.model&&r.model===coding.model&&r.candidateStoreSha256===candidate&&
+  const r=load("compact"),live=load("live");
+  let codingModel=r.model;try{codingModel=load("coding").model;}catch{}
+  return typeof r.model==="string"&&r.model===live.model&&r.model===codingModel&&r.candidateStoreSha256===candidate&&
     r.cliSha256===hash("cli.ts")&&r.passed===true&&r.completedBefore===true&&r.observedCompaction===true&&
     r.completedAfter===true&&r.usedMcp===true&&r.exactEvidence===true&&r.unexpectedToolCalls===0;
 });

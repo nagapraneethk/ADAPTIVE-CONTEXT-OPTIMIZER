@@ -21,7 +21,7 @@ const rates=ratesFromEnvironment();
 const strategies=["native","v0.2.0","candidate"] as const;
 const runOK=(r:Awaited<ReturnType<typeof infer>>)=>r.exitCode===0 && !r.timedOut && r.measured && r.complete && r.unexpectedTools===0;
 const ranTest=(r:Awaited<ReturnType<typeof infer>>,success:boolean)=>r.commands.some(c=>
-  /\bbun\s+test\b/.test(c.command) && c.exitCode!==null && (success ? c.exitCode===0 && c.status==="completed" : c.exitCode!==0));
+  /\bbun\s+test\b/.test(c.command) && c.exitCode!==null && (success ? c.exitCode===0 && c.status==="completed" : c.exitCode===1));
 const readSource=(r:Awaited<ReturnType<typeof infer>>)=>r.commands.some(c=>c.exitCode===0 && c.status==="completed" && /\bcat\s+logic\.ts\s+logic\.test\.ts\b/.test(c.command));
 const evidence=(r:Awaited<ReturnType<typeof infer>>, expected:Record<string,string>)=>({
   validRun:runOK(r), sourceRead:readSource(r), failedTest:ranTest(r,false), passedTest:ranTest(r,true),
@@ -63,7 +63,7 @@ async function execute(strategy:typeof strategies[number],f:CodingFixture,pair:n
       const prompt=objective+"\n"+separate+"Fix only logic.ts, then separately run bun test logic.test.ts again. "+finalText;
       const result=await infer(model,prompt,project,"workspace-write");
       const observed=evidence(result,completed(f));
-      const firstFailure=result.commands.findIndex(c=>/\bbun\s+test\b/.test(c.command)&&c.exitCode!==null&&c.exitCode!==0);
+      const firstFailure=result.commands.findIndex(c=>/\bbun\s+test\b/.test(c.command)&&c.exitCode===1);
       const laterSuccess=result.commands.some((c,i)=>i>firstFailure&&/\bbun\s+test\b/.test(c.command)&&c.exitCode===0&&c.status==="completed");
       const editOk=observed.validRun&&observed.sourceRead&&observed.failedTest&&laterSuccess&&observed.exactReport;
       grade=await gradeCodingFixture(project,f,gradeDir);
