@@ -1,0 +1,16 @@
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { digest } from "../store";
+import { VERSION } from "../version";
+const root=resolve(import.meta.dir,".."),dist=join(root,"dist");
+mkdirSync(dist,{recursive:true});
+const executable=join(dist,process.platform==="win32"?"aco.exe":"aco");
+const build=Bun.spawnSync([process.execPath,"build",join(root,"cli.ts"),"--compile","--outfile",executable],{stdout:"inherit",stderr:"inherit",cwd:root});
+if(build.exitCode!==0||!existsSync(executable))throw new Error("Executable build failed");
+const smoke=Bun.spawnSync([executable,"--version"],{stdout:"pipe",stderr:"pipe"});
+if(smoke.exitCode!==0||smoke.stdout.toString().trim()!==VERSION)throw new Error("Executable version check failed");
+const setup=Bun.spawnSync([executable,"setup"],{stdout:"pipe",stderr:"pipe"});
+if(setup.exitCode!==0||!JSON.parse(setup.stdout.toString()).toml.includes('args = ["mcp"]'))throw new Error("Embedded setup snippet check failed");
+const manifest={version:VERSION,platform:process.platform,architecture:process.arch,bun:Bun.version,file:executable.split("/").at(-1),sha256:digest(readFileSync(executable))};
+writeFileSync(join(dist,"manifest.json"),JSON.stringify(manifest,null,2)+"\n");
+console.log(JSON.stringify(manifest,null,2));

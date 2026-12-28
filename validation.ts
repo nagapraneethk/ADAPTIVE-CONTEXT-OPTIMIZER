@@ -29,6 +29,8 @@ export const schemas = {
   resume: object(task, ["task"]), inspect: object(task, ["task"]),
   plan: object({ ...task, query: string, used: integer, step: integer, budget }, ["task", "query"]),
   diagnostics: object({},[]),
+  backup: object({path:string},["path"]),
+  "verify-backup": object({path:string},["path"]),
   adaptive: object({...task,query:string,windowTokens:integer,usedTokens:integer,reserveTokens:integer,maxBytes:integer,
     bytesPerToken:number,dependencyDepth:integer,includeCheckpoint:boolean,compact:boolean},
     ["task","query","windowTokens","usedTokens","reserveTokens"]),

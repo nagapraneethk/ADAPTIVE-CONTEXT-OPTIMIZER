@@ -1,0 +1,98 @@
+{
+  "scope": "three constrained multi-module repositories; native control and paired three-call workflows; real edits and independently checked public/private tests",
+  "model": "gpt-5.6-sol",
+  "repeats": 3,
+  "rates": null,
+  "provenance": {
+    "baseline": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+    "candidate": "a15c856bab723d73fe4f541d811987f11e541f1653bfd3fac2b159676c336c5c",
+    "adaptive": "787e09f21bdd24c5e8132d8f6be463afc13cd019e350150d306752810957b789",
+    "harness": "a2bf1840dea52c346652714c17f001aed66b6c048c1af1e38b8531db8e52137f",
+    "fixtures": "279b8e3e6607d0117aa80e94590192616f1cf1175b597a70318ff66de6d28d09",
+    "runner": "8860fb1ffdaf38102ecf72f969f2be57428ce4e4916d2ec2675c52134d7e0c19"
+  },
+  "runs": [
+    {
+      "strategy": "native",
+      "pair": 1,
+      "fixture": "inventory",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": false,
+          "complete": false,
+          "turns": 0,
+          "failures": 2,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 0,
+          "cachedTokens": 0,
+          "outputTokens": 0,
+          "exitCode": 1,
+          "elapsedMs": 3457.916584,
+          "timedOut": false,
+          "promptBytes": 741,
+          "promptSha256": "7995f1e6fab4ce1817a5fdf606ed92e0686f03749091fb497cddde4ea5629cfe",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "criteria": {
+            "valid": false,
+            "read": false,
+            "initialFailure": false,
+            "laterSuccess": false,
+            "report": false,
+            "grade": false
+          },
+          "passed": false
+        }
+      ],
+      "grade": {
+        "passed": false,
+        "reason": "source outside approved pure repair or changed tests"
+      },
+      "packets": [],
+      "memoryMs": 0,
+      "elapsedMs": 3459.219084,
+      "error": null,
+      "inputTokens": 0,
+      "cachedTokens": 0,
+      "outputTokens": 0,
+      "tools": 0,
+      "measured": false,
+      "complete": false,
+      "passed": false
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "native",
+      "attempted": 1,
+      "measuredComplete": 0,
+      "passed": 0,
+      "input": null,
+      "cached": null,
+      "uncached": null,
+      "output": null,
+      "total": null,
+      "elapsedMs": null,
+      "cacheFraction": null,
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    }
+  ],
+  "comparison": {
+    "baseline": "v0.3.0",
+    "candidate": "candidate",
+    "evaluated": false,
+    "reason": "requires at least three complete successful runs per strategy with equal counts",
+    "nonRegression": null
+  },
+  "correctness": false,
+  "passed": false
+}

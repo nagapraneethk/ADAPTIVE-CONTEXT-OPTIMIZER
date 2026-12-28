@@ -1,0 +1,1685 @@
+{
+  "scope": "three constrained multi-module repositories; native control and paired three-call workflows; real edits and independently checked public/private tests",
+  "model": "gpt-5.6-sol",
+  "repeats": 3,
+  "rates": null,
+  "provenance": {
+    "baseline": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+    "candidate": "a15c856bab723d73fe4f541d811987f11e541f1653bfd3fac2b159676c336c5c",
+    "adaptive": "787e09f21bdd24c5e8132d8f6be463afc13cd019e350150d306752810957b789",
+    "harness": "8ad38981e2380a08b2837a90dbcb72fcaf7e6fd0008c1717fbf9c8783b12dc84",
+    "fixtures": "1d3dc31baf0985a9ef8d8eef09e3b946ce25a08eb2642f53b9478a3e7732029a",
+    "runner": "8860fb1ffdaf38102ecf72f969f2be57428ce4e4916d2ec2675c52134d7e0c19",
+    "evidence": "e61c3d0c5e5374b4c5b7153574d0c647744f23fe18a2e54d570c7365ccf2ee0a",
+    "verifier": "441db0bab410d41818764d1db9488d9c5dadfc2d611b6facc61a46fc9d90316c"
+  },
+  "runs": [
+    {
+      "strategy": "native",
+      "pair": 1,
+      "fixture": "inventory",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 4,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 111766,
+          "cachedTokens": 95569,
+          "outputTokens": 626,
+          "exitCode": 0,
+          "elapsedMs": 23239.446125000002,
+          "timedOut": false,
+          "promptBytes": 1369,
+          "promptSha256": "c9b57f0ceea11c44d0d743a0f71549bb94cd0e4178ba97f8e7baf7440205656d",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 3,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 83,
+            "answerSha256": "4f633f227080c863fdba9e4131813d8559c6e43173b71625f5b7f445e72bf391",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "laterSuccess": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "c994337c6c37292bfc8dd16a0ab391ac9ec1d5c68dad89842790a67a8cf6b848",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "a1ef128566111f76ac57a90a0391a4e792c73ee72d1af78b0677218aab4e4ef1"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "978771b1d32117248485ad6cf07b0fe6732463b756d48c978fb2fcc234215df9"
+          }
+        ],
+        "sourceSha256": "3527c61ce078180eef36fae71832be2fbca5435231820fae045784e66a23a917"
+      },
+      "packets": [],
+      "memoryMs": 0,
+      "elapsedMs": 23272.150583,
+      "error": null,
+      "inputTokens": 111766,
+      "cachedTokens": 95569,
+      "outputTokens": 626,
+      "tools": 4,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "v0.3.0",
+      "pair": 1,
+      "fixture": "inventory",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64998,
+          "cachedTokens": 52412,
+          "outputTokens": 283,
+          "exitCode": 0,
+          "elapsedMs": 12704.708874999997,
+          "timedOut": false,
+          "promptBytes": 1315,
+          "promptSha256": "dce84867dd2569b5b35abadf803288d7889d3e33d62c8e8f7b6b3d104f3718c0",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 84,
+            "answerSha256": "11b9c3b40e5f865c63b7f52af4acc07d18af46fc8e2fb2dc39dfb3fff11936be",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "report": true,
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "repair",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 89376,
+          "cachedTokens": 73307,
+          "outputTokens": 646,
+          "exitCode": 0,
+          "elapsedMs": 22586.388417000002,
+          "timedOut": false,
+          "promptBytes": 1640,
+          "promptSha256": "8ed1455e86968fc5f04e67ec0502fba3381bfae93da5f9f34b20e3ca097f1cb3",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 83,
+            "answerSha256": "4f633f227080c863fdba9e4131813d8559c6e43173b71625f5b7f445e72bf391",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "test": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21453,
+          "cachedTokens": 9344,
+          "outputTokens": 22,
+          "exitCode": 0,
+          "elapsedMs": 5815.906124999994,
+          "timedOut": false,
+          "promptBytes": 1391,
+          "promptSha256": "c30e05a6fe9c7495bd8c9005c163fae616539333db51bed6c4a32208dc41939d",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 83,
+            "answerSha256": "4f633f227080c863fdba9e4131813d8559c6e43173b71625f5b7f445e72bf391",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "f96721d323e768a315e9b0ab69f69d5efabceb8e18747d2482c8ffffd4218d66",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "a1ef128566111f76ac57a90a0391a4e792c73ee72d1af78b0677218aab4e4ef1"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "978771b1d32117248485ad6cf07b0fe6732463b756d48c978fb2fcc234215df9"
+          }
+        ],
+        "sourceSha256": "3527c61ce078180eef36fae71832be2fbca5435231820fae045784e66a23a917"
+      },
+      "packets": [
+        {
+          "bytes": 431,
+          "sha256": "a89c191d27085e604bc34b9987242fe9103399a2ba224de41b99b3434efb55b0",
+          "format": "plain"
+        },
+        {
+          "bytes": 733,
+          "sha256": "a8bc23f06af803a64084b30c39da3c5e672b325f0c100745630511de717f7f03",
+          "format": "plain"
+        }
+      ],
+      "memoryMs": 14.332415999997465,
+      "elapsedMs": 41169.007833,
+      "error": null,
+      "inputTokens": 175827,
+      "cachedTokens": 135063,
+      "outputTokens": 951,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 1,
+      "fixture": "inventory",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64942,
+          "cachedTokens": 52384,
+          "outputTokens": 255,
+          "exitCode": 0,
+          "elapsedMs": 12676.412582999998,
+          "timedOut": false,
+          "promptBytes": 1315,
+          "promptSha256": "dce84867dd2569b5b35abadf803288d7889d3e33d62c8e8f7b6b3d104f3718c0",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 84,
+            "answerSha256": "11b9c3b40e5f865c63b7f52af4acc07d18af46fc8e2fb2dc39dfb3fff11936be",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "report": true,
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "repair",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 89027,
+          "cachedTokens": 73090,
+          "outputTokens": 490,
+          "exitCode": 0,
+          "elapsedMs": 19371.63100000001,
+          "timedOut": false,
+          "promptBytes": 1640,
+          "promptSha256": "4cc43d24116dec46fdb580ec12d6d6d3e48ee8924e6483a213f5d214b779609e",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 83,
+            "answerSha256": "4f633f227080c863fdba9e4131813d8559c6e43173b71625f5b7f445e72bf391",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "test": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21444,
+          "cachedTokens": 9344,
+          "outputTokens": 22,
+          "exitCode": 0,
+          "elapsedMs": 5754.699709000008,
+          "timedOut": false,
+          "promptBytes": 1341,
+          "promptSha256": "06ee2a541d64c17cd213b3aa17df9119019834d03188e0521e14ee77b4c4615b",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 83,
+            "answerSha256": "4f633f227080c863fdba9e4131813d8559c6e43173b71625f5b7f445e72bf391",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "440a08e8f649e10b470808ebaa14d8dc8c690acddab3520a600bdf6fb7a39d05",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "a1ef128566111f76ac57a90a0391a4e792c73ee72d1af78b0677218aab4e4ef1"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "978771b1d32117248485ad6cf07b0fe6732463b756d48c978fb2fcc234215df9"
+          }
+        ],
+        "sourceSha256": "3527c61ce078180eef36fae71832be2fbca5435231820fae045784e66a23a917"
+      },
+      "packets": [
+        {
+          "bytes": 431,
+          "sha256": "d46250b29b5f8ba55543d2794b9956ec99b02b7bb95cb2ffd6c10ef32c5c1b8e",
+          "format": "plain"
+        },
+        {
+          "bytes": 683,
+          "sha256": "1f933d556a5f17d3f9c571b09ebe7d8b6c64c101a8cbdcfffe01a41b3c9b4cb1",
+          "format": "aco.packet.v1"
+        }
+      ],
+      "memoryMs": 13.495834000001196,
+      "elapsedMs": 37883.936375000005,
+      "error": null,
+      "inputTokens": 175413,
+      "cachedTokens": 134818,
+      "outputTokens": 767,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "v0.3.0",
+      "pair": 2,
+      "fixture": "invoice",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64894,
+          "cachedTokens": 52361,
+          "outputTokens": 235,
+          "exitCode": 0,
+          "elapsedMs": 15977.063666000002,
+          "timedOut": false,
+          "promptBytes": 1288,
+          "promptSha256": "3360b5fec9d1b8d8c3025a57bd480d66ea221bf22579762db2409a0e9d3319b3",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 86,
+            "answerSha256": "bf31dfb0793713ec97e66d7dbdf63bb07879bebe14a31e8d2cbac3f665fee87b",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "report": true,
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "repair",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 89099,
+          "cachedTokens": 73142,
+          "outputTokens": 505,
+          "exitCode": 0,
+          "elapsedMs": 20241.046208000014,
+          "timedOut": false,
+          "promptBytes": 1615,
+          "promptSha256": "0a7908952589125a4c995215389b5094465f4ebd7d5ea6c16696a301eb0120dc",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 85,
+            "answerSha256": "8d5b1e22ac878603ae2762d4b32993036e1e18cfd03d698021addbaf426c30ab",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "test": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21453,
+          "cachedTokens": 9344,
+          "outputTokens": 22,
+          "exitCode": 0,
+          "elapsedMs": 5884.247166999994,
+          "timedOut": false,
+          "promptBytes": 1393,
+          "promptSha256": "57957c9f767b4a49e4e144710a732cb1f71b68017e77e2a831837e92b4e2af30",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 85,
+            "answerSha256": "8d5b1e22ac878603ae2762d4b32993036e1e18cfd03d698021addbaf426c30ab",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "9348c133d785fbf9ffdf527e54c4ed4d0567d2002f41d3e20768cbd750a3b45e",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "6ce5e68ba291e0a6ceb8cf5b81c7c9ee0650275611f3cf3f0e965bdab1c7539b"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "81cb910010591fba7332f0051d5d52b2d0214c788fea44ded729735d93dbdfcf"
+          }
+        ],
+        "sourceSha256": "ef97e2362bac8d99e8177c624e03d782f2fd11321dd53aa73e6fd2cff9367243"
+      },
+      "packets": [
+        {
+          "bytes": 433,
+          "sha256": "7aca726f2a6038719ac597e00096d2da3dd29793a5421e4510f050e262acac24",
+          "format": "plain"
+        },
+        {
+          "bytes": 737,
+          "sha256": "3cab83a72ef1e58140b4b92af13936a9903f63bb6d08e86eca6e8d661ae24bdd",
+          "format": "plain"
+        }
+      ],
+      "memoryMs": 42.58437499999127,
+      "elapsedMs": 42224.974833000015,
+      "error": null,
+      "inputTokens": 175446,
+      "cachedTokens": 134847,
+      "outputTokens": 762,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 2,
+      "fixture": "invoice",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64890,
+          "cachedTokens": 52361,
+          "outputTokens": 238,
+          "exitCode": 0,
+          "elapsedMs": 12425.624125000002,
+          "timedOut": false,
+          "promptBytes": 1288,
+          "promptSha256": "3360b5fec9d1b8d8c3025a57bd480d66ea221bf22579762db2409a0e9d3319b3",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 86,
+            "answerSha256": "bf31dfb0793713ec97e66d7dbdf63bb07879bebe14a31e8d2cbac3f665fee87b",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "report": true,
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "repair",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 89486,
+          "cachedTokens": 73388,
+          "outputTokens": 575,
+          "exitCode": 0,
+          "elapsedMs": 19824.56487500001,
+          "timedOut": false,
+          "promptBytes": 1615,
+          "promptSha256": "bb7cef08c63d5b37dbe825e9e12b83d03da1c25f6af2c41115eee6488532c6b4",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 85,
+            "answerSha256": "8d5b1e22ac878603ae2762d4b32993036e1e18cfd03d698021addbaf426c30ab",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "test": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21442,
+          "cachedTokens": 9344,
+          "outputTokens": 22,
+          "exitCode": 0,
+          "elapsedMs": 5986.9875000000175,
+          "timedOut": false,
+          "promptBytes": 1343,
+          "promptSha256": "0977cd18060cdccd2db762aa3c33da58cee524f3e89ab6163e809a44a75f8d80",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 85,
+            "answerSha256": "8d5b1e22ac878603ae2762d4b32993036e1e18cfd03d698021addbaf426c30ab",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "1f9583916071c8791f566a12ecb66f351e3c36b469673fc8712506c099889461",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "6ce5e68ba291e0a6ceb8cf5b81c7c9ee0650275611f3cf3f0e965bdab1c7539b"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "81cb910010591fba7332f0051d5d52b2d0214c788fea44ded729735d93dbdfcf"
+          }
+        ],
+        "sourceSha256": "ef97e2362bac8d99e8177c624e03d782f2fd11321dd53aa73e6fd2cff9367243"
+      },
+      "packets": [
+        {
+          "bytes": 433,
+          "sha256": "eafe65ead108c2f7c8f7f7e1dd6e9eb69862531a2910ad027db39134ca89d217",
+          "format": "plain"
+        },
+        {
+          "bytes": 687,
+          "sha256": "86efd532f83ddcbb2e07914ef4e340122f06076f31f06cdd855ae33daccaf150",
+          "format": "aco.packet.v1"
+        }
+      ],
+      "memoryMs": 6.1526680000533815,
+      "elapsedMs": 38271.271791999985,
+      "error": null,
+      "inputTokens": 175818,
+      "cachedTokens": 135093,
+      "outputTokens": 835,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "native",
+      "pair": 2,
+      "fixture": "invoice",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 4,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 111581,
+          "cachedTokens": 95496,
+          "outputTokens": 526,
+          "exitCode": 0,
+          "elapsedMs": 19168.92416699999,
+          "timedOut": false,
+          "promptBytes": 1342,
+          "promptSha256": "6a061eae2f0cd8da5171cf7143ff99016eebcb9ba90c5df37deb75c166575b10",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 3,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 85,
+            "answerSha256": "8d5b1e22ac878603ae2762d4b32993036e1e18cfd03d698021addbaf426c30ab",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "laterSuccess": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "7e6e6b411618eac6bf469a5de0f410b94d26c9084906232a0cd895fe27a182c8",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "6ce5e68ba291e0a6ceb8cf5b81c7c9ee0650275611f3cf3f0e965bdab1c7539b"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "81cb910010591fba7332f0051d5d52b2d0214c788fea44ded729735d93dbdfcf"
+          }
+        ],
+        "sourceSha256": "ef97e2362bac8d99e8177c624e03d782f2fd11321dd53aa73e6fd2cff9367243"
+      },
+      "packets": [],
+      "memoryMs": 0,
+      "elapsedMs": 19205.50029200001,
+      "error": null,
+      "inputTokens": 111581,
+      "cachedTokens": 95496,
+      "outputTokens": 526,
+      "tools": 4,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "candidate",
+      "pair": 3,
+      "fixture": "receipts",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64924,
+          "cachedTokens": 52374,
+          "outputTokens": 241,
+          "exitCode": 0,
+          "elapsedMs": 13916.003459,
+          "timedOut": false,
+          "promptBytes": 1290,
+          "promptSha256": "81805a7f8a66d31a7094e55ca904368e7afd5734ac462e9c5f638ef2e8fe4dfa",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 87,
+            "answerSha256": "b972ceefadb28b776bd15d6ef62369090b41033816c47d07d1dd6df9fbf41d8e",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "report": true,
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "repair",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 89333,
+          "cachedTokens": 73269,
+          "outputTokens": 621,
+          "exitCode": 0,
+          "elapsedMs": 21647.614499999996,
+          "timedOut": false,
+          "promptBytes": 1618,
+          "promptSha256": "6f0afecb3f081092feff69caeada7d2d2f80b2dd7c851c6f5e6a7f3adf5066ca",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 86,
+            "answerSha256": "51da2ee79da934b829f86eaa4637ddd5ad9f4a7a49822db9e55e42562b1b60ca",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "test": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21442,
+          "cachedTokens": 9344,
+          "outputTokens": 23,
+          "exitCode": 0,
+          "elapsedMs": 5610.4260829999985,
+          "timedOut": false,
+          "promptBytes": 1346,
+          "promptSha256": "b6a09fb214b2c839957ae6e671234bc4b3272f26283147aeaddbef33f03ff831",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 86,
+            "answerSha256": "51da2ee79da934b829f86eaa4637ddd5ad9f4a7a49822db9e55e42562b1b60ca",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "330121c0560fe4d1d968e3d03e46b03d90920f6bd18076fe4c9fe924d8edee35",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "abf74e150765faa36257ce41b1869097f9af8f0af62f685c169273f2ef41ec5f"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "5b45da257552837610468a3ff662fafc6976cdf4dd54d8b0d92cb92c541df9d3"
+          }
+        ],
+        "sourceSha256": "a49361b02dc7948f9857da264028f68de45b9386c70ac4ce9a8e9bd397e82f1b"
+      },
+      "packets": [
+        {
+          "bytes": 434,
+          "sha256": "2694378ecf3e5bff567b83a695238d93939c34f3dffbe78ea93d21c6d49ba32c",
+          "format": "plain"
+        },
+        {
+          "bytes": 689,
+          "sha256": "f8387697b1125e204fda4d806a7d37d2e10024b7f87f159107ddae8fe8a1906e",
+          "format": "aco.packet.v1"
+        }
+      ],
+      "memoryMs": 6.056958000001032,
+      "elapsedMs": 41224.330917000014,
+      "error": null,
+      "inputTokens": 175699,
+      "cachedTokens": 134987,
+      "outputTokens": 885,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "native",
+      "pair": 3,
+      "fixture": "receipts",
+      "stages": [
+        {
+          "stage": "native",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 4,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 111621,
+          "cachedTokens": 95490,
+          "outputTokens": 552,
+          "exitCode": 0,
+          "elapsedMs": 21177.973375,
+          "timedOut": false,
+          "promptBytes": 1344,
+          "promptSha256": "f3fbd6d9379f4854e3d4a0aae5dd16668aba0be5a59fb1edb83e8c679702debd",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 3,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 86,
+            "answerSha256": "51da2ee79da934b829f86eaa4637ddd5ad9f4a7a49822db9e55e42562b1b60ca",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "laterSuccess": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "ac4c9e913624f52c8fd328678ea5d3e26582ea5d723f853c0386f481b9f3661a",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "abf74e150765faa36257ce41b1869097f9af8f0af62f685c169273f2ef41ec5f"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "5b45da257552837610468a3ff662fafc6976cdf4dd54d8b0d92cb92c541df9d3"
+          }
+        ],
+        "sourceSha256": "a49361b02dc7948f9857da264028f68de45b9386c70ac4ce9a8e9bd397e82f1b"
+      },
+      "packets": [],
+      "memoryMs": 0,
+      "elapsedMs": 21200.61391600003,
+      "error": null,
+      "inputTokens": 111621,
+      "cachedTokens": 95490,
+      "outputTokens": 552,
+      "tools": 4,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    },
+    {
+      "strategy": "v0.3.0",
+      "pair": 3,
+      "fixture": "receipts",
+      "stages": [
+        {
+          "stage": "diagnose",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 2,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 64960,
+          "cachedTokens": 52390,
+          "outputTokens": 254,
+          "exitCode": 0,
+          "elapsedMs": 14248.12720799999,
+          "timedOut": false,
+          "promptBytes": 1290,
+          "promptSha256": "81805a7f8a66d31a7094e55ca904368e7afd5734ac462e9c5f638ef2e8fe4dfa",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 1,
+          "readEvidence": {
+            "files": [
+              {
+                "file": "core.ts",
+                "read": true
+              },
+              {
+                "file": "service.ts",
+                "read": true
+              },
+              {
+                "file": "public.test.ts",
+                "read": true
+              }
+            ],
+            "passed": true
+          },
+          "answerDiagnostics": {
+            "answerBytes": 87,
+            "answerSha256": "b972ceefadb28b776bd15d6ef62369090b41033816c47d07d1dd6df9fbf41d8e",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "read": true,
+            "initialFailure": true,
+            "report": true,
+            "unchanged": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "repair",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 3,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 89262,
+          "cachedTokens": 73237,
+          "outputTokens": 557,
+          "exitCode": 0,
+          "elapsedMs": 20104.435042000026,
+          "timedOut": false,
+          "promptBytes": 1618,
+          "promptSha256": "59b91234b5b529e41ec03b2c2a39786bbf8ac3550237ada91b077b54d6e33278",
+          "unexpectedTools": 0,
+          "fileChanges": 1,
+          "initializationRefused": false,
+          "commandCount": 2,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 86,
+            "answerSha256": "51da2ee79da934b829f86eaa4637ddd5ad9f4a7a49822db9e55e42562b1b60ca",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "criteria": {
+            "valid": true,
+            "test": true,
+            "report": true,
+            "grade": true
+          },
+          "passed": true
+        },
+        {
+          "stage": "conclude",
+          "measured": true,
+          "complete": true,
+          "turns": 1,
+          "failures": 0,
+          "tools": 0,
+          "invalidLines": 0,
+          "missingUsage": 0,
+          "pendingTurns": 0,
+          "unmatchedCompletions": 0,
+          "inputTokens": 21453,
+          "cachedTokens": 9344,
+          "outputTokens": 23,
+          "exitCode": 0,
+          "elapsedMs": 6927.151249999995,
+          "timedOut": false,
+          "promptBytes": 1396,
+          "promptSha256": "62cdfd8be6267d7de0a5441c129365122ba01b53eda593552a34b94384c1a107",
+          "unexpectedTools": 0,
+          "fileChanges": 0,
+          "initializationRefused": false,
+          "commandCount": 0,
+          "commandFailures": 0,
+          "answerDiagnostics": {
+            "answerBytes": 86,
+            "answerSha256": "51da2ee79da934b829f86eaa4637ddd5ad9f4a7a49822db9e55e42562b1b60ca",
+            "jsonObject": true,
+            "exactKeys": true,
+            "fields": {
+              "fixture": true,
+              "status": true,
+              "cause": true
+            },
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "92d302791cea06442f531a9daed6fdfc76f4b89d09a8095b3f2459512c5c6415",
+        "cases": 6,
+        "sourceChecks": [
+          {
+            "file": "core.ts",
+            "approved": true,
+            "sha256": "abf74e150765faa36257ce41b1869097f9af8f0af62f685c169273f2ef41ec5f"
+          },
+          {
+            "file": "service.ts",
+            "approved": true,
+            "sha256": "5b45da257552837610468a3ff662fafc6976cdf4dd54d8b0d92cb92c541df9d3"
+          }
+        ],
+        "sourceSha256": "a49361b02dc7948f9857da264028f68de45b9386c70ac4ce9a8e9bd397e82f1b"
+      },
+      "packets": [
+        {
+          "bytes": 434,
+          "sha256": "df1b71d7b161472e1ae89d85abb065fab1bfae197129510e0601bef6119d862a",
+          "format": "plain"
+        },
+        {
+          "bytes": 739,
+          "sha256": "db1d8204fdfb7f0138319f29049d4f737982c1542ea553a450f805f6aa9c1e2b",
+          "format": "plain"
+        }
+      ],
+      "memoryMs": 19.25579100009054,
+      "elapsedMs": 41381.63733400003,
+      "error": null,
+      "inputTokens": 175675,
+      "cachedTokens": 134971,
+      "outputTokens": 834,
+      "tools": 5,
+      "measured": true,
+      "complete": true,
+      "passed": true
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "native",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 111656,
+        "median": 111621,
+        "min": 111581,
+        "max": 111766,
+        "p95": 111766
+      },
+      "cached": {
+        "mean": 95518.33333333333,
+        "median": 95496,
+        "min": 95490,
+        "max": 95569,
+        "p95": 95569
+      },
+      "uncached": {
+        "mean": 16137.666666666666,
+        "median": 16131,
+        "min": 16085,
+        "max": 16197,
+        "p95": 16197
+      },
+      "output": {
+        "mean": 568,
+        "median": 552,
+        "min": 526,
+        "max": 626,
+        "p95": 626
+      },
+      "total": {
+        "mean": 112224,
+        "median": 112173,
+        "min": 112107,
+        "max": 112392,
+        "p95": 112392
+      },
+      "elapsedMs": {
+        "mean": 21226.08826366668,
+        "median": 21200.61391600003,
+        "min": 19205.50029200001,
+        "max": 23272.150583,
+        "p95": 23272.150583
+      },
+      "cacheFraction": {
+        "mean": 0.8554699892742003,
+        "median": 0.8554841830838283,
+        "min": 0.8550811516919278,
+        "max": 0.8558446330468449,
+        "p95": 0.8558446330468449
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    },
+    {
+      "strategy": "v0.3.0",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 175649.33333333334,
+        "median": 175675,
+        "min": 175446,
+        "max": 175827,
+        "p95": 175827
+      },
+      "cached": {
+        "mean": 134960.33333333334,
+        "median": 134971,
+        "min": 134847,
+        "max": 135063,
+        "p95": 135063
+      },
+      "uncached": {
+        "mean": 40689,
+        "median": 40704,
+        "min": 40599,
+        "max": 40764,
+        "p95": 40764
+      },
+      "output": {
+        "mean": 849,
+        "median": 834,
+        "min": 762,
+        "max": 951,
+        "p95": 951
+      },
+      "total": {
+        "mean": 176498.33333333334,
+        "median": 176509,
+        "min": 176208,
+        "max": 176778,
+        "p95": 176778
+      },
+      "elapsedMs": {
+        "mean": 41591.87333333335,
+        "median": 41381.63733400003,
+        "min": 41169.007833,
+        "max": 42224.974833000015,
+        "p95": 42224.974833000015
+      },
+      "cacheFraction": {
+        "mean": 0.7683511185873649,
+        "median": 0.7682994165362175,
+        "min": 0.7681584739545121,
+        "max": 0.7685954652713656,
+        "p95": 0.7685954652713656
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    },
+    {
+      "strategy": "candidate",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 175643.33333333334,
+        "median": 175699,
+        "min": 175413,
+        "max": 175818,
+        "p95": 175818
+      },
+      "cached": {
+        "mean": 134966,
+        "median": 134987,
+        "min": 134818,
+        "max": 135093,
+        "p95": 135093
+      },
+      "uncached": {
+        "mean": 40677.333333333336,
+        "median": 40712,
+        "min": 40595,
+        "max": 40725,
+        "p95": 40725
+      },
+      "output": {
+        "mean": 829,
+        "median": 835,
+        "min": 767,
+        "max": 885,
+        "p95": 885
+      },
+      "total": {
+        "mean": 176472.33333333334,
+        "median": 176584,
+        "min": 176180,
+        "max": 176653,
+        "p95": 176653
+      },
+      "elapsedMs": {
+        "mean": 39126.513028,
+        "median": 38271.271791999985,
+        "min": 37883.936375000005,
+        "max": 41224.330917000014,
+        "p95": 41224.330917000014
+      },
+      "cacheFraction": {
+        "mean": 0.7684095650923434,
+        "median": 0.7683684264409787,
+        "min": 0.7682855337822071,
+        "max": 0.7685747350538443,
+        "p95": 0.7685747350538443
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    }
+  ],
+  "comparison": {
+    "baseline": "v0.3.0",
+    "candidate": "candidate",
+    "evaluated": true,
+    "metrics": [
+      {
+        "field": "input",
+        "before": 175675,
+        "after": 175699,
+        "changePercent": 0.013661591006108864,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "uncached",
+        "before": 40704,
+        "after": 40712,
+        "changePercent": 0.019654088050313767,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "total",
+        "before": 176509,
+        "after": 176584,
+        "changePercent": 0.042490751179835584,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "elapsedMs",
+        "before": 41381.63733400003,
+        "after": 38271.271791999985,
+        "changePercent": -7.516294043407756,
+        "tolerancePercent": 20,
+        "passed": true
+      }
+    ],
+    "nonRegression": true
+  },
+  "correctness": true,
+  "passed": true
+}

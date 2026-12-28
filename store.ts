@@ -1,7 +1,7 @@
 import { Database } from "bun:sqlite";
 import { hash, randomUUID } from "node:crypto";
-import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, realpathSync } from "node:fs";
-import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, realpathSync, mkdtempSync, chmodSync, linkSync, rmSync, fsyncSync } from "node:fs";
+import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 
 import { OptimizerError } from "./errors";
 import { DATABASE_VERSION } from "./version";
@@ -131,6 +131,24 @@ export class Store {
   }
 
   close() { this.recordCache.clear(); this.db.close(); }
+  backup(destination:string) {
+    if(typeof destination!=="string"||!destination.trim()||destination.includes("\0"))throw new OptimizerError("INVALID_INPUT","Invalid backup destination");
+    const target=resolve(destination),parent=realpathSync(dirname(target));
+    const final=resolve(parent,basename(target));
+    // VACUUM INTO writes a consistent snapshot into a private temporary directory.
+    // A same-filesystem hard link publishes it without ever replacing an existing file.
+    const directory=mkdtempSync(resolve(parent,".aco-backup-"));
+    const temporary=resolve(directory,"snapshot.sqlite");
+    try{
+      this.db.run("VACUUM INTO ?",[temporary]);
+      chmodSync(temporary,0o600);
+      const fd=openSync(temporary,constants.O_RDONLY|constants.O_NOFOLLOW);
+      try{fsyncSync(fd);}finally{closeSync(fd);}
+      try{linkSync(temporary,final);}catch(error){if((error as NodeJS.ErrnoException).code==="EEXIST")throw new OptimizerError("CONFLICT","Backup destination already exists");throw error;}
+      return {created:true,bytes:lstatSync(final).size};
+    }finally{rmSync(directory,{recursive:true,force:true});}
+  }
+
   diagnostics() {
     return this.db.transaction(()=>({
       records:this.db.query("SELECT CASE WHEN category IN ('working','episodic','semantic','critical') THEN category ELSE 'unknown' END AS category, count(*) AS count FROM records GROUP BY 1 ORDER BY 1").all(),

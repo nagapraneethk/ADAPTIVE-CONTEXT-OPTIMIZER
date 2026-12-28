@@ -4,7 +4,7 @@
 
 Adaptive Context Optimizer is a local memory companion for long Codex coding sessions. Save a root cause, its source, and the next action, then retrieve just the evidence the next turn needs. It runs on Bun and SQLite with a standalone CLI, a Codex skill, and a local MCP server.
 
-**Developer preview.** Memory capture and retrieval are opt-in. Codex continues to manage its own context window and tool history.
+**Local, opt-in memory companion.** Memory capture and retrieval are opt-in. Codex continues to manage its own context window and tool history.
 
 ## Quickstart
 
@@ -123,5 +123,15 @@ See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://gi
 
 - Three real multi-module repository fixtures, native control, staged diagnosis/repair/conclusion, exact answer diagnostics and independent public/private grading.
 - All nine tasks (21 measured model calls) passed; median input +0.09%, uncached +0.15%, latency +1.10% versus v0.3.0, within agreed guardrails. No additional live token savings claimed.
+
+See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases) for publication status.
+
+## v1.0 distribution
+Run `bun scripts/build.ts` to build and smoke-test a native executable for the current platform. See [API](API.md) and [security](SECURITY.md) for API and recovery details.
+
+## v1.0.0: Public API, verified backups and native builds
+
+- Public Bun API, source/native build, consistent no-overwrite backup and read-only backup verification; security and recovery guidance.
+- All nine repository tasks (21 measured model calls) passed; median input +0.014%, uncached +0.020%, latency -7.52% versus v0.3.0. Native compaction passed. No additional live token savings claimed.
 
 See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases) for publication status.

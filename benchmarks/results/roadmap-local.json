@@ -1,0 +1,135 @@
+{
+  "scope": "local archived candidates; not release or live evidence",
+  "checks": 22,
+  "passed": true,
+  "versions": {
+    "0.3.0": {
+      "sourceCommit": "3253f31b348c221fc8d4e1cd2af4a8b6ac193449",
+      "tests": 27,
+      "failures": 0,
+      "assertions": 695,
+      "checks": [
+        {
+          "name": "tests",
+          "passed": true
+        },
+        {
+          "name": "frozen",
+          "passed": true
+        },
+        {
+          "name": "parity",
+          "passed": true
+        }
+      ]
+    },
+    "0.4.0": {
+      "sourceCommit": "c8e3a6c962874f9af0cbc7b04b97d7ad2b361b26",
+      "tests": 30,
+      "failures": 0,
+      "assertions": 713,
+      "checks": [
+        {
+          "name": "tests",
+          "passed": true
+        },
+        {
+          "name": "frozen",
+          "passed": true
+        },
+        {
+          "name": "parity",
+          "passed": true
+        },
+        {
+          "name": "adaptive",
+          "passed": true
+        }
+      ]
+    },
+    "0.5.0": {
+      "sourceCommit": "010eae3ee974f227094efae9f8881b2ca5fd2ce0",
+      "tests": 32,
+      "failures": 0,
+      "assertions": 725,
+      "checks": [
+        {
+          "name": "tests",
+          "passed": true
+        },
+        {
+          "name": "frozen",
+          "passed": true
+        },
+        {
+          "name": "parity",
+          "passed": true
+        },
+        {
+          "name": "adaptive",
+          "passed": true
+        }
+      ]
+    },
+    "0.6.0": {
+      "sourceCommit": "ac779e576ce756833c02cdf821c8d19962c4351d",
+      "tests": 33,
+      "failures": 0,
+      "assertions": 743,
+      "checks": [
+        {
+          "name": "tests",
+          "passed": true
+        },
+        {
+          "name": "frozen",
+          "passed": true
+        },
+        {
+          "name": "parity",
+          "passed": true
+        },
+        {
+          "name": "adaptive",
+          "passed": true
+        },
+        {
+          "name": "repositories-offline",
+          "passed": true
+        }
+      ]
+    },
+    "1.0.0": {
+      "sourceCommit": "07542afa80c1dfe78a8dfbf8894e762ac508d039",
+      "tests": 34,
+      "failures": 0,
+      "assertions": 750,
+      "checks": [
+        {
+          "name": "tests",
+          "passed": true
+        },
+        {
+          "name": "frozen",
+          "passed": true
+        },
+        {
+          "name": "parity",
+          "passed": true
+        },
+        {
+          "name": "adaptive",
+          "passed": true
+        },
+        {
+          "name": "repositories-offline",
+          "passed": true
+        },
+        {
+          "name": "binary-build",
+          "passed": true
+        }
+      ]
+    }
+  }
+}
