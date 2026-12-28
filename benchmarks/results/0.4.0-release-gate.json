@@ -1,0 +1,21 @@
+{
+  "version": "0.4.0",
+  "candidateCommit": "c8e3a6c962874f9af0cbc7b04b97d7ad2b361b26",
+  "checks": [
+    {
+      "gate": "Stable version and exact tested source manifest",
+      "passed": true
+    },
+    {
+      "gate": "Frozen evidence files",
+      "passed": true
+    },
+    {
+      "gate": "v0.4 opt-in packet efficiency (approved methodology)",
+      "passed": true,
+      "detail": "Both complete measured cohorts; actual historical cache mismatch remains unresolved; no billing savings claim."
+    }
+  ],
+  "passed": true,
+  "hostedCI": "separate required gate; publish in roadmap order"
+}

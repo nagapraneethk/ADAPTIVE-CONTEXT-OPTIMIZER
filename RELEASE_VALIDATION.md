@@ -58,3 +58,12 @@ See [V0.3.0-DEVELOPMENT.md](V0.3.0-DEVELOPMENT.md). Six local gates passed on th
 
 ## v0.3.0 verified candidate
 User-run corrected coding cohort, 2026-12-26: 9/9 tasks passed (21 measured calls), all independently graded. v0.2 vs v0.3 median input 174,215 -> 174,818 (+0.35%), uncached 40,150 -> 40,390 (+0.60%), elapsed 37,415.60 -> 36,226.60 ms (-3.18%). No inference-token savings claim. Prior final inference 6/6 and native compaction passed; all nine evidence gates passed. Correctness and local retrieval speed are the release improvements. The version-only runtime change is 0.3.0-dev -> 0.3.0, with unchanged store, CLI and benchmark harness; default schema remains 2. Hosted CI for this release commit and manual publication are pending.
+
+
+PR #3 was merged and v0.3.0 was published December 27, 2026 at merge commit `9be30eecfce6fade32892578af117c1be5dc4bb3`. All five PR checks passed. The earlier pending statements above are historical.
+
+## v0.4.0 release evidence
+- Dynamic context budgeting, bounded dependency expansion, lossless optional tuple packets and bounded extraction.
+- 12/12 correct live responses across two complete cohorts; lower input in all six paired comparisons, 32.41% smaller fixture packet. Actual provider cache hits varied, so billing savings remain unverified. User approved separate intrinsic efficiency and provider cache evaluation on December 28, 2026.
+
+Run `bun benchmarks/roadmap-release-gate.ts` for pinned evidence and exact runtime provenance. Hosted CI and sequential publication are separate.

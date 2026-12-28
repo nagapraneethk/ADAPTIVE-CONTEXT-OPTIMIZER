@@ -1,0 +1,20 @@
+{
+  "version": "0.4.0",
+  "candidateCommit": "c8e3a6c962874f9af0cbc7b04b97d7ad2b361b26",
+  "cachePolicy": "intrinsic packet efficiency; actual provider cache outcomes reported separately",
+  "runtime": {
+    "adaptive.ts": "787e09f21bdd24c5e8132d8f6be463afc13cd019e350150d306752810957b789",
+    "benchmark.ts": "b3f7bf5c032402583672bcd34522e47db19c742cbe74f6e76b904de79472bfa8",
+    "cli.ts": "fce505050e4883f0377b5071a9fc9114838f798a25a47bb8b97f9f275f7c21dc",
+    "codex.ts": "7b4189fdcde70cd7fb5edc8feccaa476ac8b673d7cf44ab5fd65790f28060109",
+    "compact-smoke.ts": "846836b6b2b238bf18a45bd886ad8426857002ee4c19e204096785ceb2a71675",
+    "errors.ts": "46c299bfd33ca784bb23a42909ee2746894dd612515914fcff8734e251c7e604",
+    "live-benchmark.ts": "4e3529cb5f1dbd1ad797ed3dc7087a7cc5e1e3ddd7004f1747ed69dd2dab4231",
+    "store.ts": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+    "validation.ts": "c735e6544c800896e9ba6ecdfb0981db219c3a477c298776f5aaba21b6f230a3"
+  },
+  "evidence": {
+    "0.4.0-packet-live-user-cache-mismatch.json": "37ea79ba24569ce8ee8c9f718f9c335c3b683c2375f4658508bc3818aa2b1698",
+    "0.4.0-packet-live-user-second-retest.json": "bbfc1720098dada14853c29f4c5e0b562de512c0a7fb37e9e2480c7a03df70a4"
+  }
+}

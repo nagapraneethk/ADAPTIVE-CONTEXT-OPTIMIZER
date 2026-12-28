@@ -31,3 +31,7 @@ Phase 3 passes all current local performance and correctness gates, including 10
 
 ## v0.3.0 promotion candidate
 The user-run corrected coding cohort passed all 9 tasks and the release gate passed all 9 checks. v0.3.0 version metadata is prepared; publication requires hosted CI on the final candidate. Later versions remain separate unreleased candidates.
+
+
+## Approved release policy update (December 28, 2026)
+The user approved v0.4 intrinsic packet efficiency as an independent acceptance gate; report actual provider cache outcomes separately without a billing savings claim. Preserve both complete correct cohorts and prior failed attempts. v0.3.0 is published. Later release branches require exact-source evidence, local correctness and hosted CI in sequence.

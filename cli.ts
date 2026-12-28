@@ -5,6 +5,7 @@ import { Store, digest } from "./store";
 import { plan, serve, usage } from "./codex";
 import { schemas, validate } from "./validation";
 import { OptimizerError } from "./errors";
+import { adaptivePlan, extractEvidence } from "./adaptive";
 import { VERSION } from "./version";
 
 const [command, ...extra] = process.argv.slice(2);
@@ -23,7 +24,7 @@ async function inputText(limit: number) {
 async function main() {
   if (command === "--version") { console.log(VERSION); return; }
   if (!command || command === "--help") {
-    console.log("bun cli.ts <remember|retrieve|plan|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|critical-history|critical-transition|usage|mcp>\nbun cli.ts capture <task> [--retain]");
+    console.log("bun cli.ts <remember|retrieve|plan|adaptive|extract|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|critical-history|critical-transition|usage|mcp>\nbun cli.ts capture <task> [--retain]");
     return;
   }
   if (command === "capture" ? (!extra[0] || extra.length > 2 || (extra[1] && extra[1] !== "--retain")) : extra.length) {
@@ -60,6 +61,8 @@ async function main() {
       case "remember": result = store.remember(args); break;
       case "retrieve": result = store.retrieve(args.task, args.query, args.limit); break;
       case "plan": result = plan(store, args); break;
+      case "adaptive": result = adaptivePlan(store,args); break;
+      case "extract": result = extractEvidence(store,args); break;
       case "checkpoint": result = store.checkpoint(args.task, args.state, args.revision); break;
       case "resume": result = store.resume(args.task); break;
       case "inspect": result = store.inspect(args.task); break;
