@@ -88,9 +88,9 @@ See the [contributor guide](CONTRIBUTING.md) for local checks and useful bug rep
 
 [MIT](LICENSE)
 
-## v0.3.0 release candidate
+## Releases
 
-[v0.2.0](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases/tag/v0.2.0) is the published stable release. This source is prepared for the v0.3.0 release; the tag and publication require hosted CI on the final release commit. See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), and [RELEASE_VALIDATION.md](RELEASE_VALIDATION.md).
+[v0.3.0](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases/tag/v0.3.0) was published after nine evidence gates and five hosted checks passed. See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), and [RELEASE_VALIDATION.md](RELEASE_VALIDATION.md).
 Run `bun cli.ts --version`, `bun test` and `bun benchmarks/gate.ts`.
 
 Source previews now return `hash` (page identity for the same file/range/revision) and `fileHash` (source-content provenance). Supply the prior page `hash` as `knownHash`; a previous v0.1.0 whole-file digest will safely force a new preview.
@@ -104,3 +104,10 @@ Critical memory is active by default. The local CLI supports:
 Before upgrading a persistent store, stop writers and take a private, consistent database backup. Schema v1 is upgraded transactionally to v2 on open. Older binaries refuse v2; rollback by restoring the original v1 backup using a separate database path. New writes made after upgrade are not in that older backup. No migration occurs on a workspace mismatch.
 
 CLI errors write a structured `{code,message}` object to stderr with nonzero exit status. MCP tool errors retain standard `isError` and text content containing the structured error. Usage aggregation marks interrupted traces incomplete if start events are present; completion-only exports cannot prove no later turn was omitted.
+
+## v0.4.0: Adaptive budgeting and lossless packet compression
+
+- Dynamic context budgeting, bounded dependency expansion, lossless optional tuple packets and bounded extraction.
+- 12/12 correct live responses across two complete cohorts; lower input in all six paired comparisons, 32.41% smaller fixture packet. Actual provider cache hits varied, so billing savings remain unverified. User approved separate intrinsic efficiency and provider cache evaluation on December 28, 2026.
+
+See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases) for publication status.

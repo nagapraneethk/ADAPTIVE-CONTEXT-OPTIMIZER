@@ -1,0 +1,433 @@
+{
+  "scope": "identical packet final inference, not longitudinal coding savings",
+  "model": "gpt-5.6-sol",
+  "rates": null,
+  "provenance": {
+    "baseline": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+    "candidate": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
+    "adaptive": "787e09f21bdd24c5e8132d8f6be463afc13cd019e350150d306752810957b789",
+    "harness": "b49f6be299baef8a194cbf47132a77f331d49e7494abda6f8cd864c356e305ba",
+    "runner": "8860fb1ffdaf38102ecf72f969f2be57428ce4e4916d2ec2675c52134d7e0c19",
+    "verifier": "441db0bab410d41818764d1db9488d9c5dadfc2d611b6facc61a46fc9d90316c",
+    "cacheControl": "123214dea09721587b4fb4179c03a889885165042c088341791279610a858d56"
+  },
+  "packetBytes": {
+    "plain": 5791,
+    "compact": 3914
+  },
+  "runs": [
+    {
+      "diagnostics": {
+        "answerBytes": 55,
+        "answerSha256": "ddf6beaeff42b2c5d441bb702ec63460599c97394198c61ab64032e11b0298fb",
+        "jsonObject": true,
+        "exactKeys": true,
+        "fields": {
+          "reference": true,
+          "ruleId": true
+        },
+        "passed": true
+      },
+      "strategy": "v0.3.0",
+      "pair": 1,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 22905,
+      "cachedTokens": 9344,
+      "outputTokens": 20,
+      "exitCode": 0,
+      "elapsedMs": 7277.016375,
+      "timedOut": false,
+      "promptBytes": 6232,
+      "promptSha256": "5933e7db8dd85b36bdafa4ad0577360d8364dae76ac0892f539950fddf108d74",
+      "unexpectedTools": 0,
+      "fileChanges": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "diagnostics": {
+        "answerBytes": 55,
+        "answerSha256": "ddf6beaeff42b2c5d441bb702ec63460599c97394198c61ab64032e11b0298fb",
+        "jsonObject": true,
+        "exactKeys": true,
+        "fields": {
+          "reference": true,
+          "ruleId": true
+        },
+        "passed": true
+      },
+      "strategy": "candidate",
+      "pair": 1,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 22518,
+      "cachedTokens": 20992,
+      "outputTokens": 20,
+      "exitCode": 0,
+      "elapsedMs": 7118.440917,
+      "timedOut": false,
+      "promptBytes": 4355,
+      "promptSha256": "fa0eba86faaa959e5436aa00075d531984b1cf95179366f2b02244c110adc2ad",
+      "unexpectedTools": 0,
+      "fileChanges": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "diagnostics": {
+        "answerBytes": 55,
+        "answerSha256": "ddf6beaeff42b2c5d441bb702ec63460599c97394198c61ab64032e11b0298fb",
+        "jsonObject": true,
+        "exactKeys": true,
+        "fields": {
+          "reference": true,
+          "ruleId": true
+        },
+        "passed": true
+      },
+      "strategy": "candidate",
+      "pair": 2,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 22517,
+      "cachedTokens": 20992,
+      "outputTokens": 20,
+      "exitCode": 0,
+      "elapsedMs": 5420.5779999999995,
+      "timedOut": false,
+      "promptBytes": 4355,
+      "promptSha256": "66ec305dc5edd28b84dfda8303c8a842d5c5d97354fed8d31e76a7903e622cf1",
+      "unexpectedTools": 0,
+      "fileChanges": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "diagnostics": {
+        "answerBytes": 55,
+        "answerSha256": "ddf6beaeff42b2c5d441bb702ec63460599c97394198c61ab64032e11b0298fb",
+        "jsonObject": true,
+        "exactKeys": true,
+        "fields": {
+          "reference": true,
+          "ruleId": true
+        },
+        "passed": true
+      },
+      "strategy": "v0.3.0",
+      "pair": 2,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 22904,
+      "cachedTokens": 9344,
+      "outputTokens": 20,
+      "exitCode": 0,
+      "elapsedMs": 6194.619584,
+      "timedOut": false,
+      "promptBytes": 6232,
+      "promptSha256": "b09fa5c5c8a2e91355d19bd2ac795359e7a031155205246af78913bfc4bb3d97",
+      "unexpectedTools": 0,
+      "fileChanges": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "diagnostics": {
+        "answerBytes": 55,
+        "answerSha256": "ddf6beaeff42b2c5d441bb702ec63460599c97394198c61ab64032e11b0298fb",
+        "jsonObject": true,
+        "exactKeys": true,
+        "fields": {
+          "reference": true,
+          "ruleId": true
+        },
+        "passed": true
+      },
+      "strategy": "v0.3.0",
+      "pair": 3,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 22905,
+      "cachedTokens": 20992,
+      "outputTokens": 20,
+      "exitCode": 0,
+      "elapsedMs": 6422.129708,
+      "timedOut": false,
+      "promptBytes": 6232,
+      "promptSha256": "8304f359480336108a866f85de13355d56508fe65278fce9c70b4a4d9378856a",
+      "unexpectedTools": 0,
+      "fileChanges": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    },
+    {
+      "diagnostics": {
+        "answerBytes": 55,
+        "answerSha256": "ddf6beaeff42b2c5d441bb702ec63460599c97394198c61ab64032e11b0298fb",
+        "jsonObject": true,
+        "exactKeys": true,
+        "fields": {
+          "reference": true,
+          "ruleId": true
+        },
+        "passed": true
+      },
+      "strategy": "candidate",
+      "pair": 3,
+      "measured": true,
+      "complete": true,
+      "turns": 1,
+      "failures": 0,
+      "tools": 0,
+      "invalidLines": 0,
+      "missingUsage": 0,
+      "pendingTurns": 0,
+      "unmatchedCompletions": 0,
+      "inputTokens": 22516,
+      "cachedTokens": 20992,
+      "outputTokens": 20,
+      "exitCode": 0,
+      "elapsedMs": 5568.907042000003,
+      "timedOut": false,
+      "promptBytes": 4355,
+      "promptSha256": "762d86b0f7cd5c9148ab678054dfe81276d7f624aeb54e88a36d572b6304eee4",
+      "unexpectedTools": 0,
+      "fileChanges": 0,
+      "initializationRefused": false,
+      "commandCount": 0,
+      "commandFailures": 0,
+      "passed": true
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "v0.3.0",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 22904.666666666668,
+        "median": 22905,
+        "min": 22904,
+        "max": 22905,
+        "p95": 22905
+      },
+      "cached": {
+        "mean": 13226.666666666666,
+        "median": 9344,
+        "min": 9344,
+        "max": 20992,
+        "p95": 20992
+      },
+      "uncached": {
+        "mean": 9678,
+        "median": 13560,
+        "min": 1913,
+        "max": 13561,
+        "p95": 13561
+      },
+      "output": {
+        "mean": 20,
+        "median": 20,
+        "min": 20,
+        "max": 20,
+        "p95": 20
+      },
+      "total": {
+        "mean": 22924.666666666668,
+        "median": 22925,
+        "min": 22924,
+        "max": 22925,
+        "p95": 22925
+      },
+      "elapsedMs": {
+        "mean": 6631.255222333333,
+        "median": 6422.129708,
+        "min": 6194.619584,
+        "max": 7277.016375,
+        "p95": 7277.016375
+      },
+      "cacheFraction": {
+        "mean": 0.5774635518252852,
+        "median": 0.40796367446734194,
+        "min": 0.4079458633486138,
+        "max": 0.9164811176598996,
+        "p95": 0.9164811176598996
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    },
+    {
+      "strategy": "candidate",
+      "attempted": 3,
+      "measuredComplete": 3,
+      "passed": 3,
+      "input": {
+        "mean": 22517,
+        "median": 22517,
+        "min": 22516,
+        "max": 22518,
+        "p95": 22518
+      },
+      "cached": {
+        "mean": 20992,
+        "median": 20992,
+        "min": 20992,
+        "max": 20992,
+        "p95": 20992
+      },
+      "uncached": {
+        "mean": 1525,
+        "median": 1525,
+        "min": 1524,
+        "max": 1526,
+        "p95": 1526
+      },
+      "output": {
+        "mean": 20,
+        "median": 20,
+        "min": 20,
+        "max": 20,
+        "p95": 20
+      },
+      "total": {
+        "mean": 22537,
+        "median": 22537,
+        "min": 22536,
+        "max": 22538,
+        "p95": 22538
+      },
+      "elapsedMs": {
+        "mean": 6035.975319666667,
+        "median": 5568.907042000003,
+        "min": 5420.5779999999995,
+        "max": 7118.440917,
+        "p95": 7118.440917
+      },
+      "cacheFraction": {
+        "mean": 0.9322733946619026,
+        "median": 0.9322733934360705,
+        "min": 0.9322319921840305,
+        "max": 0.9323147983656067,
+        "p95": 0.9323147983656067
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    }
+  ],
+  "comparison": {
+    "baseline": "v0.3.0",
+    "candidate": "candidate",
+    "evaluated": true,
+    "metrics": [
+      {
+        "field": "input",
+        "before": 22905,
+        "after": 22517,
+        "changePercent": -1.6939532853088801,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "uncached",
+        "before": 13560,
+        "after": 1525,
+        "changePercent": -88.75368731563422,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "total",
+        "before": 22925,
+        "after": 22537,
+        "changePercent": -1.6924754634678352,
+        "tolerancePercent": 5,
+        "passed": true
+      },
+      {
+        "field": "elapsedMs",
+        "before": 6422.129708,
+        "after": 5568.907042000003,
+        "changePercent": -13.28566542243992,
+        "tolerancePercent": 20,
+        "passed": true
+      }
+    ],
+    "nonRegression": true
+  },
+  "cacheControl": {
+    "policy": "exact provider-reported cached-token counts per pair; no exclusions",
+    "pairs": [
+      {
+        "pair": 1,
+        "complete": true,
+        "baselineCached": 9344,
+        "candidateCached": 20992,
+        "matched": false
+      },
+      {
+        "pair": 2,
+        "complete": true,
+        "baselineCached": 9344,
+        "candidateCached": 20992,
+        "matched": false
+      },
+      {
+        "pair": 3,
+        "complete": true,
+        "baselineCached": 20992,
+        "candidateCached": 20992,
+        "matched": true
+      }
+    ],
+    "comparable": false
+  },
+  "measuredReduction": true,
+  "passed": false
+}

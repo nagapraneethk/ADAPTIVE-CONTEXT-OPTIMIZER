@@ -1,0 +1,358 @@
+{
+  "scope": "retrospective paired evidence; equal absolute cache is a hypothetical cost scenario, not measured provider billing",
+  "intrinsicPassed": true,
+  "actualCacheGatePassed": false,
+  "observedSummary": [
+    {
+      "strategy": "v0.3.0",
+      "attempted": 6,
+      "measuredComplete": 6,
+      "passed": 6,
+      "input": {
+        "mean": 22883.333333333332,
+        "median": 22883,
+        "min": 22862,
+        "max": 22905,
+        "p95": 22905
+      },
+      "cached": {
+        "mean": 15445.333333333334,
+        "median": 15168,
+        "min": 9344,
+        "max": 22656,
+        "p95": 22656
+      },
+      "uncached": {
+        "mean": 7438,
+        "median": 7715.5,
+        "min": 206,
+        "max": 13561,
+        "p95": 13561
+      },
+      "output": {
+        "mean": 20,
+        "median": 20,
+        "min": 20,
+        "max": 20,
+        "p95": 20
+      },
+      "total": {
+        "mean": 22903.333333333332,
+        "median": 22903,
+        "min": 22882,
+        "max": 22925,
+        "p95": 22925
+      },
+      "elapsedMs": {
+        "mean": 6307.490833333333,
+        "median": 6328.150895500001,
+        "min": 4955.213958,
+        "max": 7277.016375,
+        "p95": 7277.016375
+      },
+      "cacheFraction": {
+        "mean": 0.6750496833573106,
+        "median": 0.6625971330579263,
+        "min": 0.4079458633486138,
+        "max": 0.9909894147493657,
+        "p95": 0.9909894147493657
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    },
+    {
+      "strategy": "candidate",
+      "attempted": 6,
+      "measuredComplete": 6,
+      "passed": 6,
+      "input": {
+        "mean": 22496.5,
+        "median": 22496,
+        "min": 22476,
+        "max": 22518,
+        "p95": 22518
+      },
+      "cached": {
+        "mean": 17322.666666666668,
+        "median": 20992,
+        "min": 9344,
+        "max": 22272,
+        "p95": 22272
+      },
+      "uncached": {
+        "mean": 5173.833333333333,
+        "median": 1525.5,
+        "min": 204,
+        "max": 13132,
+        "p95": 13132
+      },
+      "output": {
+        "mean": 20,
+        "median": 20,
+        "min": 20,
+        "max": 20,
+        "p95": 20
+      },
+      "total": {
+        "mean": 22516.5,
+        "median": 22516,
+        "min": 22496,
+        "max": 22538,
+        "p95": 22538
+      },
+      "elapsedMs": {
+        "mean": 5718.007298666668,
+        "median": 5494.742521000001,
+        "min": 5169.198458000003,
+        "max": 7118.440917,
+        "p95": 7118.440917
+      },
+      "cacheFraction": {
+        "mean": 0.7698680848850831,
+        "median": 0.9322526928100505,
+        "min": 0.41573233671471793,
+        "max": 0.990923651895355,
+        "p95": 0.990923651895355
+      },
+      "estimatedCostUSD": null,
+      "unusualInputRuns": []
+    }
+  ],
+  "cohorts": [
+    {
+      "file": "0.4.0-packet-live-user-cache-mismatch.json",
+      "cache": {
+        "policy": "exact provider-reported cached-token counts per pair; no exclusions",
+        "pairs": [
+          {
+            "pair": 1,
+            "complete": true,
+            "baselineCached": 9344,
+            "candidateCached": 9344,
+            "matched": true
+          },
+          {
+            "pair": 2,
+            "complete": true,
+            "baselineCached": 20992,
+            "candidateCached": 9344,
+            "matched": false
+          },
+          {
+            "pair": 3,
+            "complete": true,
+            "baselineCached": 22656,
+            "candidateCached": 22272,
+            "matched": false
+          }
+        ],
+        "comparable": false
+      },
+      "observedComparison": {
+        "baseline": "v0.3.0",
+        "candidate": "candidate",
+        "evaluated": true,
+        "metrics": [
+          {
+            "field": "input",
+            "before": 22862,
+            "after": 22476,
+            "changePercent": -1.688391216866414,
+            "tolerancePercent": 5,
+            "passed": true
+          },
+          {
+            "field": "uncached",
+            "before": 1870,
+            "after": 13132,
+            "changePercent": 602.2459893048128,
+            "tolerancePercent": 5,
+            "passed": false
+          },
+          {
+            "field": "total",
+            "before": 22882,
+            "after": 22496,
+            "changePercent": -1.68691547941614,
+            "tolerancePercent": 5,
+            "passed": true
+          },
+          {
+            "field": "elapsedMs",
+            "before": 6234.172083000001,
+            "after": 5306.339415999999,
+            "changePercent": -14.883013408149493,
+            "tolerancePercent": 20,
+            "passed": true
+          }
+        ],
+        "nonRegression": false
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "observed": {
+            "baselineCached": 9344,
+            "candidateCached": 9344
+          },
+          "normalizedScenario": {
+            "sharedCache": 9344,
+            "baselineUncached": 13518,
+            "candidateUncached": 13132
+          },
+          "inputReduction": 386,
+          "outputNonRegression": true,
+          "intrinsicNonRegression": true
+        },
+        {
+          "pair": 2,
+          "observed": {
+            "baselineCached": 20992,
+            "candidateCached": 9344
+          },
+          "normalizedScenario": {
+            "sharedCache": 9344,
+            "baselineUncached": 13518,
+            "candidateUncached": 13132
+          },
+          "inputReduction": 386,
+          "outputNonRegression": true,
+          "intrinsicNonRegression": true
+        },
+        {
+          "pair": 3,
+          "observed": {
+            "baselineCached": 22656,
+            "candidateCached": 22272
+          },
+          "normalizedScenario": {
+            "sharedCache": 22272,
+            "baselineUncached": 590,
+            "candidateUncached": 204
+          },
+          "inputReduction": 386,
+          "outputNonRegression": true,
+          "intrinsicNonRegression": true
+        }
+      ]
+    },
+    {
+      "file": "0.4.0-packet-live-user-second-retest.json",
+      "cache": {
+        "policy": "exact provider-reported cached-token counts per pair; no exclusions",
+        "pairs": [
+          {
+            "pair": 1,
+            "complete": true,
+            "baselineCached": 9344,
+            "candidateCached": 20992,
+            "matched": false
+          },
+          {
+            "pair": 2,
+            "complete": true,
+            "baselineCached": 9344,
+            "candidateCached": 20992,
+            "matched": false
+          },
+          {
+            "pair": 3,
+            "complete": true,
+            "baselineCached": 20992,
+            "candidateCached": 20992,
+            "matched": true
+          }
+        ],
+        "comparable": false
+      },
+      "observedComparison": {
+        "baseline": "v0.3.0",
+        "candidate": "candidate",
+        "evaluated": true,
+        "metrics": [
+          {
+            "field": "input",
+            "before": 22905,
+            "after": 22517,
+            "changePercent": -1.6939532853088801,
+            "tolerancePercent": 5,
+            "passed": true
+          },
+          {
+            "field": "uncached",
+            "before": 13560,
+            "after": 1525,
+            "changePercent": -88.75368731563422,
+            "tolerancePercent": 5,
+            "passed": true
+          },
+          {
+            "field": "total",
+            "before": 22925,
+            "after": 22537,
+            "changePercent": -1.6924754634678352,
+            "tolerancePercent": 5,
+            "passed": true
+          },
+          {
+            "field": "elapsedMs",
+            "before": 6422.129708,
+            "after": 5568.907042000003,
+            "changePercent": -13.28566542243992,
+            "tolerancePercent": 20,
+            "passed": true
+          }
+        ],
+        "nonRegression": true
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "observed": {
+            "baselineCached": 9344,
+            "candidateCached": 20992
+          },
+          "normalizedScenario": {
+            "sharedCache": 9344,
+            "baselineUncached": 13561,
+            "candidateUncached": 13174
+          },
+          "inputReduction": 387,
+          "outputNonRegression": true,
+          "intrinsicNonRegression": true
+        },
+        {
+          "pair": 2,
+          "observed": {
+            "baselineCached": 9344,
+            "candidateCached": 20992
+          },
+          "normalizedScenario": {
+            "sharedCache": 9344,
+            "baselineUncached": 13560,
+            "candidateUncached": 13173
+          },
+          "inputReduction": 387,
+          "outputNonRegression": true,
+          "intrinsicNonRegression": true
+        },
+        {
+          "pair": 3,
+          "observed": {
+            "baselineCached": 20992,
+            "candidateCached": 20992
+          },
+          "normalizedScenario": {
+            "sharedCache": 20992,
+            "baselineUncached": 1913,
+            "candidateUncached": 1524
+          },
+          "inputReduction": 389,
+          "outputNonRegression": true,
+          "intrinsicNonRegression": true
+        }
+      ]
+    }
+  ],
+  "passed": false
+}

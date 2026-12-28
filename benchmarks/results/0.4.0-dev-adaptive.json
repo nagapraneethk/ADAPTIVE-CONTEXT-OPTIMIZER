@@ -1,0 +1,25 @@
+{
+  "scope": "100-step deterministic local byte comparison, not model tokens",
+  "checks": 100,
+  "legacyBytes": 513459,
+  "compactBytes": 319234,
+  "packetReductionPercent": 37.826778769093536,
+  "legacyWire": 532603,
+  "adaptiveWire": 338664,
+  "wireReductionPercent": 36.413426135414184,
+  "plainMs": {
+    "mean": 0.1328658700000002,
+    "median": 0.11527050000000116,
+    "min": 0.044375000000002274,
+    "max": 2.374915999999999,
+    "p95": 0.17333299999999952
+  },
+  "compactMs": {
+    "mean": 0.1275270500000003,
+    "median": 0.12318750000000023,
+    "min": 0.048083000000001874,
+    "max": 0.31700000000000017,
+    "p95": 0.21179200000000264
+  },
+  "passed": true
+}
