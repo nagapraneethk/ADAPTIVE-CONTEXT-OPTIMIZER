@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 — release prepared (hosted CI required)
+- Public Bun API, source/native build, consistent no-overwrite backup and read-only backup verification; security and recovery guidance.
+- All nine repository tasks (21 measured model calls) passed; median input +0.014%, uncached +0.020%, latency -7.52% versus v0.3.0. Native compaction passed. No additional live token savings claimed.
+
 ## 0.6.0 — release prepared (hosted CI required)
 - Three real multi-module repository fixtures, native control, staged diagnosis/repair/conclusion, exact answer diagnostics and independent public/private grading.
 - All nine tasks (21 measured model calls) passed; median input +0.09%, uncached +0.15%, latency +1.10% versus v0.3.0, within agreed guardrails. No additional live token savings claimed.

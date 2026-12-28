@@ -2,3 +2,5 @@
 *.sqlite-*
 *.jsonl
 .DS_Store
+/dist/
+/roadmap-test-results/

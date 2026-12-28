@@ -8,6 +8,7 @@ import { OptimizerError } from "./errors";
 import { adaptivePlan, extractEvidence } from "./adaptive";
 import { loadConfiguration } from "./configuration";
 import { setupSnippet, doctor, dashboard } from "./diagnostics";
+import { verifyBackup } from "./backup";
 import { VERSION } from "./version";
 
 const [command, ...extra] = process.argv.slice(2);
@@ -26,7 +27,7 @@ async function inputText(limit: number) {
 async function main() {
   if (command === "--version") { console.log(VERSION); return; }
   if (!command || command === "--help") {
-    console.log("bun cli.ts <remember|retrieve|plan|adaptive|extract|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|critical-history|critical-transition|usage|mcp|setup|doctor|diagnostics|dashboard>\nbun cli.ts capture <task> [--retain]");
+    console.log("bun cli.ts <remember|retrieve|plan|adaptive|extract|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|critical-history|critical-transition|usage|mcp|setup|doctor|diagnostics|dashboard|backup|verify-backup>\nbun cli.ts capture <task> [--retain]");
     return;
   }
   if (command === "capture" ? (!extra[0] || extra.length > 2 || (extra[1] && extra[1] !== "--retain")) : extra.length) {
@@ -39,7 +40,7 @@ async function main() {
     return;
   }
   const config=loadConfiguration();
-  if(command==="setup"){console.log(JSON.stringify(setupSnippet(process.execPath,[import.meta.path,"mcp"],realpathSync(process.cwd())),null,2));return;}
+  if(command==="setup"){console.log(JSON.stringify(setupSnippet(process.execPath,import.meta.path.includes("$bunfs")?["mcp"]:[import.meta.path,"mcp"],realpathSync(process.cwd())),null,2));return;}
   if(command==="doctor"){console.log(JSON.stringify(doctor(config),null,2));return;}
   let args: any;
   if (command !== "mcp" && command !== "capture" && command !== "dashboard" && command !== "diagnostics") {
@@ -49,6 +50,7 @@ async function main() {
     validate(schemas[command as keyof typeof schemas], args);
   }
   const root = realpathSync(process.env.CONTEXT_OPTIMIZER_ROOT || process.cwd());
+  if(command==="verify-backup"){const result=verifyBackup(root,args.path);console.log(JSON.stringify(result));if(!result.valid)process.exitCode=2;return;}
   const directory = join(homedir(), ".local", "state", "adaptive-context-optimizer");
   const path = process.env.CONTEXT_OPTIMIZER_DB || join(directory, `${digest(root)}.sqlite`);
   const store = new Store(root, path);
@@ -65,6 +67,7 @@ async function main() {
     let result: unknown;
     switch (command) {
       case "diagnostics": result=store.diagnostics(); break;
+      case "backup": result=store.backup(args.path); break;
       case "remember": result = store.remember(args); break;
       case "retrieve": result = store.retrieve(args.task, args.query, args.limit); break;
       case "plan": result = plan(store, args); break;
