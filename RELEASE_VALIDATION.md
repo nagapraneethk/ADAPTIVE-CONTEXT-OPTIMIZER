@@ -73,3 +73,9 @@ Run `bun benchmarks/roadmap-release-gate.ts` for pinned evidence and exact runti
 - Native compaction passed with exact MCP evidence and no unexpected tools; default four-tool API preserved.
 
 Run `bun benchmarks/roadmap-release-gate.ts` for pinned evidence and exact runtime provenance. Hosted CI and sequential publication are separate.
+
+## v0.6.0 release evidence
+- Three real multi-module repository fixtures, native control, staged diagnosis/repair/conclusion, exact answer diagnostics and independent public/private grading.
+- All nine tasks (21 measured model calls) passed; median input +0.09%, uncached +0.15%, latency +1.10% versus v0.3.0, within agreed guardrails. No additional live token savings claimed.
+
+Run `bun benchmarks/roadmap-release-gate.ts` for pinned evidence and exact runtime provenance. Hosted CI and sequential publication are separate.

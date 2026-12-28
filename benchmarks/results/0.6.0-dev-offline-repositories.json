@@ -1,0 +1,45 @@
+{
+  "scope": "offline reference repair/grader check, not model execution",
+  "report": [
+    {
+      "fixture": "inventory",
+      "observedFailure": true,
+      "rejectedBroken": true,
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "e60d2348f4b8beba8f93af8b1d363d9f401c090901ed3c5e5b516241124a7fe0",
+        "cases": 6,
+        "sourceSha256": "15ac0dffe64c992898f6d63129e5dd85f7444bb1ad7297998e5265c302edc54b"
+      },
+      "passed": true
+    },
+    {
+      "fixture": "invoice",
+      "observedFailure": true,
+      "rejectedBroken": true,
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "cb25d2e8537d71b6d0257d68ac30cb04cada4febe32832b6ece5684d46380e06",
+        "cases": 6,
+        "sourceSha256": "ef97e2362bac8d99e8177c624e03d782f2fd11321dd53aa73e6fd2cff9367243"
+      },
+      "passed": true
+    },
+    {
+      "fixture": "receipts",
+      "observedFailure": true,
+      "rejectedBroken": true,
+      "grade": {
+        "passed": true,
+        "exitCode": 0,
+        "outputSha256": "4433add5ee74f003dfdeb6a7e8ebfa3ab9e5a4b2c3dfe0151af0735be6d917c8",
+        "cases": 6,
+        "sourceSha256": "a49361b02dc7948f9857da264028f68de45b9386c70ac4ce9a8e9bd397e82f1b"
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}
