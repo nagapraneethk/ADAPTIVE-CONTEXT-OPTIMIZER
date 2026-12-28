@@ -6,6 +6,8 @@ import { plan, serve, usage } from "./codex";
 import { schemas, validate } from "./validation";
 import { OptimizerError } from "./errors";
 import { adaptivePlan, extractEvidence } from "./adaptive";
+import { loadConfiguration } from "./configuration";
+import { setupSnippet, doctor, dashboard } from "./diagnostics";
 import { VERSION } from "./version";
 
 const [command, ...extra] = process.argv.slice(2);
@@ -24,7 +26,7 @@ async function inputText(limit: number) {
 async function main() {
   if (command === "--version") { console.log(VERSION); return; }
   if (!command || command === "--help") {
-    console.log("bun cli.ts <remember|retrieve|plan|adaptive|extract|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|critical-history|critical-transition|usage|mcp>\nbun cli.ts capture <task> [--retain]");
+    console.log("bun cli.ts <remember|retrieve|plan|adaptive|extract|checkpoint|resume|inspect|erase|source|search|evidence|evidence-page|receipt|critical-history|critical-transition|usage|mcp|setup|doctor|diagnostics|dashboard>\nbun cli.ts capture <task> [--retain]");
     return;
   }
   if (command === "capture" ? (!extra[0] || extra.length > 2 || (extra[1] && extra[1] !== "--retain")) : extra.length) {
@@ -36,8 +38,11 @@ async function main() {
     if (!result.complete) process.exitCode = 2;
     return;
   }
+  const config=loadConfiguration();
+  if(command==="setup"){console.log(JSON.stringify(setupSnippet(process.execPath,[import.meta.path,"mcp"],realpathSync(process.cwd())),null,2));return;}
+  if(command==="doctor"){console.log(JSON.stringify(doctor(config),null,2));return;}
   let args: any;
-  if (command !== "mcp" && command !== "capture") {
+  if (command !== "mcp" && command !== "capture" && command !== "dashboard" && command !== "diagnostics") {
     if (!Object.hasOwn(schemas, command)) throw new OptimizerError("INVALID_INPUT", "Unknown command. Use --help.");
     try { args = JSON.parse(await inputText(300000)); }
     catch { throw new OptimizerError("INVALID_INPUT", "Invalid JSON input"); }
@@ -49,15 +54,17 @@ async function main() {
   const store = new Store(root, path);
   try {
     if (command === "mcp") {
-      await serve(store, process.stdin, (value) => console.log(JSON.stringify(value)));
+      await serve(store, process.stdin, (value) => console.log(JSON.stringify(value)),config);
       return;
     }
     if (command === "capture") {
       console.log(JSON.stringify(store.evidence(extra[0], await inputText(16 * 1024 * 1024), extra[1] === "--retain")));
       return;
     }
+    if(command==="dashboard"){console.log(dashboard(store,config));return;}
     let result: unknown;
     switch (command) {
+      case "diagnostics": result=store.diagnostics(); break;
       case "remember": result = store.remember(args); break;
       case "retrieve": result = store.retrieve(args.task, args.query, args.limit); break;
       case "plan": result = plan(store, args); break;

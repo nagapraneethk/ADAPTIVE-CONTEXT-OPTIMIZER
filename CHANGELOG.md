@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — release prepared (hosted CI required)
+- Configurable MCP tool allowlists and limits, setup/doctor and aggregate offline diagnostics/dashboard.
+- Native compaction passed with exact MCP evidence and no unexpected tools; default four-tool API preserved.
+
 ## 0.4.0 — release prepared (hosted CI required)
 - Dynamic context budgeting, bounded dependency expansion, lossless optional tuple packets and bounded extraction.
 - 12/12 correct live responses across two complete cohorts; lower input in all six paired comparisons, 32.41% smaller fixture packet. Actual provider cache hits varied, so billing savings remain unverified. User approved separate intrinsic efficiency and provider cache evaluation on December 28, 2026.

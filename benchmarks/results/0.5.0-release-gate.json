@@ -1,0 +1,25 @@
+{
+  "version": "0.5.0",
+  "candidateCommit": "010eae3ee974f227094efae9f8881b2ca5fd2ce0",
+  "checks": [
+    {
+      "gate": "Stable version and exact tested source manifest",
+      "passed": true
+    },
+    {
+      "gate": "Frozen evidence files",
+      "passed": true
+    },
+    {
+      "gate": "v0.4 opt-in packet efficiency (approved methodology)",
+      "passed": true,
+      "detail": "Both complete measured cohorts; actual historical cache mismatch remains unresolved; no billing savings claim."
+    },
+    {
+      "gate": "Native compaction: same store, CLI, model and exact MCP evidence",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "hostedCI": "separate required gate; publish in roadmap order"
+}
