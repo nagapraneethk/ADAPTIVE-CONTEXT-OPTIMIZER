@@ -131,6 +131,15 @@ export class Store {
   }
 
   close() { this.recordCache.clear(); this.db.close(); }
+  diagnostics() {
+    return this.db.transaction(()=>({
+      records:this.db.query("SELECT CASE WHEN category IN ('working','episodic','semantic','critical') THEN category ELSE 'unknown' END AS category, count(*) AS count FROM records GROUP BY 1 ORDER BY 1").all(),
+      checkpoints:this.db.query<{n:number},[]>("SELECT count(*) AS n FROM checkpoints").get()!.n,
+      evidence:this.db.query<{n:number},[]>("SELECT count(*) AS n FROM evidence").get()!.n,
+      receipts:this.db.query<{n:number},[]>("SELECT count(*) AS n FROM receipts").get()!.n,
+      criticalEvents:this.db.query<{n:number},[]>("SELECT count(*) AS n FROM critical_events").get()!.n,
+    }))();
+  }
 
   private fileBytes(file: string): Buffer {
     const location = resolve(this.root, file);

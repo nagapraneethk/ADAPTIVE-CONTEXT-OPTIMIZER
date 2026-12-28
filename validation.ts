@@ -28,6 +28,7 @@ export const schemas = {
   checkpoint: object({ ...task, state: taskState, revision: integer }, ["task", "state", "revision"]),
   resume: object(task, ["task"]), inspect: object(task, ["task"]),
   plan: object({ ...task, query: string, used: integer, step: integer, budget }, ["task", "query"]),
+  diagnostics: object({},[]),
   adaptive: object({...task,query:string,windowTokens:integer,usedTokens:integer,reserveTokens:integer,maxBytes:integer,
     bytesPerToken:number,dependencyDepth:integer,includeCheckpoint:boolean,compact:boolean},
     ["task","query","windowTokens","usedTokens","reserveTokens"]),

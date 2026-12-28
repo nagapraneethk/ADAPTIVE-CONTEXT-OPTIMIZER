@@ -67,3 +67,9 @@ PR #3 was merged and v0.3.0 was published December 27, 2026 at merge commit `9be
 - 12/12 correct live responses across two complete cohorts; lower input in all six paired comparisons, 32.41% smaller fixture packet. Actual provider cache hits varied, so billing savings remain unverified. User approved separate intrinsic efficiency and provider cache evaluation on December 28, 2026.
 
 Run `bun benchmarks/roadmap-release-gate.ts` for pinned evidence and exact runtime provenance. Hosted CI and sequential publication are separate.
+
+## v0.5.0 release evidence
+- Configurable MCP tool allowlists and limits, setup/doctor and aggregate offline diagnostics/dashboard.
+- Native compaction passed with exact MCP evidence and no unexpected tools; default four-tool API preserved.
+
+Run `bun benchmarks/roadmap-release-gate.ts` for pinned evidence and exact runtime provenance. Hosted CI and sequential publication are separate.

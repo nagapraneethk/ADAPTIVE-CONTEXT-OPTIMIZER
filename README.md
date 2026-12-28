@@ -111,3 +111,10 @@ CLI errors write a structured `{code,message}` object to stderr with nonzero exi
 - 12/12 correct live responses across two complete cohorts; lower input in all six paired comparisons, 32.41% smaller fixture packet. Actual provider cache hits varied, so billing savings remain unverified. User approved separate intrinsic efficiency and provider cache evaluation on December 28, 2026.
 
 See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases) for publication status.
+
+## v0.5.0: Opt-in MCP configuration and diagnostics
+
+- Configurable MCP tool allowlists and limits, setup/doctor and aggregate offline diagnostics/dashboard.
+- Native compaction passed with exact MCP evidence and no unexpected tools; default four-tool API preserved.
+
+See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases) for publication status.

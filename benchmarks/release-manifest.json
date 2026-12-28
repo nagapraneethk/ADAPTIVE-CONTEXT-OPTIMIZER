@@ -1,20 +1,23 @@
 {
-  "version": "0.4.0",
-  "candidateCommit": "c8e3a6c962874f9af0cbc7b04b97d7ad2b361b26",
+  "version": "0.5.0",
+  "candidateCommit": "010eae3ee974f227094efae9f8881b2ca5fd2ce0",
   "cachePolicy": "intrinsic packet efficiency; actual provider cache outcomes reported separately",
   "runtime": {
     "adaptive.ts": "787e09f21bdd24c5e8132d8f6be463afc13cd019e350150d306752810957b789",
     "benchmark.ts": "b3f7bf5c032402583672bcd34522e47db19c742cbe74f6e76b904de79472bfa8",
-    "cli.ts": "fce505050e4883f0377b5071a9fc9114838f798a25a47bb8b97f9f275f7c21dc",
-    "codex.ts": "7b4189fdcde70cd7fb5edc8feccaa476ac8b673d7cf44ab5fd65790f28060109",
+    "cli.ts": "b5288c47c9d72853b664f9a9e98c27a8df55d5af4cdeeb46d4833de222444ead",
+    "codex.ts": "4a9a6c62508c1a9f9d5432858981bc4d6aac76bbaaab00ff0446ba21c66c4fd4",
     "compact-smoke.ts": "846836b6b2b238bf18a45bd886ad8426857002ee4c19e204096785ceb2a71675",
+    "configuration.ts": "f25d8c2f78dcc4939fbb7770f2b5840ee2cea9e363b9a87a0b7160c1d6d2c7df",
+    "diagnostics.ts": "265b7b7545192c1694c287768e2b5b3f56f66d67da2f069bfde4aa34907ce2c7",
     "errors.ts": "46c299bfd33ca784bb23a42909ee2746894dd612515914fcff8734e251c7e604",
     "live-benchmark.ts": "4e3529cb5f1dbd1ad797ed3dc7087a7cc5e1e3ddd7004f1747ed69dd2dab4231",
-    "store.ts": "939bbdd2e088cb3517167dce4caf0731e16395061d28404344ee2e7af458fd53",
-    "validation.ts": "c735e6544c800896e9ba6ecdfb0981db219c3a477c298776f5aaba21b6f230a3"
+    "store.ts": "18411ba1ad416f8f30606de8efebf6666dabc152f79b54d0aa7c85e63fba0861",
+    "validation.ts": "9e8c85ae91367383a8f1382514e097e5dd686a2677f671f6ec615633561c7bdb"
   },
   "evidence": {
     "0.4.0-packet-live-user-cache-mismatch.json": "37ea79ba24569ce8ee8c9f718f9c335c3b683c2375f4658508bc3818aa2b1698",
-    "0.4.0-packet-live-user-second-retest.json": "bbfc1720098dada14853c29f4c5e0b562de512c0a7fb37e9e2480c7a03df70a4"
+    "0.4.0-packet-live-user-second-retest.json": "bbfc1720098dada14853c29f4c5e0b562de512c0a7fb37e9e2480c7a03df70a4",
+    "0.5.0-compact-live-user-passed.json": "66f517b71d5e19817af78e5b631eb8a557aa8831105db2015c8bd12325926ba5"
   }
 }
