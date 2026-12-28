@@ -6,6 +6,47 @@ Adaptive Context Optimizer is a local memory companion for long Codex coding ses
 
 **Local, opt-in memory companion.** Memory capture and retrieval are opt-in. Codex continues to manage its own context window and tool history.
 
+## Benchmark results: why use ACO?
+
+**49,277 estimated input tokens instead of 10,134,676** in the deterministic 100-step context replay, while preserving the critical finding from step 12 through step 100. The full-history baseline exceeded the 32k fixture window and failed; the hybrid completed the fixture. This is a simulation, not measured API usage.
+
+| Improvement | Before → after | Evidence |
+| --- | ---: | --- |
+| **99.51% fewer estimated input tokens** (full-history vs. hybrid; full baseline failed) | 10,134,676 → 49,277 | [100-step replay](benchmarks/results/0.2.0-offline-gate.json) |
+| **33.43% fewer estimated input tokens** (selective vs. hybrid; both passed) | 74,021 → 49,277 | [100-step replay](benchmarks/results/0.2.0-offline-gate.json) |
+| **1.69% fewer measured input tokens** (v0.3 vs. v0.4 compact packet) | 22,883 → 22,496 median | [Two live cohorts](benchmarks/results/0.4.0-cache-evidence-analysis.json) |
+| **37.83% fewer serialized packet bytes** (lossless compact encoding) | 513,459 → 319,234 bytes over 100 steps | [Packet benchmark](benchmarks/results/0.4.0-dev-adaptive.json) |
+| **2.39× faster local retrieval** (v0.2 vs. v0.3, 10k records) | 30.37 → 12.68 ms median | [Scale benchmark](benchmarks/results/0.3.0-dev-phase3-performance.json) |
+| **12/12 correct live answers** (six paired packet comparisons) | 6/6 per format | [Raw cohort 1](benchmarks/results/0.4.0-packet-live-user-cache-mismatch.json) · [Raw cohort 2](benchmarks/results/0.4.0-packet-live-user-second-retest.json) |
+
+### Estimated API cost — 100-step replay
+
+Using illustrative rates of **$1 per million input tokens and $4 per million output tokens**, assuming no cache discount. These are modeled costs, not provider invoices or Codex subscription usage.
+
+| Strategy | Estimated input | Estimated cost | Fixture completed? |
+| --- | ---: | ---: | --- |
+| Full history | 10,134,676 | $10.136284 | No — window overflow |
+| Selective | 74,021 | $0.075741 | Yes |
+| Retrieval | 288,769 | $0.290489 | Yes |
+| **ACO hybrid** | **49,277** | **$0.050997** | **Yes** |
+
+The hybrid's estimated cost is **32.67% lower than the successful selective baseline**. The large reduction relative to full history is not a like-for-like successful-run comparison. For your own API pricing, calculate cost as ((uncached input × input rate + cached input × cache rate + output × output rate) / 1,000,000), using rates per million tokens. Actual provider cache hits varied across the live experiments; consistent billed-cost savings are not established.
+
+### Real agent validation and reproducibility
+
+The v1.0.0 live repository benchmark passed **9/9 independently graded tasks and 21/21 measured model calls** across three synthetic multi-module repositories (native control, v0.3, and candidate). Against v0.3, median input was +0.014% and wall time −7.52%, within the agreed non-regression guardrails. [Repository report](benchmarks/results/1.0.0-repository-live-user-passed.json) · [Native compaction report](benchmarks/results/1.0.0-compact-live-user-passed.json) · [Release evidence gate](benchmarks/results/1.0.0-release-gate.json).
+
+Run the deterministic checks locally — no model credentials required:
+
+```sh
+bun benchmark.ts 1 4
+bun benchmarks/v04-adaptive.ts
+bun benchmarks/roadmap-release-gate.ts
+bun test
+```
+
+[Full benchmark methodology](BENCHMARK.md) · [Release validation](RELEASE_VALIDATION.md) · [All raw reports](benchmarks/results/)
+
 ## Quickstart
 
 Try the standalone CLI with Git and [Bun](https://bun.com/docs/installation) (pinned to 1.2.22). This example uses a temporary SQLite database and requires no Codex session or model credentials.
