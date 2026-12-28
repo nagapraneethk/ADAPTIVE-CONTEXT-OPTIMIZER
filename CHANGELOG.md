@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — release prepared (hosted CI required)
+- Three real multi-module repository fixtures, native control, staged diagnosis/repair/conclusion, exact answer diagnostics and independent public/private grading.
+- All nine tasks (21 measured model calls) passed; median input +0.09%, uncached +0.15%, latency +1.10% versus v0.3.0, within agreed guardrails. No additional live token savings claimed.
+
 ## 0.5.0 — release prepared (hosted CI required)
 - Configurable MCP tool allowlists and limits, setup/doctor and aggregate offline diagnostics/dashboard.
 - Native compaction passed with exact MCP evidence and no unexpected tools; default four-tool API preserved.

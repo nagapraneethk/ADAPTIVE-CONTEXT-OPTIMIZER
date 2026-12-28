@@ -36,3 +36,4 @@ jobs:
 
       - run: bun benchmarks/roadmap-release-gate.ts
       - run: bun benchmarks/v04-adaptive.ts
+      - run: bun benchmarks/v06-repository.ts --offline

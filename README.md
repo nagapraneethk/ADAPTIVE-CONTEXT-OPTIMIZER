@@ -118,3 +118,10 @@ See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://gi
 - Native compaction passed with exact MCP evidence and no unexpected tools; default four-tool API preserved.
 
 See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases) for publication status.
+
+## v0.6.0: Multi-module repository validation
+
+- Three real multi-module repository fixtures, native control, staged diagnosis/repair/conclusion, exact answer diagnostics and independent public/private grading.
+- All nine tasks (21 measured model calls) passed; median input +0.09%, uncached +0.15%, latency +1.10% versus v0.3.0, within agreed guardrails. No additional live token savings claimed.
+
+See [release validation](RELEASE_VALIDATION.md) and [GitHub releases](https://github.com/nagapraneethk/ADAPTIVE-CONTEXT-OPTIMIZER/releases) for publication status.

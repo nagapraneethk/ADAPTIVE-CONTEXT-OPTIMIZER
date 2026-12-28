@@ -1,0 +1,29 @@
+{
+  "version": "0.6.0",
+  "candidateCommit": "ac779e576ce756833c02cdf821c8d19962c4351d",
+  "checks": [
+    {
+      "gate": "Stable version and exact tested source manifest",
+      "passed": true
+    },
+    {
+      "gate": "Frozen evidence files",
+      "passed": true
+    },
+    {
+      "gate": "v0.4 opt-in packet efficiency (approved methodology)",
+      "passed": true,
+      "detail": "Both complete measured cohorts; actual historical cache mismatch remains unresolved; no billing savings claim."
+    },
+    {
+      "gate": "Native compaction: same store, CLI, model and exact MCP evidence",
+      "passed": true
+    },
+    {
+      "gate": "Nine independently graded live repository tasks and median guardrails",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "hostedCI": "separate required gate; publish in roadmap order"
+}
