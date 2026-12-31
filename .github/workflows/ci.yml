@@ -38,3 +38,13 @@ jobs:
       - run: bun benchmarks/v04-adaptive.ts
       - run: bun benchmarks/v06-repository.ts --offline
       - run: bun scripts/build.ts
+      - name: Replay v1.1.0 archived extended benchmark
+        run: bun scripts/verify-v11-evidence.ts
+      - name: Build and smoke-test v1.1.0 executable
+        shell: bash
+        run: |
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          bun build v1.1/cli.ts --compile --outfile "$scratch/aco"
+          test "$("$scratch/aco" --version)" = "1.1.0"
+          "$scratch/aco" setup

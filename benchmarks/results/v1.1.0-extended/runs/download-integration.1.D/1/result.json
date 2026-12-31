@@ -1,0 +1,76 @@
+{
+  "slot": {
+    "id": "download-integration.1.D",
+    "task": "download-integration",
+    "pair": 1,
+    "arm": "D"
+  },
+  "fingerprint": "bb059fcd2b04ba0f4a72747e576abe49ef4f8c01bba7c685efddca5e058334bb",
+  "attempt": 1,
+  "status": "incomplete",
+  "reason": "provider-retry-budget",
+  "inferenceStarted": true,
+  "measured": false,
+  "success": false,
+  "wallMs": 361025.5353329999,
+  "codexMs": 361022.91283299983,
+  "gradeMs": 2.5222080000676215,
+  "tokens": {
+    "valid": false,
+    "observed": {
+      "input": 23106,
+      "cached": 21196,
+      "output": 197,
+      "total": 23303
+    },
+    "missingTurns": 0,
+    "completedTurns": 0,
+    "malformed": false
+  },
+  "trace": {
+    "toolCalls": 4,
+    "toolFailures": 1,
+    "successfulCommands": 3,
+    "unfinishedTools": 0,
+    "repeatedCommands": 0,
+    "repeatedFileReads": null,
+    "reliableFileReads": 0,
+    "observedCompactions": 0,
+    "acoCalls": 0,
+    "acoFailures": 0,
+    "unexpected": 0,
+    "captureMs": 0,
+    "retrievalMs": 0,
+    "captureCalls": 0,
+    "retrievalCalls": 0,
+    "packetBytes": [],
+    "successfulAcoTools": [],
+    "providerErrors": 5
+  },
+  "isolation": {
+    "effectiveSettings": true,
+    "configLayers": 3,
+    "skill": false,
+    "mcpTools": [],
+    "privateReadDenied": true,
+    "workspaceWriteAllowed": true,
+    "externalNetworkDenied": true,
+    "loopbackAllowed": true,
+    "shellSecretEnvironmentExcluded": true,
+    "localCommandBlocked": true,
+    "externalWorker": true
+  },
+  "recovery": null,
+  "grade": {
+    "sourceValid": false,
+    "changedCount": 0,
+    "unexpectedCount": 0,
+    "missingCount": 7,
+    "integrity": true,
+    "results": {},
+    "passed": false
+  },
+  "evidenceHash": "4bcc8640998aeba863a45954b3a137b65b2e0fc9db7f3263a139af076db67869",
+  "fixtureHash": "de35db2c661bed88372ff392371575eddfff9a11c8ef2f09c82fc70ab2e8c106",
+  "resetCount": 0
+}

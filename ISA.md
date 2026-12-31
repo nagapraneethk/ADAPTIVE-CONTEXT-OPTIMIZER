@@ -2,7 +2,7 @@
 task: Adaptive Context and Memory Optimization Engine
 slug: adaptive-context-optimizer
 phase: climbing
-progress: 11/11
+progress: 13/14
 principal_stated_goal: "the tabos is another project but before we go there, implement this new token optimiser first"
 ---
 
@@ -46,6 +46,9 @@ No global installation changes, implicit command execution, unbounded log retent
 - [x] ISC-09: A fresh checkout can follow the quickstart and recover the documented synthetic finding without Codex credentials. Falsifier: the commands fail against an empty local store or retrieve a different finding.
 - [x] ISC-10: The contributor checks run without model access, and the public overview distinguishes measured Codex usage from simulated savings. Falsifier: the workflow requires inference credentials or the overview states the simulated savings as measured.
 - [x] ISC-11: The update includes the standard MIT license and links to it from the README. Falsifier: either file is missing or the license differs from the canonical MIT text apart from the copyright line.
+- [x] ISC-12: The real-world cohort plans 4, 16, or 80 matched runs against pinned source snapshots, preserving balanced order and refusing incompatible reuse. Falsifier: offline plan, source-integrity, or recovery tests fail.
+- [ ] ISC-13: Both treatments run with isolated Codex settings and independent correctness probes. Falsifier: unexpected skills or servers, altered evaluator inputs, or a failed isolation probe is accepted.
+- [x] ISC-14: Real-world reports separate validated native usage, unavailable telemetry, correctness, and API-equivalent cost. Falsifier: malformed or incomplete evidence produces a measured result or publishable claim.
 
 ## Test Strategy
 
@@ -62,6 +65,9 @@ No global installation changes, implicit command execution, unbounded log retent
 | ISC-09 | bash | Run the README quickstart in a fresh checkout with a temporary database and verify the returned finding. |
 | ISC-10 | bash | Validate the CI workflow, run `bun test`, and reconcile the README evidence table with `BENCHMARK.md`. |
 | ISC-11 | bash | Compare `LICENSE` to the SPDX MIT text and check the README link. |
+| ISC-12 | bash | `bun benchmarks/real-world/main.ts offline` |
+| ISC-13 | bash | `bun test benchmarks/real-world` and the live pilot's runtime isolation and grading receipts |
+| ISC-14 | bash | `bun test benchmarks/real-world` and inspection of the live pilot's sanitized JSONL and report |
 
 ## Decisions
 
@@ -80,3 +86,10 @@ No global installation changes, implicit command execution, unbounded log retent
 - ISC-09: A fresh anonymous clone ran the README commands with an empty SQLite database and returned the exact finding and `fixture:12` reference.
 - ISC-10: Eight local tests passed, the offline replay ran, and actionlint accepted the macOS and Linux workflow. GitHub-hosted runs are pending publication.
 - ISC-11: The license matches the SPDX MIT wording after normalizing line wrapping and the copyright line. The README links to the file.
+- ISC-12 and ISC-14: The real-world offline suite verified the pinned source trees, 4/16/80 schedules, reusable result fingerprints, and telemetry and report gates. No live benchmark ran.
+- ISC-13: The offline Codex app-server confirmed isolated settings and the exact four-tool catalog. The released MCP server wrote, checkpointed, and retrieved the synthetic finding. Containerized shell and grader verification are pending because Docker is unavailable on this host.
+
+## v1.1.0 release audit
+
+- The historical offline-only notes above predate the later live runs. The archived v1.0 full cohort has 80 qualified runs; the v1.1 extended cohort has six completed qualified runs and one provider-interrupted attempt. Both v1.1 candidate workloads and completed controls passed independent grading, and the Docker external-worker preflight passed.
+- The strict v1.1 performance gate remains false (one runtime regression and extra inference attempt). The release is explicitly limited in scope; larger repetitions and the runtime regression are deferred to v1.2.0.

@@ -1,0 +1,188 @@
+import { closeSync, existsSync, openSync, readFileSync, rmSync, writeSync } from "node:fs";
+import { join } from "node:path";
+import { sha256 } from "../live-runner";
+import { Codex } from "./codex";
+import { effort, type Options } from "./config";
+import { capture, containerArgs, containerName, dockerEnv, mount } from "./container";
+import { probeAco, verifyIsolation } from "./preflight";
+import { bound, copyTree, createStage, prepareController, startController, spawnController, turnOptions, verifyExternalIsolation, stopWorker } from "./external";
+import { activeArm,handoff, prompt, type Task, type Slot } from "./tasks";
+import { Trace } from "./trace";
+import { prepare, probeFile, probeInput, verify, type Observation } from "./verification";
+import { inventory } from "./workspace";
+import type { Check } from "./public-cases";
+
+export type Outcome = "completed" | "failed" | "incomplete" | "quota";
+export type Result = {
+  slot: Slot; fingerprint: string; attempt: number; status: Outcome; reason: string | null;
+  inferenceStarted: boolean; measured: boolean; success: boolean;
+  wallMs: number | null; codexMs: number | null; gradeMs: number | null;
+  tokens: ReturnType<Trace["usage"]["result"]>; trace: ReturnType<Trace["counts"]> | null;
+  isolation: (Awaited<ReturnType<typeof verifyIsolation>> & { externalWorker?: boolean; localCommandBlocked?: boolean; acoRoundTrip?: boolean; outputTokenLimit?:number|null }) | null; recovery: boolean | null;
+  grade: Awaited<ReturnType<typeof verify>> | null; evidenceHash: string; fixtureHash: string | null;
+};
+
+export async function isolatedCases(settings: Options, workspace: string, checks: Check[]) {
+  const stage = createStage();
+  const name = containerName();
+  try {
+    const work = join(stage, "work");
+    copyTree(workspace, work);
+    const result = await capture([...containerArgs(settings, name, "none"), ...mount(work, "/work", true),
+      ...mount(probeFile, "/probe.ts", true), "--workdir", "/work",
+      "--entrypoint", "/usr/bin/timeout", settings.image, "--signal=KILL", `${Math.ceil(settings.gradeMs / 1_000) + 10}s`,
+      "/usr/local/bin/bun", "/probe.ts", "/work"],
+      settings.gradeMs, dockerEnv(), probeInput(checks), name);
+    if (result.status !== 0) return null;
+    try { return JSON.parse(result.text) as Observation[]; } catch { return null; }
+  } finally { await stopWorker(name); rmSync(stage, { recursive: true, force: true }); }
+}
+
+export function initialResult(slot: Slot, fingerprint: string, attempt: number): Result {
+  return { slot, fingerprint, attempt, status: "incomplete", reason: null, inferenceStarted: false,
+    measured: false, success: false, wallMs: null, codexMs: null, gradeMs: null,
+    tokens: new Trace(slot.arm).usage.result(0), trace: null, isolation: null, recovery: null,
+    grade: null, evidenceHash: sha256(""), fixtureHash: null };
+}
+
+// Fresh execution is not an interruption. Only recovered pending attempts or actual
+// interruptions receive that reason; a completed preflight must preserve genuine errors.
+export function settlePreflight(result: Result) {
+  if (result.reason) return;
+  if (result.inferenceStarted || !result.isolation?.externalWorker || !result.isolation.localCommandBlocked) {
+    result.reason = "isolation:preflight-incomplete";
+    return;
+  }
+  if (result.slot.arm !== "A" && result.isolation.skill && result.isolation.acoRoundTrip !== true) {
+    result.reason = "isolation:aco-round-trip";
+    return;
+  }
+  result.status = "completed";
+}
+
+export async function runSlot(settings: Options, slot: Slot, task: Task, directory: string, name: string,
+  result: Result, aco: Record<string, Buffer>, markInference: () => void, live: boolean) {
+  const startedAt = performance.now();
+  const events = join(directory, "codex.sanitized.jsonl");
+  const fd = openSync(events, "wx", 0o600);
+  const emit = (event: object) => writeSync(fd, JSON.stringify(event) + "\n");
+  const arm=activeArm(task,slot.arm);
+  const trace = new Trace(arm);
+  emit({ event: "attempt", scope: live ? "live" : "preflight", fingerprint: result.fingerprint, slot: slot.id, attempt: result.attempt });
+  const expected = task.stages.length + (task.compactBefore === undefined ? 0 : 1);
+  let client: Codex | undefined;
+  let finished = false;
+  let before: ReturnType<typeof prepare> | undefined;
+  let staging: string | undefined;
+  let skill: string | undefined;
+  let bridge: ReturnType<typeof startController>;
+  let phase = "setup";
+  try {
+    staging = createStage();
+    before = prepare(join(staging, "work"), task);
+    const paths = prepareController(settings, staging, name, arm, aco, live);
+    result.fixtureHash = sha256(JSON.stringify(before));
+    bridge = startController(settings, paths, arm,slot.arm==="C");
+    const child = spawnController(settings, paths, live, bridge);
+    client = new Codex(child, trace, settings.runMs, emit, settings);
+    const stop = () => client?.stop("interrupted");
+    process.once("SIGINT", stop);
+    process.once("SIGTERM", stop);
+    try {
+      await client.initialize();
+      const external = await verifyExternalIsolation(client, settings, paths, arm, name,slot.arm==="C");
+      result.isolation = external.isolation;
+      skill = external.skill;
+      emit({ event: "isolation", ...result.isolation });
+      if (!live && arm !== "A") {
+        const passed = await probeAco(client,arm);
+        result.isolation.acoRoundTrip = passed;
+        emit({ event: "acoRoundTrip", passed });
+        if (!passed) throw Error("isolation:aco-round-trip");
+      }
+      if (live) {
+        for (const stage of task.stages.keys()) {
+          phase = "inference";
+          if (stage === task.compactBefore) {
+            emit({ event: "schedule", action: "compact", stage });
+            if (!await client.compact(trace.thread)) throw Error("compaction-unobserved");
+          }
+          const selectedSkill = stage === 0 ? skill : undefined;
+          if (!result.inferenceStarted) {
+            markInference(); // Persist before transmitting the initial model request.
+            result.inferenceStarted = true;
+          }
+          const text = prompt(task, slot, stage);
+          emit({ event: "schedule", action: "turn", stage, promptBytes: Buffer.byteLength(text), explicitSkill: !!selectedSkill });
+          await client.execute(trace.thread, text, effort, selectedSkill, turnOptions);
+          const current = await client.request("thread/read", { threadId: trace.thread, includeTurns: false });
+          if (!bound(current?.thread)) throw Error("isolation:worker-binding");
+          emit({ event: "workerBinding", stage, verified: true });
+        }
+        finished = true;
+        if (task.compactBefore !== undefined) {
+          const last = trace.finalAnswer.trim().split(/\r?\n/).at(-1);
+          const phrase = handoff(task, slot.pair);
+          const project = paths.work;
+          const persisted = Object.keys(inventory(project)).some(path =>
+            !path.endsWith("/") && readFileSync(join(project, path)).includes(phrase));
+          result.recovery = trace.counts().observedCompactions > 0 && last === phrase && !persisted;
+          emit({ event: "continuity", recovered: result.recovery });
+        }
+      }
+    } finally {
+      process.removeListener("SIGINT", stop);
+      process.removeListener("SIGTERM", stop);
+    }
+  } catch (error) {
+    finished = false;
+    const message = error instanceof Error ? error.message : "";
+    result.reason = /^(?:isolation:[a-z-]+|rpc:[a-zA-Z/]+|quota|timeout|server-closed|malformed-telemetry|invalid-telemetry|unexpected-server-request|stream-failure|execution-budget|trace-budget|protocol-backlog|invalid-turn-id|turn-(?:failed|interrupted)|compaction-unobserved|interrupted)$/.test(message)
+      ? message : phase + "-error";
+  } finally {
+    try { await client?.close(); }
+    finally {
+      closeSync(fd);
+      await bridge?.close();
+      let stopped = false;
+      try { await stopWorker(name); stopped = true; }
+      catch { result.reason = "isolation:worker-cleanup"; finished = false; }
+      if (staging && stopped) {
+        try {
+          const work = join(staging, "work");
+          if (existsSync(work)) copyTree(work, join(directory, "work"));
+        } catch { result.reason ??= "unsafe-worktree"; finished = false; }
+        finally { rmSync(staging, { recursive: true, force: true }); }
+      }
+    }
+    result.codexMs = performance.now() - startedAt;
+  }
+  if (live && before && result.inferenceStarted) {
+    const gradeStart = performance.now();
+    try { result.grade = await verify(join(directory, "work"), before, task, checks => isolatedCases(settings, join(directory, "work"), checks)); }
+    catch { result.reason ??= "grading-error"; }
+    result.gradeMs = performance.now() - gradeStart;
+  }
+  result.tokens = trace.usage.result(expected);
+  result.trace = trace.counts();
+  const acoVerified = slot.arm !== "B" || ["remember", "checkpoint", "retrieve"]
+    .every(tool => result.trace!.successfulAcoTools.includes(tool));
+  result.measured = live && finished && result.tokens.valid && !trace.malformed && !trace.unexpected &&
+    result.trace.unfinishedTools === 0 && trace.providerErrors === 0 && acoVerified &&
+    result.trace.successfulCommands > 0;
+  const gradeUnavailable = !result.grade || Object.values(result.grade.results).some(row => !row.valid);
+  result.success = live && finished && (task.compactBefore === undefined || result.recovery === true) && result.grade?.passed === true;
+  if (trace.quotaExhausted) { result.status = "quota"; result.reason = "quota"; }
+  else if (!finished && trace.providerFailure) { result.reason = trace.providerFailure; }
+  else if (live && finished && gradeUnavailable) { result.status = "incomplete"; result.reason ??= "grading-unavailable"; }
+  else if (live && finished) {
+    result.status = result.success ? "completed" : "failed";
+    if (!result.reason && !result.measured) result.reason = !acoVerified ? "aco-use-unverified" :
+      !result.trace.successfulCommands ? "worker-routing-unverified" : "usage-incomplete";
+    if (!result.reason && !result.success) result.reason = "correctness-or-continuity";
+  } else if (!live) { settlePreflight(result); }
+  if (result.status === "incomplete" && !result.reason) result.reason = "interrupted";
+  if (live) result.wallMs = performance.now() - startedAt;
+  result.evidenceHash = sha256(readFileSync(events));
+  return result;
+}
