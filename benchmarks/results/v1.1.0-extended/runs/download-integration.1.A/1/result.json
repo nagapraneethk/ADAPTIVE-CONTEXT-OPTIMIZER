@@ -1,0 +1,92 @@
+{
+  "slot": {
+    "id": "download-integration.1.A",
+    "task": "download-integration",
+    "pair": 1,
+    "arm": "A"
+  },
+  "fingerprint": "bb059fcd2b04ba0f4a72747e576abe49ef4f8c01bba7c685efddca5e058334bb",
+  "attempt": 1,
+  "status": "completed",
+  "reason": null,
+  "inferenceStarted": true,
+  "measured": true,
+  "success": true,
+  "wallMs": 1175816.315792,
+  "codexMs": 1174674.533417,
+  "gradeMs": 1141.5507079998497,
+  "tokens": {
+    "valid": true,
+    "observed": {
+      "input": 5337260,
+      "cached": 5278572,
+      "output": 27582,
+      "total": 5364842
+    },
+    "missingTurns": 0,
+    "completedTurns": 50,
+    "malformed": false
+  },
+  "trace": {
+    "toolCalls": 117,
+    "toolFailures": 3,
+    "successfulCommands": 85,
+    "unfinishedTools": 0,
+    "repeatedCommands": 0,
+    "repeatedFileReads": 0,
+    "reliableFileReads": 4,
+    "observedCompactions": 0,
+    "acoCalls": 0,
+    "acoFailures": 0,
+    "unexpected": 0,
+    "captureMs": 0,
+    "retrievalMs": 0,
+    "captureCalls": 0,
+    "retrievalCalls": 0,
+    "packetBytes": [],
+    "successfulAcoTools": [],
+    "providerErrors": 0
+  },
+  "isolation": {
+    "effectiveSettings": true,
+    "configLayers": 3,
+    "skill": false,
+    "mcpTools": [],
+    "privateReadDenied": true,
+    "workspaceWriteAllowed": true,
+    "externalNetworkDenied": true,
+    "loopbackAllowed": true,
+    "shellSecretEnvironmentExcluded": true,
+    "localCommandBlocked": true,
+    "externalWorker": true
+  },
+  "recovery": true,
+  "grade": {
+    "sourceValid": true,
+    "changedCount": 8,
+    "unexpectedCount": 0,
+    "missingCount": 0,
+    "integrity": true,
+    "results": {
+      "public": {
+        "valid": true,
+        "passed": 83,
+        "total": 83
+      },
+      "hidden": {
+        "valid": true,
+        "passed": 14,
+        "total": 14
+      },
+      "regression": {
+        "valid": true,
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "passed": true
+  },
+  "evidenceHash": "3d77f1792e62346bd5ae3f8bc0feff747b33c4a49bede89707bf72bef1fbb641",
+  "fixtureHash": "de35db2c661bed88372ff392371575eddfff9a11c8ef2f09c82fc70ab2e8c106",
+  "resetCount": 0
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — limited-scope release prepared (hosted CI required)
+- Versioned opt-in memory package with batched durable capture, bounded retrieval, activation and retrieval economics; legacy root runtime remains frozen at 1.0.0.
+- Queued-work orchestration: matched requirement batching, bounded native tool output, exact targeted reads, adaptive reasoning and checkpoint policy, compact validation and final contract review.
+- Retained real-world v1.0 baseline and all experimental benchmark stages; added provider recovery, hard timeout, retry protection and independent telemetry replay.
+- Six completed extended runs: 83.76% fewer reported tokens, 76.01% lower estimated API cost and 64.05% less aggregate time versus staged normal Codex; 60.60%, 55.78% and 21.08% versus native batched Codex. Two workloads only; one interrupted attempt; download runtime +8.93% vs batched control, so the strict gate failed. Manual limited-scope release approval; no long-cohort claim.
+
 ## 1.0.0 — release prepared (hosted CI required)
 - Public Bun API, source/native build, consistent no-overwrite backup and read-only backup verification; security and recovery guidance.
 - All nine repository tasks (21 measured model calls) passed; median input +0.014%, uncached +0.020%, latency -7.52% versus v0.3.0. Native compaction passed. No additional live token savings claimed.
