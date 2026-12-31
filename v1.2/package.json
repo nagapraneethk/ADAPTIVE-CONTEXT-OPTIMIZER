@@ -1,0 +1,13 @@
+{
+  "name": "adaptive-context-optimizer",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Local opt-in context and evidence optimizer for long coding sessions",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.ts",
+  "bin": {"aco": "./bin/aco"},
+  "files": ["*.ts", "bin", "README.md", "LICENSE", "SECURITY.md", "API.md"],
+  "scripts": {"test": "bun test", "verify": "bun test"},
+  "engines": {"bun": ">=1.2.22"}
+}

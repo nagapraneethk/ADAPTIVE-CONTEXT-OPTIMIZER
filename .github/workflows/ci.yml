@@ -48,3 +48,13 @@ jobs:
           bun build v1.1/cli.ts --compile --outfile "$scratch/aco"
           test "$("$scratch/aco" --version)" = "1.1.0"
           "$scratch/aco" setup
+      - name: Build and smoke-test v1.2.0 development candidate
+        shell: bash
+        run: |
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          bun build v1.2/cli.ts --compile --outfile "$scratch/aco"
+          test "$("$scratch/aco" --version)" = "1.2.0"
+          "$scratch/aco" setup
+      - name: Replay archived startup diagnosis
+        run: bun benchmarks/real-world-v12/diagnose-v11.ts
