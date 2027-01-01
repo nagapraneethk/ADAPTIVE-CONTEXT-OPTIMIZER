@@ -90,7 +90,7 @@ bun test platform/tests
 bun platform/tests/mcp-smoke.ts
 ```
 
-The bundle is allowlisted: only versioned runtime code, public documentation, and platform modules are included. It omits project configuration, local memory, benchmark receipts, user credentials and Git metadata. SHA-256 inventory verification detects accidental file changes; it is not a signature or proof of publisher identity. Verify before installation, because running setup within the bundle or writing extra files inside it intentionally changes the inventory. Archived benchmark input must be supplied separately for dashboard generation.
+The bundle is allowlisted: only versioned runtime code, public documentation, and platform modules are included. It omits project configuration, local memory, benchmark receipts, user credentials and Git metadata. SHA-256 inventory verification detects accidental file changes; it is not a signature or proof of publisher identity. Verify before installation, because running setup within the bundle or writing extra files inside it intentionally changes the inventory. Archived benchmark input must be supplied separately for dashboard generation. To test a dual-runtime preview, run `bun platform/package-preview.ts . /tmp/aco-dual-preview --include-v12`, verify it with `bun platform/verify-bundle.ts /tmp/aco-dual-preview`, then run `bun platform/tests/mcp-smoke.ts --all` inside that bundle. The default remains v1.1; v1.2 requires explicit selection. Neither bundle constitutes a public release.
 
 ## v1.2 runtime candidate and backward compatibility
 
@@ -137,7 +137,7 @@ The marketplace builder, workflow templates, and docs builder belong to the full
 
 ## Launch readiness gate
 
-See [RELEASE-RUNBOOK.md](RELEASE-RUNBOOK.md) for the pinned v1.2 preflight and nested live cohort commands. `bun platform/release-check.ts . <evidence-dir>` requires the native long-cohort evidence, verifies source and protocol identity, replays retained receipts and rejects unqualified, partial, or multi-attempt runs. This is read-only and intentionally blocks on missing evidence. The dashboard also accepts the native v1.2 report schema; missing elapsed time/usage is retained as unknown.
+See [RELEASE-RUNBOOK.md](RELEASE-RUNBOOK.md) for the pinned v1.2 preflight and nested live cohort commands. `bun platform/release-check.ts . <evidence-dir>` requires the native long-cohort evidence, verifies source and protocol identity, replays retained receipts and rejects unqualified, partial, or multi-attempt runs. This is read-only and intentionally blocks on missing evidence. The dashboard also accepts the native v1.2 report schema; missing elapsed time/usage is retained as unknown. After a successful native long cohort, `bun platform/v12-release-kit.ts . <evidence-dir> <new-external-output-dir>` replays all retained receipts before generating sanitized review-only release drafts. No pilot or extended report can authorize these drafts.
 
 Use `bun platform/launch-kit.ts . /tmp/aco-launch-kit` to generate a README snippet, launch brief, social draft and dashboard from the actual archived v1.1 data. Both launch and documentation builders require the exact frozen v1.1 report SHA-256; they reject edited reports before creating output. All outputs are historically scoped and require maintainer review before publication. These builders are source-checkout development tools, not part of the smaller portable stable bundle.
 

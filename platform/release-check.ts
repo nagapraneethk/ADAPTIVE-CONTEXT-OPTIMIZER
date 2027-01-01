@@ -12,7 +12,7 @@ export function assessLongReport(report:any):GateResult{
  if(!Array.isArray(report?.groups)||report.groups.length!==6||report.groups.some((g:any)=>g.kind!=='full'))issues.push('unmatched-cohorts');
  return {ready:issues.length===0,issues};
 }
-export async function replayRelease(checkout:string,evidence:string):Promise<GateResult>{
+export async function replayRelease(checkout:string,evidence:string,onVerified?:(report:unknown)=>void):Promise<GateResult>{
  const root=realpathSync(checkout),dir=resolve(evidence);
  if(!existsSync(dir)||!existsSync(join(dir,'manifest.json'))||!existsSync(join(dir,'report-long.json')))return {ready:false,issues:['missing-v1.2-long-evidence']};
  if(existsSync(join(dir,'.lock'))||existsSync(join(dir,'.lock-recovery')))return {ready:false,issues:['benchmark-still-locked']};
@@ -32,6 +32,9 @@ export async function replayRelease(checkout:string,evidence:string):Promise<Gat
  if(JSON.stringify(current)!==JSON.stringify(historic))return {ready:false,issues:['source-runtime-or-protocol-mismatch']};
  const recomputed=summary(realpathSync(dir),saved,'long');
  if(JSON.stringify(recomputed)!==JSON.stringify(report))return {ready:false,issues:['native-replay-differs-from-saved-report']};
- return assessLongReport(recomputed);
+ if(existsSync(join(dir,'.lock'))||existsSync(join(dir,'.lock-recovery')))return {ready:false,issues:['benchmark-still-locked']};
+ const result=assessLongReport(recomputed);
+ if(result.ready)onVerified?.(recomputed);
+ return result;
 }
 if(import.meta.main){try{const [root,evidence,...extra]=process.argv.slice(2);if(!root||!evidence||extra.length)throw new Error('Usage: bun platform/release-check.ts <checkout> <private-v1.2-evidence-directory>');const result=await replayRelease(root,evidence);console.log(JSON.stringify({...result,publication:'manual review and hosted CI still required'},null,2));if(!result.ready)process.exitCode=2}catch(e){console.error(e instanceof Error?e.message:'Release replay failed');process.exitCode=2}}

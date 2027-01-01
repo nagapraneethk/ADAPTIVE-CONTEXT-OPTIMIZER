@@ -26,6 +26,9 @@ bun platform/verify-bundle.ts "$scratch/marketplace/runtime"
 bun platform/package-preview.ts . "$scratch/bundle"
 bun platform/verify-bundle.ts "$scratch/bundle"
 (cd "$scratch/bundle" && bun test platform/tests && bun platform/tests/mcp-smoke.ts && bun platform/demo.ts)
+bun platform/package-preview.ts . "$scratch/dual-bundle" --include-v12
+bun platform/verify-bundle.ts "$scratch/dual-bundle"
+(cd "$scratch/dual-bundle" && bun test platform/tests && bun platform/tests/mcp-smoke.ts --all && bun platform/demo.ts v1.2)
 if [[ $# -eq 1 ]]; then
   bun platform/tests/marketplace-smoke.ts .
 fi

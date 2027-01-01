@@ -55,7 +55,17 @@ Generate a local dashboard of the retained v1.2 report (including any failed/inc
 bun platform/dashboard.ts "$ACO_RW_OUTPUT/report-long.json" /tmp/aco-v12-dashboard.html C A D
 ```
 
-## 4. Public launch preparation
+## 4. Verified v1.2 release drafts
+
+Only after the successful long benchmark, generate review-only public summary, README snippet, offline benchmark dashboard, release notes and announcement draft using the same native evidence replay:
+
+```sh
+bun platform/v12-release-kit.ts . "$ACO_RW_OUTPUT" /tmp/aco-v12-release-drafts
+```
+
+The output directory must be new and outside the source checkout and private benchmark directory. The kit rejects a pilot, extended, incomplete or failed long report, a locked benchmark, a manifest mismatch or unverified receipts. It exports allowlisted aggregate/per-pair numbers, not raw logs or private paths. Review the draft, exact release commit, hosted CI, and approved sanitized evidence independently before using it. Keep v1.1 historical claims separate.
+
+## 5. Public launch preparation
 
 ```sh
 bun platform/launch-kit.ts . /tmp/aco-launch-kit
@@ -63,5 +73,7 @@ bun platform/build-docs.ts . /tmp/aco-site
 ```
 
 These use the **historical v1.1** benchmark until v1.2 is independently qualified. Do not copy private output folders to GitHub. Review the full README update, publish only sanitized approved evidence, and inspect the staged diff. Generated `.mcp.json`, `.codex/config.toml`, dashboards, credentials, private SQLite data and benchmark output must not be staged indiscriminately. Stage explicit project paths, not `git add .`.
+
+A dual-runtime portable preview can be built using `bun platform/package-preview.ts . /tmp/aco-dual-preview --include-v12`; verify its inventory and explicitly select v1.2 when testing. The stable marketplace package remains unchanged.
 
 The platform CI template is safe to enable on the development branch; the Pages deployment workflow stays manual and main-only. Before a public release, confirm hosted CI is green on the exact release commit and manually review the current plugin-directory requirements. Local marketplace installation is verified; a public listing is not published.
