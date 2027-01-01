@@ -1,0 +1,47 @@
+# Install only after review. Manual deployment from the main branch; no preview/PR publishing.
+name: Publish ACO documentation
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_historical_scope:
+        description: Confirm that the website labels v1.1 benchmark evidence and v1.2 preview limitations
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: aco-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_historical_scope
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun test platform/tests
+      - run: bun scripts/verify-v11-evidence.ts
+      - run: bun platform/verify-archive.ts
+      - run: bun platform/build-docs.ts . _site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy documentation
+        id: deployment
+        uses: actions/deploy-pages@v4
