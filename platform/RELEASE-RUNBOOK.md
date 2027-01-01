@@ -65,7 +65,16 @@ bun platform/v12-release-kit.ts . "$ACO_RW_OUTPUT" /tmp/aco-v12-release-drafts
 
 The output directory must be new and outside the source checkout and private benchmark directory. The kit rejects a pilot, extended, incomplete or failed long report, a locked benchmark, a manifest mismatch or unverified receipts. It exports allowlisted aggregate/per-pair numbers, not raw logs or private paths. Review the draft, exact release commit, hosted CI, and approved sanitized evidence independently before using it. Keep v1.1 historical claims separate.
 
-## 5. Public launch preparation
+## 5. Prepare review-only replayable evidence
+
+```sh
+bun platform/archive-v12.ts build . "$ACO_RW_OUTPUT" /tmp/aco-v12-evidence-review
+bun platform/archive-v12.ts verify . /tmp/aco-v12-evidence-review
+```
+
+Only successful native long evidence is accepted. The archive contains exactly 38 allowlisted evidence files plus an inventory and README, verifies all hashes and replays the copied receipts. It is not a signature or permission to publish. The privacy screen is defense-in-depth, not a replacement for a complete manual review. Never upload the original private experiment directory. The reviewed archive may be copied to `benchmarks/results/v1.2.0-long/` only after approving every file; then verify it again from the matching checkout.
+
+## 6. Public launch preparation
 
 ```sh
 bun platform/launch-kit.ts . /tmp/aco-launch-kit
@@ -75,5 +84,7 @@ bun platform/build-docs.ts . /tmp/aco-site
 These use the **historical v1.1** benchmark until v1.2 is independently qualified. Do not copy private output folders to GitHub. Review the full README update, publish only sanitized approved evidence, and inspect the staged diff. Generated `.mcp.json`, `.codex/config.toml`, dashboards, credentials, private SQLite data and benchmark output must not be staged indiscriminately. Stage explicit project paths, not `git add .`.
 
 A dual-runtime portable preview can be built using `bun platform/package-preview.ts . /tmp/aco-dual-preview --include-v12`; verify its inventory and explicitly select v1.2 when testing. The stable marketplace package remains unchanged.
+
+To preview the v1.2 evidence documentation site after archive verification, run `bun platform/build-release-docs.ts . /tmp/aco-v12-evidence-review /tmp/aco-v12-docs`. It preserves historical v1.1 evidence and refuses missing/unverified archives. The manual Pages workflow template supports an explicit verified-v1.2 scope after the reviewed archive is committed on main.
 
 The platform CI template is safe to enable on the development branch; the Pages deployment workflow stays manual and main-only. Before a public release, confirm hosted CI is green on the exact release commit and manually review the current plugin-directory requirements. Local marketplace installation is verified; a public listing is not published.

@@ -3,11 +3,19 @@ name: Publish ACO documentation
 on:
   workflow_dispatch:
     inputs:
-      confirm_historical_scope:
-        description: Confirm that the website labels v1.1 benchmark evidence and v1.2 preview limitations
+      confirm_evidence_scope:
+        description: Confirm manual review of the chosen evidence and release scope
         type: boolean
         required: true
         default: false
+      evidence_scope:
+        description: Choose the explicitly reviewed benchmark evidence scope
+        type: choice
+        required: true
+        default: historical-v1.1
+        options:
+          - historical-v1.1
+          - verified-v1.2
 permissions:
   contents: read
 concurrency:
@@ -15,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && inputs.confirm_historical_scope
+    if: github.ref == 'refs/heads/main' && inputs.confirm_evidence_scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -28,7 +36,16 @@ jobs:
       - run: bun test platform/tests
       - run: bun scripts/verify-v11-evidence.ts
       - run: bun platform/verify-archive.ts
-      - run: bun platform/build-docs.ts . _site
+      - name: Build chosen evidence scope
+        env:
+          EVIDENCE_SCOPE: ${{ inputs.evidence_scope }}
+        shell: bash
+        run: |
+          case "$EVIDENCE_SCOPE" in
+            historical-v1.1) bun platform/build-docs.ts . _site ;;
+            verified-v1.2) bun platform/build-release-docs.ts . benchmarks/results/v1.2.0-long _site ;;
+            *) exit 2 ;;
+          esac
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
