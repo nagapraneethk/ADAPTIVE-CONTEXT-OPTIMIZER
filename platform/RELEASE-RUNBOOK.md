@@ -41,6 +41,19 @@ bun benchmarks/real-world-v12/main.ts run long --approve-live
 
 The long cohort has six matched triples and 18 runs, including the pilot and extended slots. Keep the original output folder for nested cohorts; do not recreate it between commands. Check usage and budget before approving inference. If any threshold fails, do not publish or claim v1.2 wins.
 
+### Provider quota interruption — separate observed-overhead review
+
+If the sole interrupted attempt was a terminal provider-quota failure in candidate C, the explicit post-interruption recovery protocol can preserve completed runs. It does not modify the native benchmark sources or original single-attempt gate. Inspect before authorizing more inference:
+
+```sh
+bun platform/quota-recovery.ts inspect . "$ACO_RW_OUTPUT"
+# Only after quota returns, with the same pinned configuration:
+bun platform/quota-recovery.ts resume . "$ACO_RW_OUTPUT" --approve-live
+bun platform/quota-recovery.ts verify . "$ACO_RW_OUTPUT"
+```
+
+The wrapper accepts exactly one original candidate quota attempt and at most one retry; every other run must be untouched or fully qualified on its first attempt. It replays the partial observed token counters and exact native source fingerprint, retains the interrupted attempt, adds its observed tokens, cache-aware and normalized cost, and wall time to the recovered candidate, and applies the unchanged native thresholds to all six matched triples. A second quota, another invalid run, or a failed threshold stops recovery. Unreported failed-request billing remains unknown; observed overhead is a lower bound, not fully metered cost certification. The report deliberately says `strictReleaseEligible: false` even if `observedRecoveryPassed: true`. A recovered cohort is not an original strict-gate pass, and the strict release kit/archive remain blocked. Any limited-scope publication requires explicit manual approval and disclosure of this post-interruption amendment. Do not delete or selectively copy attempts.
+
 ## 3. Verify retained long-cohort evidence
 
 ```sh
