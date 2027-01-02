@@ -119,3 +119,20 @@ bun platform/build-release-docs.ts . /tmp/aco-v12-r2-evidence-review /tmp/aco-v1
 ```
 
 The R2 release verifier also compares all fingerprinted R2 sources against the deterministic approved prompt-only transformation of the original harness, rebuilds the exact manifest and reruns the original gate for the nested pilot, extended and long cohorts from the same receipts. It refuses mismatched schema/protocol identity, altered gate/graders, incomplete or mixed evidence, and a saved report that differs from replay. No live inference occurs during verification. The release kit and archive select the verifier by the report schema and verify the matching protocol; their output labels and schemas identify R2. The verified docs and Pages workflow support a distinct R2 scope. Archive only manually reviewed files to `benchmarks/results/v1.2.0-r2-long/`, not the original v1.2 archive path. Recheck from the exact proposed release commit with hosted CI green. Verify that any published workflow actually delivers the tested R2 candidate instructions, and describe the scope honestly: a tested queued orchestration policy, not savings from the default MCP runtime alone. No automatic publication or implied independent replication.
+
+### Final R2 README and hosted CI handoff
+
+Do not merge/release from only pilot or extended results. After the long gate passes and the archive has been manually privacy-reviewed, create a full README review draft without modifying the checkout:
+
+```sh
+bun platform/r2-publication.ts draft . /tmp/aco-v12-r2-evidence-review > /tmp/aco-v12-r2-README.md
+```
+
+Review the draft and archive, then place them together in the proposed release commit (README.md and `benchmarks/results/v1.2.0-r2-long/`). The historical sections are preserved. The R2 section is bounded by explicit markers and must match the exact aggregate and per-pair data replayed from the canonical archive; do not edit those figures manually. Run:
+
+```sh
+bun platform/r2-publication.ts verify .
+bash platform/ci/validate.sh
+```
+
+Development CI may pass without a release archive (status: pending); once the canonical archive or README evidence markers exist, CI requires both, verifies the archive hashes, replays the original strict gate, and checks the exact README evidence section. A mismatch or partial commit fails CI. After manual privacy/scope review, push the final evidence commit, wait for all checks, open the PR, review any merge changes, and rerun checks on the final main commit before creating a tag or publishing. This gate is not an automatic release or an independent external reproduction.

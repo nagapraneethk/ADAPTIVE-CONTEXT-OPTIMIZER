@@ -13,6 +13,9 @@ bun test
 if [[ -d benchmarks/real-world-v12-r2 ]]; then
   bun -e 'import {verifyR2Sources} from "./platform/r2-sources"; verifyR2Sources(process.cwd()); console.log("PASS: approved R2 prompt-only source delta")'
 fi
+# Development may lack public evidence; once committed, it must replay and
+# match the exact R2 README section. This never publishes anything.
+bun platform/r2-publication.ts check-if-present .
 bun platform/tests/mcp-smoke.ts --all
 bun platform/demo.ts
 bun platform/demo.ts v1.2
