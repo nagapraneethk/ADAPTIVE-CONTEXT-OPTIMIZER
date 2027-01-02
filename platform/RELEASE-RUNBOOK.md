@@ -101,3 +101,21 @@ A dual-runtime portable preview can be built using `bun platform/package-preview
 To preview the v1.2 evidence documentation site after archive verification, run `bun platform/build-release-docs.ts . /tmp/aco-v12-evidence-review /tmp/aco-v12-docs`. It preserves historical v1.1 evidence and refuses missing/unverified archives. The manual Pages workflow template supports an explicit verified-v1.2 scope after the reviewed archive is committed on main.
 
 The platform CI template is safe to enable on the development branch; the Pages deployment workflow stays manual and main-only. Before a public release, confirm hosted CI is green on the exact release commit and manually review the current plugin-directory requirements. Local marketplace installation is verified; a public listing is not published.
+
+## 7. Separate R2 release candidate
+
+The original v1.2 long cohort did not pass its native gate. Preserve it unchanged; do not pool it with R2 or present the original failure as a pass. R2 is a prompt-only candidate workflow experiment, not a standalone runtime performance measurement. The R2 benchmark protocol and its distinct fingerprint must already have been frozen before its pilot. Do not edit or regenerate its sources during a live cohort.
+
+Once the fresh R2 pilot and extended gates have passed, run the long cohort in the same R2 output directory. The strict release path requires exactly 18 qualified single-attempt runs and six full matched triples. Every triple must meet the **unchanged** original thresholds against both A and D: ≥10% token and observed API-equivalent cost reduction, no normalized-cost regression, ≥5% runtime reduction, and 100–200 real baseline A operations. Original provider-retry safeguards, independent graders and metering requirements remain in force. Any invalid or repeated attempt blocks strict release; do not use original quota recovery to authorize R2.
+
+After the long benchmark has stopped and passed:
+
+```sh
+bun platform/release-check.ts . "$ACO_RW_OUTPUT" --r2
+bun platform/v12-release-kit.ts . "$ACO_RW_OUTPUT" /tmp/aco-v12-r2-release-drafts
+bun platform/archive-v12.ts build . "$ACO_RW_OUTPUT" /tmp/aco-v12-r2-evidence-review
+bun platform/archive-v12.ts verify . /tmp/aco-v12-r2-evidence-review
+bun platform/build-release-docs.ts . /tmp/aco-v12-r2-evidence-review /tmp/aco-v12-r2-docs --r2
+```
+
+The R2 release verifier also compares all fingerprinted R2 sources against the deterministic approved prompt-only transformation of the original harness, rebuilds the exact manifest and reruns the original gate for the nested pilot, extended and long cohorts from the same receipts. It refuses mismatched schema/protocol identity, altered gate/graders, incomplete or mixed evidence, and a saved report that differs from replay. No live inference occurs during verification. The release kit and archive select the verifier by the report schema and verify the matching protocol; their output labels and schemas identify R2. The verified docs and Pages workflow support a distinct R2 scope. Archive only manually reviewed files to `benchmarks/results/v1.2.0-r2-long/`, not the original v1.2 archive path. Recheck from the exact proposed release commit with hosted CI green. Verify that any published workflow actually delivers the tested R2 candidate instructions, and describe the scope honestly: a tested queued orchestration policy, not savings from the default MCP runtime alone. No automatic publication or implied independent replication.

@@ -18,3 +18,7 @@ test('v1.2 pilot never becomes release eligible through the importer',()=>{
  const raw={schema:'aco-v12-queued-batched-bootstrap-v1',cohort:'pilot',manifest:{codexVersion:'0.180.0',model:'m',config:{pricing:{currency:'USD',model:'m',effectiveDate:'2026-12-29',source:'recorded',rates:{input:2,cached:.1,output:10}}}},gate:{passed:true},releaseEligible:false,caveats:[],rows:[{slot:{id:'w.1.A',task:'w',pair:1,arm:'A'},coverage:'invalid',attempts:[{attempt:1,fingerprint:'f',fixtureHash:null,status:'incomplete',wallMs:null,tokens:{observed:null},grade:{results:{}}}]}]};
  const c=importBenchmark(raw,'synthetic test');expect(c.releaseGate).toBe(false);expect(c.runs[0].wallMs).toBeNull();expect(c.runs[0].qualified).toBe(false);
 });
+test('R2 pilot is labeled separately and remains ineligible',()=>{
+ const raw={schema:'aco-v12-r2-compact-workflow-v1',cohort:'pilot',manifest:{codexVersion:'0.180.0',model:'m',config:{pricing:{currency:'USD',model:'m',effectiveDate:'2026-12-29',source:'recorded',rates:{input:2,cached:.1,output:10}}}},gate:{passed:true},releaseEligible:false,caveats:[],rows:[{slot:{id:'w.1.A',task:'w',pair:1,arm:'A'},coverage:'invalid',attempts:[{attempt:1,fingerprint:'f',fixtureHash:null,status:'incomplete',wallMs:null,tokens:{observed:null},grade:{results:{}}}]}]};
+ const c=importBenchmark(raw,'synthetic R2 test');expect(c.title).toContain('R2');expect(c.releaseGate).toBe(false);
+});

@@ -9,6 +9,10 @@ fi
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 bun test
+# Validate the checked-in R2 source delta (never regenerate the live harness).
+if [[ -d benchmarks/real-world-v12-r2 ]]; then
+  bun -e 'import {verifyR2Sources} from "./platform/r2-sources"; verifyR2Sources(process.cwd()); console.log("PASS: approved R2 prompt-only source delta")'
+fi
 bun platform/tests/mcp-smoke.ts --all
 bun platform/demo.ts
 bun platform/demo.ts v1.2

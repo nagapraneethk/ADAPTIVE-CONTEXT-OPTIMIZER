@@ -26,3 +26,7 @@ test('artifact creation blocks absent or forged evidence and checkout-local outp
  await expect(buildV12ReleaseKit(checkout,evidence,join(checkout,'out'))).rejects.toThrow('outside checkout');
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+test('R2 summary explicitly identifies separate prompt-policy evidence',()=>{
+ const x={...fixture(),schema:'aco-v12-r2-compact-workflow-v1'},s=summarizeLongReport(x);
+ expect(s.revision).toBe('v12-r2');expect(s.schema).toBe('aco-v12-r2-public-summary-v1');expect(renderLongSummary(s)).toContain('original v1.2 long-cohort evidence failed');
+});

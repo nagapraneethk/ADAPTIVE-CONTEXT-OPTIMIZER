@@ -16,6 +16,7 @@ on:
         options:
           - historical-v1.1
           - verified-v1.2
+          - verified-v1.2-r2
 permissions:
   contents: read
 concurrency:
@@ -43,7 +44,8 @@ jobs:
         run: |
           case "$EVIDENCE_SCOPE" in
             historical-v1.1) bun platform/build-docs.ts . _site ;;
-            verified-v1.2) bun platform/build-release-docs.ts . benchmarks/results/v1.2.0-long _site ;;
+            verified-v1.2) bun platform/build-release-docs.ts . benchmarks/results/v1.2.0-long _site --original ;;
+            verified-v1.2-r2) bun platform/build-release-docs.ts . benchmarks/results/v1.2.0-r2-long _site --r2 ;;
             *) exit 2 ;;
           esac
       - uses: actions/upload-pages-artifact@v4

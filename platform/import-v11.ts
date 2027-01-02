@@ -1,6 +1,6 @@
 import {validateCohort,type Cohort,type Run} from './metrics';
 export function importBenchmark(raw:any,source:string):Cohort {
-  const v=raw?.schema==='aco-v11-queued-batched-three-arm-provider-recovery-v6'?'1.1.0':raw?.schema==='aco-v12-queued-batched-bootstrap-v1'?'1.2.0':null;
+  const v=raw?.schema==='aco-v11-queued-batched-three-arm-provider-recovery-v6'?'1.1.0':raw?.schema==='aco-v12-queued-batched-bootstrap-v1'?'1.2.0':raw?.schema==='aco-v12-r2-compact-workflow-v1'?'1.2.0 R2':null;
   if(!v||!Array.isArray(raw.rows)||!raw.manifest?.config?.pricing)throw new Error('Unsupported archived benchmark report');
   const p=raw.manifest.config.pricing;
   const rate={currency:p.currency,model:p.model,effectiveDate:p.effectiveDate,source:p.source,input:p.rates.input,cached:p.rates.cached,output:p.rates.output};

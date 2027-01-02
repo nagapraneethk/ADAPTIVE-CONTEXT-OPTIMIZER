@@ -1,0 +1,6 @@
+import {test,expect} from 'bun:test';
+import {stageMetrics} from '../diagnose-v12-regression';
+import {r2BatchGuidance,r2StageReminder} from '../r2-policy';
+const line=(v:unknown)=>JSON.stringify(v);
+test('stage diagnosis uses increments and counts real coding operations',()=>{const rows=[{event:'schedule',promptBytes:20,reasoning:{effort:'medium'}},{event:'item/completed',kind:'commandExecution',exitCode:0},{event:'thread/tokenUsage/updated',total:{total:100}},{event:'stageEvidence',stage:0,elapsedMs:1000},{event:'item/completed',kind:'fileChange'},{event:'thread/tokenUsage/updated',total:{total:240}},{event:'stageEvidence',stage:1,elapsedMs:1500}];const x=stageMetrics(rows.map(line).join('\n'));expect(x[0].tokens).toBe(100);expect(x[1].tokens).toBe(140);expect(x[1].wallMs).toBe(500);expect(x[1].operations).toBe(1);expect(()=>stageMetrics([...rows,{event:'thread/tokenUsage/updated',total:{total:1}},{event:'stageEvidence',stage:2,elapsedMs:1600}].map(line).join('\n'))).toThrow();});
+test('candidate workflow preserves necessary validation and retry guidance',()=>{expect(r2BatchGuidance).toContain('never omit necessary');expect(r2StageReminder).toContain('required cumulative check');expect(r2StageReminder).toContain('If it fails or you edit again, fix and rerun');});
